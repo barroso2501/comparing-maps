@@ -7,10 +7,10 @@ the **MapBiomas validation points** as a common reference.
 |---|---|
 | **Question** | How well do global and regional LULC products represent **forest, savanna, pasture and cropland** in selected areas of the Cerrado and the Amazon? |
 | **Year** | 2020 |
-| **Areas** | Supercartas (the sampling strata of the MapBiomas validation points): one in the Amazon, two in the Cerrado (see `docs/03`) |
+| **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level crosswalk (option C, see `docs/02`) |
-| **Status** | v0.2, design stage. **No comparison result exists yet.** |
+| **Status** | v0.2.1, design stage. **No comparison result exists yet.** |
 
 ## Repository layout
 
@@ -56,7 +56,7 @@ Statements in the documents carry epistemic tags (`[D]`, `[O]`, `[C]`, `[H]`, `[
 python -m venv .venv && . .venv/bin/activate
 pip install -r environment/requirements.txt
 # download the validation points (see data/README.md), then:
-python -I scripts/select_supercartas.py data/mapbiomas_85k_points_validation.shp
+python -I scripts/select_supercartas.py data/mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv
 ```
 
 ## Data and licences

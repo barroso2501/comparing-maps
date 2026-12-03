@@ -1,10 +1,10 @@
-CARTA_2,biome,biome_share,xmin,xmax,ymin,ymax,n_points,cropland,forest,other,pasture,savanna,hc_cropland,hc_forest,hc_other,hc_pasture,hc_savanna,min_count,sum_count,rank,rule_classes,selected_by,note,selected
-SC-23-X,CERRADO,1.0000,-53.9994,-51.0093,-18.0003,-16.0020,726,172,131,35,286,102,114,66,9,170,21,102,691,1,forest+savanna+pasture+cropland,rule,,True
-SB-22-Z,CERRADO,0.9557,-56.9854,-54.0024,-15.9974,-14.0012,655,118,152,54,231,100,73,87,15,143,22,100,601,2,forest+savanna+pasture+cropland,rule,,True
-SA-22-Z,CERRADO,0.5131,-53.9999,-51.0007,-14.0002,-12.0018,799,108,329,118,161,83,75,246,11,78,21,83,681,3,forest+savanna+pasture+cropland,,,False
-SE-22-Y,CERRADO,1.0000,-47.9967,-45.0018,-14.0004,-12.0016,734,127,82,66,118,341,77,26,16,57,61,82,668,4,forest+savanna+pasture+cropland,decision,D05 (2026-12-03): added by M. Barroso for savanna coverage in western Bahia / MATOPIBA,True
-SB-19-V,CERRADO,0.6452,-59.9994,-57.0026,-13.9961,-12.0010,823,165,391,24,78,165,106,309,3,56,60,78,799,5,forest+savanna+pasture+cropland,,,False
-SC-21-Z,AMAZÔNIA,1.0000,-62.9986,-60.0037,-11.9989,-10.0014,781,3,416,12,349,1,1,376,4,286,0,349,765,1,forest+pasture,rule,,True
-SG-23-V,AMAZÔNIA,0.9745,-50.9996,-48.0007,-5.9994,-4.0024,824,7,343,49,420,5,3,282,37,312,2,343,763,2,forest+pasture,,,False
-SD-23-V,AMAZÔNIA,1.0000,-47.9996,-45.0053,-3.9989,-2.0028,794,33,391,34,333,3,16,246,8,191,1,333,724,3,forest+pasture,,,False
-SC-21-X,AMAZÔNIA,0.6400,-47.9996,-45.0026,-5.9980,-4.0030,825,38,305,34,401,47,16,169,8,268,8,305,706,4,forest+pasture,,,False
+CARTA_2,biome,biome_share,xmin,xmax,ymin,ymax,n_points,n_training,cropland,forest,other,pasture,savanna,hc_cropland,hc_forest,hc_other,hc_pasture,hc_savanna,tr_cropland,tr_forest,tr_other,tr_pasture,tr_savanna,min_count,sum_count,rank,rule_classes,selected_by,note,selected
+SE-22-V,CERRADO,1.0000,-53.9994,-51.0093,-18.0003,-16.0020,726,0,172,131,35,286,102,114,66,9,170,21,0.0000,0.0000,0.0000,0.0000,0.0000,102,691,1,forest+savanna+pasture+cropland,rule,,True
+SD-21-Z,CERRADO,0.9557,-56.9854,-54.0024,-15.9974,-14.0012,655,6,118,152,54,231,100,73,87,15,143,22,0.0000,3.0000,0.0000,3.0000,0.0000,100,601,2,forest+savanna+pasture+cropland,rule,,True
+SD-23-V,CERRADO,1.0000,-47.9967,-45.0018,-14.0004,-12.0016,734,0,127,82,66,118,341,77,26,16,57,61,0.0000,0.0000,0.0000,0.0000,0.0000,82,668,3,forest+savanna+pasture+cropland,decision,D05 (2026-12-03): added by M. Barroso for savanna coverage (western Bahia / MATOPIBA),True
+SD-21-V,CERRADO,0.6756,-59.9994,-57.0026,-13.9961,-12.0010,823,74,165,391,24,78,165,106,309,3,56,60,12.0000,50.0000,1.0000,10.0000,1.0000,78,799,4,forest+savanna+pasture+cropland,,,False
+SD-22-Y,CERRADO,1.0000,-53.9959,-51.0104,-15.9993,-14.0012,710,0,78,106,78,337,111,50,59,12,254,27,0.0000,0.0000,0.0000,0.0000,0.0000,78,632,5,forest+savanna+pasture+cropland,,,False
+SC-20-Z,AMAZÔNIA,1.0000,-62.9986,-60.0037,-11.9989,-10.0014,781,223,3,416,12,349,1,1,376,4,286,0,2.0000,110.0000,3.0000,108.0000,0.0000,349,765,1,forest+pasture,rule,,True
+SB-22-X,AMAZÔNIA,0.9842,-50.9996,-48.0007,-5.9994,-4.0024,824,220,7,343,49,420,5,3,282,37,312,2,3.0000,88.0000,13.0000,116.0000,0.0000,343,763,2,forest+pasture,,,False
+SA-23-Y,AMAZÔNIA,1.0000,-47.9996,-45.0053,-3.9989,-2.0028,794,216,33,391,34,333,3,16,246,8,191,1,6.0000,115.0000,5.0000,89.0000,1.0000,333,724,3,forest+pasture,,,False
+SB-23-V,AMAZÔNIA,0.5685,-47.9996,-45.0026,-5.9980,-4.0030,825,152,38,306,33,401,47,16,169,8,268,8,10.0000,67.0000,2.0000,72.0000,1.0000,306,707,4,forest+pasture,,,False

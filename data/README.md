@@ -12,13 +12,16 @@ sampling design and visual interpretation of Landsat data (1985–2018)*. Zenodo
 
 | File | Use here | sha256 |
 |---|---|---|
-| `mapbiomas_85k_points_validation.zip` (vector, internal date 2023-08-30) | supercarta selection (v0.2) | `ee7ce4e244be3255ddfbb7b96a7dc78389bfc10d44fff1c2d69599b2faacaddd` |
-| ↳ `mapbiomas_85k_points_validation.shp` | | `dcbe423ae5d80547a8b9a1483a620311f56271ae45b3d033255a0c6f8a42e73f` |
-| ↳ `mapbiomas_85k_points_validation.dbf` | | `86e44680b19afdb32414d22012ca60dd42dd181232f36335ef4881bd8f75955d` |
-| `mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv` (in a zip; 2024-08-20) | not yet used (D06) | CSV starts with `e0ad3451ff3724ba` (full hash to be recorded) |
+| `mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv` (CSV, internal date 2024-08-20) | **reference (D06)**; supercarta selection | `e0ad3451ff3724ba05843946cbe84823b22016c5a4380ab1ff9452b2748f3d35` |
+| ↳ zip as received in this project | | `043c8bb9cff486c027e2022a55e32d61e10473df5dfde8df704351252fc63b82` |
+| `mapbiomas_85k_points_validation.zip` (vector, internal date 2023-08-30) | not used (wrong supercarta names, F01 in `docs/04`) | `ee7ce4e244be3255ddfbb7b96a7dc78389bfc10d44fff1c2d69599b2faacaddd` |
 
-Known issues (KB fact sheet): in the vector file the `LON`/`LAT` attributes are swapped (use the
-geometry); the two versions differ in classes, weights and the `BIOMA_250K` field.
+The CSV inside the zip received here was named `…_v1.csv.csv` (double extension); rename it to
+`…_v1.csv` or pass the actual name to the scripts.
+
+Known issues (KB fact sheet and `docs/04`, F01): in the vector file the `LON`/`LAT` attributes are
+swapped and the supercarta names are wrong; the two versions also differ in classes, weights and
+the `BIOMA_250K` field. The CSV uses a comma as decimal separator.
 
 ## Land cover products
 

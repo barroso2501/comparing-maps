@@ -1,37 +1,31 @@
 {
   "script": "scripts/select_supercartas.py",
-  "run_utc": "2026-12-03T16:57:06+00:00",
+  "run_utc": "2026-12-03T17:12:00+00:00",
   "python": "3.13.18",
-  "pyshp": "3.1.11",
   "pandas": "3.0.5",
-  "inputs": {
-    "mapbiomas_85k_points_validation.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
-    "mapbiomas_85k_points_validation.dbf": "86e44680b19afdb32414d22012ca60dd42dd181232f36335ef4881bd8f75955d",
-    "mapbiomas_85k_points_validation.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
-    "mapbiomas_85k_points_validation.qmd": "7f46e8cbb440c7aa852e857fc708dcf01e8ff47868a88dd3b667cc8c4d866e0c",
-    "mapbiomas_85k_points_validation.shp": "dcbe423ae5d80547a8b9a1483a620311f56271ae45b3d033255a0c6f8a42e73f",
-    "mapbiomas_85k_points_validation.shx": "a3b78b686586d54dd225bba1aa1602e228a8da0139485226ac1f43d9b4e07f6f"
+  "input": {
+    "mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv.csv": "e0ad3451ff3724ba05843946cbe84823b22016c5a4380ab1ff9452b2748f3d35"
   },
   "n_points_file": 85152,
-  "n_points_used": 85076,
+  "n_points_used": 85082,
   "year": 2020,
-  "target_codes": {
+  "target_classes": {
     "forest": [
-      3
+      "FORMAÇÃO FLORESTAL"
     ],
     "savanna": [
-      4
+      "FORMAÇÃO SAVÂNICA"
     ],
     "pasture": [
-      15
+      "PASTAGEM"
     ],
     "cropland": [
-      19,
-      20,
-      36
+      "LAVOURA TEMPORÁRIA",
+      "CANA",
+      "LAVOURA PERENE"
     ]
   },
-  "excluded_code": 27,
+  "excluded_class": "NÃO OBSERVADO",
   "rules": {
     "CERRADO": {
       "n": 2,
@@ -51,6 +45,6 @@
     }
   },
   "added_by_decision": {
-    "SE-22-Y": "D05 (2026-12-03): added by M. Barroso for savanna coverage in western Bahia / MATOPIBA"
+    "SD-23-V": "D05 (2026-12-03): added by M. Barroso for savanna coverage (western Bahia / MATOPIBA)"
   }
 }

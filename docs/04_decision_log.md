@@ -10,8 +10,8 @@ one it replaces.
 | D02 | 2026-12-03 | Year 2020 | decided |
 | D03 | 2026-12-03 | Only products already in Google Earth Engine | decided |
 | D04 | 2026-12-03 | Legend option C (two levels) | decided; crosswalk not frozen |
-| D05 | 2026-12-03 | Supercartas: SC-21-Z (Amazon); SC-23-X, SB-22-Z, SE-22-Y (Cerrado) | decided |
-| D06 | — | Version of the reference points for the analysis | **pending** |
+| D05 | 2026-12-03 | Supercartas: SC-20-Z (Amazon); SE-22-V, SD-21-Z, SD-23-V (Cerrado) (names as in the CSV; see D06) | decided |
+| D06 | 2026-12-03 | Reference points: CSV version | adopted |
 
 ---
 
@@ -55,24 +55,32 @@ one it replaces.
   trees (open choice `02` §5.1, with a sensitivity analysis); (2) level-2 diagnostics are not accuracy
   figures and must not be read as such.
 - **Pending:** freeze `02` (choices §5.1–5.4; class values `[check]`) before any result.
+- **Under discussion (2026-12-03):** M. Barroso proposed scoring each (reference, product) class
+  pair as correct / acceptable / error from the product's own definitions (`02` §7). If adopted, it
+  replaces the fixed level-1 grouping and closes choices §5.1 and §5.4.
 
 ### D05. Supercartas
 
-- **Rule** fixed before any product extraction (`03` §4). Rule picks: SC-21-Z (Amazon), SC-23-X and
-  SB-22-Z (Cerrado).
-- **Added by decision:** SE-22-Y (Cerrado, western Bahia / MATOPIBA), chosen by M. Barroso on
+- **Rule** fixed before any product extraction (`03` §4). Rule picks: SC-20-Z (Amazon), SE-22-V and
+  SD-21-Z (Cerrado).
+- **Added by decision:** SD-23-V (Cerrado, western Bahia / MATOPIBA), chosen by M. Barroso on
   2026-12-03 among options presented by Claude, for savanna coverage; 4th by the rule.
-- **Critical test:** (1) the two rule picks are neighbours with similar landscapes; (2) SE-22-Y was
+- **Critical test:** (1) the two rule picks are neighbours with similar landscapes; (2) SD-23-V was
   chosen after seeing reference counts (not product results), so it does not breach rule 1, but the
-  selection is no longer purely rule-based; (3) SE-22-Y is not the most savanna-rich Cerrado
+  selection is no longer purely rule-based; (3) SD-23-V is not the most savanna-rich Cerrado
   supercarta (`03` §4); (4) four supercartas are case studies.
 
-### D06. Version of the reference points (pending)
+### D06. Version of the reference points: CSV
 
-- **Options:** vector version (2023; codes; no "Treinamento" flag; weight unit unconfirmed) or CSV
-  (2024; revised labels; weights in pixels; "Treinamento" flag).
-- **Proposal:** CSV labels and weights, joined to the vector geometry by `TARGETID`; declare files
-  and hashes. Requires the CSV in this project.
+- **Adopted** 2026-12-03, as proposed by Claude, after M. Barroso supplied the CSV
+  (`mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv`, sha256 `e0ad3451…3d35`).
+- **Why:** revised labels; weights in 30 m pixels; "Treinamento" flag; coordinates identical to the
+  vector geometry; supercarta names consistent with the location (93 %), unlike the vector file
+  (F01). The vector file is no longer needed.
+- **Critical test:** (1) the CSV carries class names, not codes; the name → code table is derived
+  (KB fact sheet §4) and codes 19/20 follow the old legend; (2) which version MapBiomas used for its
+  own accuracy assessment is unknown [L]; (3) the meaning of "Treinamento" and of `CONCORD = 4` is
+  undocumented [L].
 
 ---
 
@@ -86,4 +94,4 @@ one it replaces.
 
 | ID | Date | Finding | Sent? |
 |---|---|---|---|
-| F01 | 2026-12-03 | Supercarta names (`CARTA_2`, vector version) do not follow the IBGE/IMW sheet nomenclature of the points' location: 0.3 % of points match on the 1:1,000,000 prefix (e.g. `SD-22-X` for points in Rondônia, around 62° W) [O]. Supercartas are ~3° × 2° boxes (some larger). | no |
+| F01 | 2026-12-03 | In the **vector** file (2023-08-30) the supercarta names (`CARTA_2`) differ from the CSV names for **100 %** of the points (same `TARGETID`, identical coordinates), and match the IBGE/IMW 1:1,000,000 sheet of the location for only 0.3 % of the points (CSV: 93 %). The vector names refer to the wrong boxes: e.g. the box 63–60° W / 10–12° S is `SC-20-Z` in the CSV and `SC-21-Z` in the vector file [O]. Anyone selecting or reporting supercartas with the vector file gets wrong names. Supercartas are ~3° × 2° boxes (some larger). | no |

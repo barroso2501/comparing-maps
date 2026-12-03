@@ -1,8 +1,8 @@
 # Overview
 
-**Version:** 0.2 · **Updated:** 2026-12-03 · **Owner:** Mario Barroso Ramos Neto ·
-**Status:** design stage. Year, products and legend approach decided; Cerrado supercartas and the
-version of the reference points pending; crosswalk not yet frozen.
+**Version:** 0.2.1 · **Updated:** 2026-12-03 · **Owner:** Mario Barroso Ramos Neto ·
+**Status:** design stage. Year, products, legend approach, supercartas and version of the
+reference points decided; crosswalk (acceptance rules) under discussion, not frozen.
 
 ## Question
 
@@ -14,11 +14,11 @@ checked against the same reference: the MapBiomas validation points?
 
 | Item | Status |
 |---|---|
-| Areas | Supercartas (strata of the MapBiomas point sample). Amazon: **SC-21-Z**. Cerrado: **pending** between options in `03` §4 |
+| Areas | Supercartas (strata of the MapBiomas point sample). Amazon: **SC-20-Z**. Cerrado: **SE-22-V, SD-21-Z, SD-23-V** (`03` §4) |
 | Target classes | Forest, savanna, pasture, cropland, on two legend levels (`02`) |
 | Year | **2020** (decision D02) |
 | Products | Only products already in Google Earth Engine (decision D03; list in `01`) |
-| Reference | MapBiomas validation points, year 2020 labels (`03`) |
+| Reference | MapBiomas validation points, CSV version (D06), year 2020 labels (`03`) |
 | Out of scope | Own field or photo-interpreted sample (deferred); re-assessment of the official MapBiomas accuracy; change analysis |
 
 **Change from v0.1:** v0.1 targeted a ~500 km² area with an own reference sample. A 500 km² area
@@ -60,7 +60,7 @@ was designed to support estimates (D01).
 
 ## Next steps
 
-1. Choose the Cerrado supercartas (`03` §4) and the version of the reference points (D06).
+1. Agree the acceptance rules of the legend (`02`), including the reviewer's objections.
 2. Resolve the `[check]` items in `01` (assets, versions, class values) by inspecting each asset in GEE.
 3. Freeze the crosswalk (`02`), including the open choices in `02` §5.
 4. Write the extraction script (GEE): product classes at each reference point, by the point-to-pixel
@@ -72,4 +72,5 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-03 | 0.2.1 | Reference points: CSV version adopted (D06). Supercarta names corrected to the CSV names (the vector file's names do not match the points' location, F01); same four areas: SC-20-Z, SE-22-V, SD-21-Z, SD-23-V. "Treinamento" points counted (223 in SC-20-Z) |
 | 2026-12-03 | 0.2 | First repository release, in English. Scope moved to supercartas (D01); year 2020 (D02); GEE-only products (D03); legend option C (D04); supercarta selection rule and counts (D05); literature notes (Venter et al. 2022; Li et al. 2025) |

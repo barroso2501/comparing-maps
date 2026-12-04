@@ -1,9 +1,10 @@
 # Overview
 
-**Version:** 0.3.1 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.3.2 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
-quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); not frozen.
+quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); all method choices closed; freeze blocked only by
+`[check]` items (`02` §9).
 
 ## Question
 
@@ -61,7 +62,8 @@ was designed to support estimates (D01).
 
 ## Next steps
 
-1. M. Barroso decides the remaining items in `02` §9 (pasture × crops; definition-against-definition rule).
+1. Close the `[check]` items listed in `02` §9 (GEE pixel values; GLC_FCS30D, GPW, JRC, GLAD definitions;
+   MapBiomas legend wording), then freeze.
 2. Resolve the `[check]` items in `01` and `02` (assets, versions, class values; GLC_FCS30D, GPW, JRC
    and GLAD definitions; MapBiomas legend wording against the PDF).
 3. Freeze the crosswalk (`02` and `crosswalk/relation_matrix_*.csv`), including `02` §8.
@@ -74,6 +76,7 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.3.2 | Pasture × crops (Dynamic World, Esri) = overlaps and rule "definition against definition" confirmed by M. Barroso; his observation that MapBiomas Landsat and Sentinel maps share the native vegetation classes recorded [O]; remaining freeze blockers listed in `02` §9 |
 | 2026-12-04 | 0.3.1 | Scoring rule decided: B4 bounds as main rule, B2 (level 1) as secondary table (D08) |
 | 2026-12-04 | 0.3 | Crosswalk in two layers (D07): layer A, relation between class definitions (equivalent / contains / overlaps / disjoint) with quoted definitions of WorldCover v100, Dynamic World, Esri, GLC_FCS30D (names only) and the MapBiomas col. 11 legend; machine-readable matrix in `crosswalk/`; layer B, scoring rule, four options with critique (D08, open). "Savanna" defined as MapBiomas class 4. Correction: Dynamic World *grass* does list pastures. Point-to-pixel rule now refers to the CSV coordinates (D06) |
 | 2026-12-03 | 0.2.1 | Reference points: CSV version adopted (D06). Supercarta names corrected to the CSV names (the vector file's names do not match the points' location, F01); same four areas: SC-20-Z, SE-22-V, SD-21-Z, SD-23-V. "Treinamento" points counted (223 in SC-20-Z) |

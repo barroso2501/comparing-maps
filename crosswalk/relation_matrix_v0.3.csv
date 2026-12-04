@@ -10,7 +10,7 @@ WorldCover_v100,11,Wetland,Tree cover,10,overlaps,C,parque de cerrado / veredas 
 WorldCover_v100,12,Grassland,Grassland,30,overlaps,D/C,campo limpo,
 WorldCover_v100,12,Grassland,Shrubland,20,overlaps,D/C,campo sujo with >=10% shrubs,
 WorldCover_v100,15,Pasture,Grassland,30,contains,D,lists pastures; irrespective of grazing,
-WorldCover_v100,15,Pasture,Tree cover,10,disjoint,C,definition vs definition (rule 2),02 §9.3
+WorldCover_v100,15,Pasture,Tree cover,10,disjoint,C,definition vs definition (rule 2; decided 2026-12-04),
 WorldCover_v100,19,Temporary crop,Cropland,40,equivalent,D/C,annual; harvestable within 12 months,
 WorldCover_v100,19,Temporary crop,Grassland,30,overlaps,D,may contain uncultivated cropland in the reference year,
 WorldCover_v100,20,Sugar cane,Cropland,40,contains,C;check,ratoon cane harvested yearly,
@@ -29,7 +29,7 @@ DynamicWorld_V1,11,Wetland,grass,2,overlaps,C,wet grassland without obvious wate
 DynamicWorld_V1,12,Grassland,grass,2,overlaps,D,natural meadows and fields with sparse or no tree cover,
 DynamicWorld_V1,12,Grassland,shrub_and_scrub,5,overlaps,D/C,bushes shrubs and tufts of grass,
 DynamicWorld_V1,15,Pasture,grass,2,contains,D,Pastures listed as example,
-DynamicWorld_V1,15,Pasture,crops,4,overlaps,D,human planted/plotted grasses; Hay,02 §9.2
+DynamicWorld_V1,15,Pasture,crops,4,overlaps,D,human planted/plotted grasses; Hay (decided 2026-12-04),
 DynamicWorld_V1,19,Temporary crop,crops,4,contains,D,corn wheat soy; fallow plots,
 DynamicWorld_V1,20,Sugar cane,crops,4,contains,C,planted grass crop,
 DynamicWorld_V1,36,Perennial crop,trees,1,overlaps,D,plantations such as apples bananas citrus rubber,
@@ -44,7 +44,7 @@ Esri_IO_9class,11,Wetland,Flooded vegetation,check,overlaps,D/C,as Dynamic World
 Esri_IO_9class,11,Wetland,Rangeland,check,overlaps,C,as Dynamic World,
 Esri_IO_9class,12,Grassland,Rangeland,check,contains,D,natural meadows and fields with sparse to no tree cover + scrub,
 Esri_IO_9class,15,Pasture,Rangeland,check,contains,D,pastures listed,
-Esri_IO_9class,15,Pasture,Crops,check,overlaps,D,human planted/plotted grasses,02 §9.2
+Esri_IO_9class,15,Pasture,Crops,check,overlaps,D,human planted/plotted grasses (decided 2026-12-04),
 Esri_IO_9class,19,Temporary crop,Crops,check,contains,D,corn wheat soy fallow plots,
 Esri_IO_9class,20,Sugar cane,Crops,check,contains,C,grasses and crops not at tree height,
 Esri_IO_9class,36,Perennial crop,Trees,check,overlaps,D,plantations,

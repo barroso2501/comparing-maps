@@ -1,6 +1,6 @@
 # Legend crosswalk: class relations and scoring rule
 
-**Version:** 0.3.1 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN.**
+**Version:** 0.3.2 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
 Layer A (class relations, §5) is adopted as the method (D07); its cells are a draft until the
 `[check]` items are closed. Layer B (scoring rule, §6) is decided: **B4 bounds, with B2 as a secondary table** (D08).
 By rule 1, this crosswalk is frozen (status changed to FROZEN, with date, in `04`) **before** any
@@ -107,7 +107,7 @@ Thematic products (binary):
 | **overlaps (∩)** | A threshold or criterion of the product **cuts through** the defined range of the reference class: part of it goes to this product class, part to another. Also used when the product class is narrower than the reference class |
 | **disjoint (∅)** | The definitions are incompatible on the cover dimension |
 
-Reading rules (agreed with M. Barroso, 2026-12-04, D07, except rule 2):
+Reading rules (agreed with M. Barroso, 2026-12-04, D07):
 
 1. **Cover dimension.** The relation is judged on land cover (life form, cover fraction, height).
    The lack of a *use* class (planted pasture, crop type) is a limitation of the product, not an
@@ -116,10 +116,14 @@ Reading rules (agreed with M. Barroso, 2026-12-04, D07, except rule 2):
    as its legend defines it. Atypical instances (a pasture with scattered remnant trees, a
    shrub-invaded pasture) do not change the cell. Example: Pasture × WorldCover Tree cover is
    disjoint, although a pasture with ≥ 10 % tree canopy is Tree cover by WorldCover's definition.
-   **To be confirmed by M. Barroso** (§9, item 3).
+   Confirmed by M. Barroso, 2026-12-04.
 3. **The reference definitions are those of the MapBiomas collection 11 legend** (Cerrado text where
    the legend differs by biome). The points were interpreted earlier, with the legend of an older
-   collection; whether the definitions changed is [L].
+   collection; whether the definitions changed between that collection and col. 11 is [L].
+   M. Barroso checked on the MapBiomas platform that the Landsat (30 m) and Sentinel (10 m) maps
+   use the same native vegetation classes [O, M. Barroso, 2026-12-04]. This supports using one set
+   of native-class definitions across MapBiomas products; it does not close the [L] on older
+   collections.
 4. A cell is **[check]** when the product definition was not read in the official source in this
    version (GLC_FCS30D, GPW, JRC, GLAD); such cells cannot be frozen.
 5. Every cell not listed below is **disjoint**.
@@ -239,7 +243,7 @@ mínima" vs ≥ 10 %) [C]; 36 × Cropland (explicitly excluded) [D].
 | 12 Grassland | grass | ∩ overlaps | campo limpo: "natural meadows and fields with sparse or no tree cover" | [D] |
 | 12 Grassland | shrub_and_scrub | ∩ overlaps | campo sujo: "bushes, shrubs, and tufts of grass" | [D]/[C] |
 | 15 Pasture | grass | ⊃ contains | "Pastures" listed as an example | [D] |
-| 15 Pasture | crops | ∩ overlaps **[§9, item 2]** | "human planted/plotted … grasses"; "Hay" | [D] |
+| 15 Pasture | crops | ∩ overlaps (decided, §9.2) | "human planted/plotted … grasses"; "Hay" | [D] |
 | 19 Temporary crop | crops | ⊃ contains | "corn, wheat, soy"; "fallow plots of structured land" | [D] |
 | 20 Sugar cane | crops | ⊃ contains | planted grass crop | [C] |
 | 36 Perennial crop | trees | ∩ overlaps | "plantations such as apples, bananas, citrus, and rubber" | [D] |
@@ -261,7 +265,7 @@ relied on the definitions as quoted by Venter et al. (2022).
 | 11 Wetland | Flooded vegetation; Rangeland | ∩ overlaps | as Dynamic World | [D]/[C] |
 | 12 Grassland | Rangeland | ⊃ contains | "natural meadows and fields with sparse to no tree cover" + scrub | [D] |
 | 15 Pasture | Rangeland | ⊃ contains | "pastures" listed | [D] |
-| 15 Pasture | Crops | ∩ overlaps **[§9, item 2]** | "human planted/plotted … grasses" vs Rangeland "not a plotted field" | [D] |
+| 15 Pasture | Crops | ∩ overlaps (decided, §9.2) | "human planted/plotted … grasses" vs Rangeland "not a plotted field" | [D] |
 | 19 Temporary crop | Crops | ⊃ contains | "corn, wheat, soy, fallow plots" | [D] |
 | 20 Sugar cane | Crops | ⊃ contains | "grasses, and crops not at tree height" | [C] |
 | 36 Perennial crop | Trees; Crops | ∩ overlaps | "plantations" vs "crops not at tree height" | [D]/[C] |
@@ -374,15 +378,24 @@ interpreter's linguistic scale.
 ## 9. To be decided by M. Barroso before freezing
 
 1. ~~Scoring rule~~: **decided**, B4 + B2 secondary (D08).
-2. **Pasture × Crops in Dynamic World and Esri.** The note of 2026-12-04 gave "pasture × crop = error"
-   as an example. Both definitions include "planted/plotted … grasses" (Dynamic World also "Hay"),
-   so on the cover dimension the cell is **overlaps**, not disjoint. Recommendation: overlaps, since
-   the rule is that each cell follows the quoted definition. Under B3 this changes nothing; under B4
-   it widens the pasture interval of these two products.
-3. **Rule 2 of §5.1** (definition against definition): it makes Pasture × WorldCover Tree cover
-   disjoint, as in the example of 2026-12-04, although WorldCover would legitimately call a pasture
-   with ≥ 10 % tree canopy Tree cover. Recommendation: keep rule 2; report the pasture points mapped
-   as Tree cover separately in the cross-tabulation.
+2. ~~Pasture × Crops in Dynamic World and Esri~~: **decided, overlaps** (M. Barroso, 2026-12-04,
+   D07). Both definitions include "planted/plotted … grasses" (Dynamic World also "Hay").
+3. ~~Rule 2 of §5.1~~: **decided, kept** (M. Barroso, 2026-12-04, D07). Pasture × WorldCover Tree
+   cover is disjoint; pasture points mapped as Tree cover are reported separately in the
+   cross-tabulation.
+
+**All method choices are closed.** What still blocks the freeze (rule 4 of §5.1: a [check] cell
+cannot be frozen):
+
+1. Pixel values read from the GEE assets in the four supercartas (Esri Rangeland 9 or 11; MapBiomas
+   col. 11 crop codes; GLC_FCS30D band for 2020) (`01` §3).
+2. Official definitions of GLC_FCS30D (user guide), GPW, JRC GFC2020 and GLAD forest height (§5.3,
+   §5.5).
+3. Wording of the MapBiomas col. 11 legend quotes against the PDF (§10).
+
+Cells tagged only [C] (judgement on definitions without numbers) do not block the freeze; they are
+listed for sensitivity. Ribeiro & Walter cover figures (§3) are context, not a cell basis, and do
+not block it either.
 
 ## 10. Sources of the class definitions (accessed 2026-12-04)
 

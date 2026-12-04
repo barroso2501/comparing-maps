@@ -96,7 +96,7 @@ one it replaces.
 - **Reading rules:** (1) relations are judged on the **cover** dimension; the absence of a use class
   (e.g. planted pasture) is a product limitation, not an error (pasture × grass = contains);
   (2) definition against definition, not instance against instance [proposed by Claude,
-  confirmation pending, `02` §9.3]; (3) reference definitions = MapBiomas collection 11 legend.
+  confirmed by M. Barroso 2026-12-04]; (3) reference definitions = MapBiomas collection 11 legend.
 - **Savanna concept (M. Barroso):** savanna is a physiognomic gradient between forest and grassland;
   in this project "savanna" is **MapBiomas class 4** only (cerrado sensu stricto); campo sujo / limpo
   are class 12, parque de cerrado is class 11 [D, legend col. 11]. The term "savanna grassland" is
@@ -122,7 +122,11 @@ one it replaces.
   source (Venter et al. 2022).
 - **Departure from the example given on 2026-12-04:** "pasture × crop = error" holds for WorldCover
   and GLC_FCS30D [check], but the Dynamic World and Esri *crops* definitions include planted grasses
-  (and "Hay"), so the draft cell is **overlaps** (`02` §9.2). M. Barroso to confirm.
+  (and "Hay"), so the cell is **overlaps** (`02` §9.2). Confirmed by M. Barroso, 2026-12-04.
+- **Observation (M. Barroso, 2026-12-04) [O]:** on the MapBiomas platform, the Landsat (30 m) and
+  Sentinel (10 m) maps use the same native vegetation classes. Supports one set of native-class
+  definitions across MapBiomas products; does not tell whether the definitions differ from those of
+  the older collection used to interpret the points ([L], rule 3).
 
 ### D08. Scoring rule (layer B): B4 bounds, B2 secondary
 
@@ -137,8 +141,7 @@ one it replaces.
   shares per product and class add reporting load.
 - **Decision:** **B4 as the main rule, B2 as a secondary table.** Decided by M. Barroso,
   2026-12-04 (decision card), choosing Claude's recommendation. No comparison result existed.
-- **Still open before freezing:** `02` §9 items 2 (pasture × crops in Dynamic World / Esri) and 3
-  (definition-against-definition rule); per-class bound rules for user's accuracy and area, to be
+- **Still open before freezing:** the `[check]` items of `02` §9; per-class bound rules for user's accuracy and area, to be
   written in the analysis script before results.
 
 ---
@@ -148,6 +151,7 @@ one it replaces.
 | Date | Status | Note |
 |---|---|---|
 | 2026-12-03 | DRAFT | `02` v0.2 |
+| 2026-12-04 | DRAFT | `02` v0.3.2: `02` §9 items 2–3 decided (overlaps; rule 2 kept); all method choices closed; freeze blocked only by `[check]` items (`02` §9) |
 | 2026-12-04 | DRAFT | `02` v0.3.1: scoring rule B4 + B2 decided (D08); `02` §9 items 2–3 open |
 | 2026-12-04 | DRAFT | `02` v0.3: two layers (D07); layer A cells drafted with quoted definitions; layer B open (D08); items for M. Barroso in `02` §9 |
 

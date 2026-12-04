@@ -1,5 +1,5 @@
 /**
- * gee_extract_points.js  —  comparing-maps, v0.4.3 (2026-12-04)
+ * gee_extract_points.js  —  comparing-maps, v0.4.4 (2026-12-04)
  *
  * WHAT IT DOES
  *   For each reference point of the four pilot supercartas, reads the 2020 class of every product
@@ -45,7 +45,8 @@
  * OUTPUT: extract_points_2020.csv, one row per point × product (≈ 2,896 × 9 rows), columns:
  *   TARGETID, CARTA_2, product, asset_id, rule ('pixel' or '3x3_majority'),
  *   value (class by the rule), value_centre (centre pixel), tie (1 if the 3×3 majority tied and the
- *   centre was used), n_nodata_window (no-data pixels in the 3×3 window), tile (tile used, if tiled),
+ *   centre was used), n_nodata_window (no-data pixels in the 3×3 window), tile (tile used, if tiled;
+ *   empty for products stored as one image), n_scenes (Dynamic World: scenes in the point's composite),
  *   year, script, run_utc.
  */
 
@@ -55,7 +56,7 @@
 
 var POINTS_ASSET = 'PASTE/THE/FULL/ID/OF/YOUR/POINTS/ASSET/HERE';   // see "BEFORE RUNNING" above
 var MODE = 'test';        // 'test' = 5 points, printed in the Console; 'export' = all points, to Drive
-var SCRIPT_ID = 'gee_extract_points.js v0.4.3';
+var SCRIPT_ID = 'gee_extract_points.js v0.4.4';
 var YEAR = 2020;
 var DRIVE_FOLDER = 'comparing-maps';
 var RUN_UTC = new Date().toISOString();
@@ -63,6 +64,8 @@ var NODATA = -1;                         // value written where a product has no
 // To re-run only some products after a failure, list their names here (e.g. ['DynamicWorld']);
 // leave empty to run all.
 var ONLY_PRODUCTS = [];
+// Added to the export name, to tell partial exports apart (e.g. '_sem_DW' and '_DW').
+var EXPORT_SUFFIX = '';
 
 var START = ee.Date.fromYMD(YEAR, 1, 1);
 var END = START.advance(1, 'year');
@@ -88,16 +91,18 @@ var points = raw.map(function (f) {
 print('Points per supercarta (expect SC-20-Z 781, SD-21-Z 655, SD-23-V 734, SE-22-V 726):',
   points.aggregate_histogram('CARTA_2'));
 print('Columns of the uploaded table (LON and LAT must be there):', raw.first().propertyNames());
-// Region used to filter large collections: the four supercarta boxes (not one big rectangle
-// around all of them, which would pull thousands of useless Dynamic World scenes).
+// Region used to filter large collections: the four supercarta boxes, widened by 0.01° (~1 km)
+// because 2 points lie a few tens of metres outside the nominal 3° × 2° boxes (TARGETID 57783,
+// SD-23-V, and 43988, SE-22-V; found in the v0.4.3 test: 2,894 of 2,896 inside).
+var M = 0.01;
 var REGION = ee.Geometry.MultiPolygon([
-  ee.Geometry.Rectangle([-54, -18, -51, -16], 'EPSG:4326', false).coordinates(),
-  ee.Geometry.Rectangle([-57, -16, -54, -14], 'EPSG:4326', false).coordinates(),
-  ee.Geometry.Rectangle([-48, -14, -45, -12], 'EPSG:4326', false).coordinates(),
-  ee.Geometry.Rectangle([-63, -12, -60, -10], 'EPSG:4326', false).coordinates()
+  ee.Geometry.Rectangle([-54 - M, -18 - M, -51 + M, -16 + M], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-57 - M, -16 - M, -54 + M, -14 + M], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-48 - M, -14 - M, -45 + M, -12 + M], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-63 - M, -12 - M, -60 + M, -10 + M], 'EPSG:4326', false).coordinates()
 ], 'EPSG:4326', false);
 
-print('Points with a valid location inside the supercartas (expect 2,896):',
+print('Points with a valid location inside the (widened) supercartas (expect 2,896):',
   points.filterBounds(REGION).size());
 
 // In test mode, keep only 5 points (one per supercarta at least is not guaranteed; enough to see
@@ -256,24 +261,31 @@ var PRODUCTS = [
      return readTiled(tiles, null, '3x3_majority', CLASSES.Esri_IO);
    }},
 
-  // Dynamic World: annual composite = mode of `label` over the 2020 scenes, built separately for
-  // each Sentinel-2 tile (MGRS; the last 6 characters of the scene id, e.g. 'T22KDG'), in that
-  // tile's projection, so that all scenes of a composite share one grid.
+  // Dynamic World: annual composite = mode of `label` over the 2020 scenes. Built POINT BY POINT:
+  // for each point, only the 2020 scenes that contain it, and only those of one Sentinel-2 tile
+  // (MGRS id = last 6 characters of the scene id), so the composite has a single grid. This keeps
+  // the memory small (v0.4.3 ran out of memory building whole-tile composites from 3,611 scenes).
+  // The `tile` column gives the Sentinel-2 tile used for each point.
   {name: 'DynamicWorld', rule: '3x3_majority', id: 'GOOGLE/DYNAMICWORLD/V1',
    count: function () { return ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).size(); },
    read: function () {
-     var ic = ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).select('label')
-       .map(function (im) { return im.set('mgrs', ee.String(im.get('system:index')).slice(-6)); });
-     var tileIds = ee.List(ic.aggregate_array('mgrs')).distinct();
-     var tiles = tileIds.map(function (tid) {
-       var sub = ic.filter(ee.Filter.eq('mgrs', tid));
-       var first = ee.Image(sub.first());
+     var id = this.id;
+     return points.map(function (f) {
+       var scenes = ee.ImageCollection(id).filterDate(START, END).filterBounds(f.geometry())
+         .select('label');
+       var first = ee.Image(scenes.first());
+       var tid = ee.String(first.get('system:index')).slice(-6);
+       var same = scenes.filter(ee.Filter.stringEndsWith('system:index', tid));
        var proj = first.select('label').projection();
-       var comp = sub.reduce(ee.Reducer.mode()).setDefaultProjection(proj);
-       // footprint = union of all 2020 scenes of the tile (one scene may cover only part of it)
-       return ee.Dictionary({image: comp, proj: proj, geom: sub.geometry(), tile: tid});
+       var comp = same.reduce(ee.Reducer.mode()).setDefaultProjection(proj);
+       var row = ee.Feature(readMajority(comp, proj, ee.FeatureCollection([f]), CLASSES.DynamicWorld)
+         .first());
+       row = row.set('tile', tid).set('n_scenes', same.size());
+       // A point with no 2020 scene gets no data (-1) instead of stopping the whole export.
+       var empty = ee.Feature(null, {TARGETID: f.get('TARGETID'), CARTA_2: f.get('CARTA_2'),
+         v: NODATA, vc: NODATA, tie: 0, nnd: 9, tile: 'NO SCENES', n_scenes: 0});
+       return ee.Feature(ee.Algorithms.If(scenes.size().gt(0), row, empty));
      });
-     return readTiled(tiles, null, '3x3_majority', CLASSES.DynamicWorld);
    }}
 ];
 
@@ -307,13 +319,14 @@ PRODUCTS.forEach(function (p) {
       value: f.get('v'), value_centre: f.get('vc'), tie: f.get('tie'),
       n_nodata_window: f.get('nnd'),
       tile: ee.Algorithms.If(f.get('tile'), f.get('tile'), ''),
+      n_scenes: ee.Algorithms.If(f.get('n_scenes'), f.get('n_scenes'), ''),
       year: YEAR, script: SCRIPT_ID, run_utc: RUN_UTC
     });
   });
   // Test mode: show the 5 points of this product (an error appears on this product's line only).
   if (MODE === 'test') {
     print(p.name + ' — test values (5 points; value -1 = no data):',
-      rows.select(['TARGETID', 'value', 'value_centre', 'tie', 'n_nodata_window', 'tile']));
+      rows.select(['TARGETID', 'value', 'value_centre', 'tie', 'n_nodata_window', 'tile', 'n_scenes']));
   }
   tables.push(rows);
 });
@@ -324,10 +337,10 @@ var out = ee.FeatureCollection(tables).flatten();
 if (MODE === 'export') {
 Export.table.toDrive({
   collection: out,
-  description: 'extract_points_' + YEAR,
+  description: 'extract_points_' + YEAR + EXPORT_SUFFIX,
   folder: DRIVE_FOLDER,
   fileFormat: 'CSV',
   selectors: ['TARGETID', 'CARTA_2', 'product', 'asset_id', 'rule', 'value', 'value_centre', 'tie',
-              'n_nodata_window', 'tile', 'year', 'script', 'run_utc']
+              'n_nodata_window', 'tile', 'n_scenes', 'year', 'script', 'run_utc']
 });
 }

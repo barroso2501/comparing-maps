@@ -12,6 +12,8 @@ one it replaces.
 | D04 | 2026-12-03 | Legend option C (two levels) | decided; crosswalk not frozen |
 | D05 | 2026-12-03 | Supercartas: SC-20-Z (Amazon); SE-22-V, SD-21-Z, SD-23-V (Cerrado) (names as in the CSV; see D06) | decided |
 | D06 | 2026-12-03 | Reference points: CSV version | adopted |
+| D07 | 2026-12-04 | Crosswalk in two layers: class relation (layer A) separate from scoring rule (layer B); replaces the correct/acceptable/error proposal | adopted (method); cells draft |
+| D08 | 2026-12-04 | Scoring rule (layer B): **B4 bounds** as main rule, B2 (level 1) as secondary table | decided |
 
 ---
 
@@ -54,10 +56,10 @@ one it replaces.
 - **Critical test:** (1) level 1 still penalises global products where dense cerrado is mapped as
   trees (open choice `02` §5.1, with a sensitivity analysis); (2) level-2 diagnostics are not accuracy
   figures and must not be read as such.
-- **Pending:** freeze `02` (choices §5.1–5.4; class values `[check]`) before any result.
+- **Pending:** freeze `02` (layer B, D08; items `02` §9; class values `[check]`) before any result.
 - **Under discussion (2026-12-03):** M. Barroso proposed scoring each (reference, product) class
-  pair as correct / acceptable / error from the product's own definitions (`02` §7). If adopted, it
-  replaces the fixed level-1 grouping and closes choices §5.1 and §5.4.
+  pair as correct / acceptable / error from the product's own definitions (`02` §7 of v0.2.1).
+  **Superseded by D07** (2026-12-04): relation and scoring split into two layers.
 
 ### D05. Supercartas
 
@@ -82,6 +84,63 @@ one it replaces.
   own accuracy assessment is unknown [L]; (3) the meaning of "Treinamento" and of `CONCORD = 4` is
   undocumented [L].
 
+### D07. Two-layer crosswalk: class relation and scoring rule
+
+- **Decided by:** M. Barroso, 2026-12-04 (project chat), on a proposal by Claude. Replaces the
+  correct / acceptable / error matrix under discussion in v0.2.1 (`02` §7 of that version). No
+  comparison result exists, so rule 1 is not breached.
+- **What:** layer A records, for each (reference class, product class) pair, the relation between
+  the two **definitions**: equivalent / contains / overlaps / disjoint, each cell with the quoted
+  definitions that support it (`02` §5; `crosswalk/relation_matrix_v0.3.csv`). Layer B (D08) says
+  how each relation is scored.
+- **Reading rules:** (1) relations are judged on the **cover** dimension; the absence of a use class
+  (e.g. planted pasture) is a product limitation, not an error (pasture × grass = contains);
+  (2) definition against definition, not instance against instance [proposed by Claude,
+  confirmation pending, `02` §9.3]; (3) reference definitions = MapBiomas collection 11 legend.
+- **Savanna concept (M. Barroso):** savanna is a physiognomic gradient between forest and grassland;
+  in this project "savanna" is **MapBiomas class 4** only (cerrado sensu stricto); campo sujo / limpo
+  are class 12, parque de cerrado is class 11 [D, legend col. 11]. The term "savanna grassland" is
+  not used. The relation savanna × tree class depends on each product's tree-cover threshold.
+- **Why:** separating "what the legends say" from "how we count" lets the scoring rule be criticised
+  and varied in sensitivity without re-opening the class relations, and makes every cell auditable
+  against a quoted source.
+- **Critical test:**
+  1. *The relations are still judgements.* MapBiomas definitions carry no numbers ("dossel
+     contínuo", "cobertura arbórea mínima"), so cells such as Forest × GLC_FCS30D open forest are [C].
+     Mitigation: each cell tagged; the [C] cells listed for sensitivity.
+  2. *Definitions are not what the models learned.* A product's class is what its training data and
+     classifier produced, not its text. Layer A describes the legends; the cross-tabulation shows
+     the maps.
+  3. *Reference definitions may not be those used by the interpreters* (older collection legend) [L].
+  4. *Cover-only reading* gives pasture × grass "contains", so a product gets credit for pasture cover
+     without mapping use. Mitigation: share of "contains" hits always reported (D08).
+  5. *Source quality:* WorldCover definitions read in the official PDF; Dynamic World in the
+     peer-reviewed paper; Esri and MapBiomas through web text extraction; GLC_FCS30D, GPW, JRC and
+     GLAD not read ([check], cells cannot be frozen).
+- **Correction recorded:** v0.2.1 stated that the Dynamic World *grass* definition does not mention
+  pastures. It does ("Pastures", Brown et al. 2022) [D]; the error came from relying on a secondary
+  source (Venter et al. 2022).
+- **Departure from the example given on 2026-12-04:** "pasture × crop = error" holds for WorldCover
+  and GLC_FCS30D [check], but the Dynamic World and Esri *crops* definitions include planted grasses
+  (and "Hay"), so the draft cell is **overlaps** (`02` §9.2). M. Barroso to confirm.
+
+### D08. Scoring rule (layer B): B4 bounds, B2 secondary
+
+- **Options** (`02` §6): B1 strict (only equivalent = hit); B2 level 1 only (v0.2 design);
+  B3 inclusive (equivalent + contains = hit); B4 bounds (overlaps = miss in the lower bound, hit in
+  the upper bound).
+- **Recommendation (Claude):** B4 as the main rule, B2 as a secondary table.
+- **Critical test of B4:** (1) the upper bound credits points that are wrong for that point but
+  undecidable with this reference (no tree cover or cerrado subtype recorded) [L]; (2) for savanna
+  the interval will be wide and no ranking of global products will be possible; (3) bounds on user's
+  accuracy and area need per-class rules fixed in the script before results; (4) four relation
+  shares per product and class add reporting load.
+- **Decision:** **B4 as the main rule, B2 as a secondary table.** Decided by M. Barroso,
+  2026-12-04 (decision card), choosing Claude's recommendation. No comparison result existed.
+- **Still open before freezing:** `02` §9 items 2 (pasture × crops in Dynamic World / Esri) and 3
+  (definition-against-definition rule); per-class bound rules for user's accuracy and area, to be
+  written in the analysis script before results.
+
 ---
 
 ## Crosswalk status
@@ -89,6 +148,8 @@ one it replaces.
 | Date | Status | Note |
 |---|---|---|
 | 2026-12-03 | DRAFT | `02` v0.2 |
+| 2026-12-04 | DRAFT | `02` v0.3.1: scoring rule B4 + B2 decided (D08); `02` §9 items 2–3 open |
+| 2026-12-04 | DRAFT | `02` v0.3: two layers (D07); layer A cells drafted with quoted definitions; layer B open (D08); items for M. Barroso in `02` §9 |
 
 ## Findings to send to the MapBiomas Knowledge Base
 

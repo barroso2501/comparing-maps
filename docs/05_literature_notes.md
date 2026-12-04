@@ -43,3 +43,14 @@ situ points (Europe, 2018, <100 m²); harmonised to a 9-class typology.
   arbitrary across schemes; useful as a starting point for GLC_FCS30D codes only.
 - Their dataset table lists GLC_FCS30D as 2015–2021 for their purposes; the product covers
   1985–2022 [D, ESSD 2024].
+
+## Brown et al. (2022). Dynamic World, Near real-time global 10 m land use land cover mapping. *Scientific Data* 9:251. https://doi.org/10.1038/s41597-022-01307-4
+
+**Used for [D]:** the official class descriptions and examples of Dynamic World (`02` §5.2). The
+*grass* class lists "Pastures" and "Open savanna with little to no tree cover"; *trees* lists
+"Cluster of dense, tall vegetation within savannas"; *crops* lists "Hay". These examples, not cover
+thresholds, define the classes: Dynamic World has no numeric thresholds.
+
+**Consequence:** v0.2.1 had relied on Venter et al. (2022) for these definitions and wrongly stated
+that *grass* does not mention pastures (corrected in v0.3, D07). Definitions are taken from each
+product's primary documentation from v0.3 on.

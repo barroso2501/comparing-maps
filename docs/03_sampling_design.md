@@ -85,7 +85,7 @@ biome of most of its points (`BIOMA_250K` of the CSV).
    map.
 4. **Sensitivity analyses (pre-registered):** high-confidence points only (`COUNT_ = 3`,
    `BORDA_ = 0`); with and without "Treinamento" points (SC-20-Z); 10 m centre pixel instead of the 3×3
-   majority; the open choices in `02` §5.
+   majority; the open choices in `02` §8; the secondary scoring table B2 (`02` §6).
 5. **Reporting:** every table states the reference bias in favour of MapBiomas (rule 4) and, by
    extension, of 30 m Landsat-based products [H] (`05`).
 

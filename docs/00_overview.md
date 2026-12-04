@@ -1,8 +1,9 @@
 # Overview
 
-**Version:** 0.2.1 · **Updated:** 2026-12-03 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.3.1 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
-reference points decided; crosswalk (acceptance rules) under discussion, not frozen.
+reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
+quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); not frozen.
 
 ## Question
 
@@ -15,7 +16,7 @@ checked against the same reference: the MapBiomas validation points?
 | Item | Status |
 |---|---|
 | Areas | Supercartas (strata of the MapBiomas point sample). Amazon: **SC-20-Z**. Cerrado: **SE-22-V, SD-21-Z, SD-23-V** (`03` §4) |
-| Target classes | Forest, savanna, pasture, cropland, on two legend levels (`02`) |
+| Target classes | Forest, savanna, pasture, cropland, on two legend levels (`02`). "Savanna" = MapBiomas class 4 (cerrado sensu stricto) only (`02` §3) |
 | Year | **2020** (decision D02) |
 | Products | Only products already in Google Earth Engine (decision D03; list in `01`) |
 | Reference | MapBiomas validation points, CSV version (D06), year 2020 labels (`03`) |
@@ -60,9 +61,10 @@ was designed to support estimates (D01).
 
 ## Next steps
 
-1. Agree the acceptance rules of the legend (`02`), including the reviewer's objections.
-2. Resolve the `[check]` items in `01` (assets, versions, class values) by inspecting each asset in GEE.
-3. Freeze the crosswalk (`02`), including the open choices in `02` §5.
+1. M. Barroso decides the remaining items in `02` §9 (pasture × crops; definition-against-definition rule).
+2. Resolve the `[check]` items in `01` and `02` (assets, versions, class values; GLC_FCS30D, GPW, JRC
+   and GLAD definitions; MapBiomas legend wording against the PDF).
+3. Freeze the crosswalk (`02` and `crosswalk/relation_matrix_*.csv`), including `02` §8.
 4. Write the extraction script (GEE): product classes at each reference point, by the point-to-pixel
    rule in `02` §4.
 5. Write the accuracy script: design-based estimates per supercarta (`03` §5).
@@ -72,5 +74,7 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.3.1 | Scoring rule decided: B4 bounds as main rule, B2 (level 1) as secondary table (D08) |
+| 2026-12-04 | 0.3 | Crosswalk in two layers (D07): layer A, relation between class definitions (equivalent / contains / overlaps / disjoint) with quoted definitions of WorldCover v100, Dynamic World, Esri, GLC_FCS30D (names only) and the MapBiomas col. 11 legend; machine-readable matrix in `crosswalk/`; layer B, scoring rule, four options with critique (D08, open). "Savanna" defined as MapBiomas class 4. Correction: Dynamic World *grass* does list pastures. Point-to-pixel rule now refers to the CSV coordinates (D06) |
 | 2026-12-03 | 0.2.1 | Reference points: CSV version adopted (D06). Supercarta names corrected to the CSV names (the vector file's names do not match the points' location, F01); same four areas: SC-20-Z, SE-22-V, SD-21-Z, SD-23-V. "Treinamento" points counted (223 in SC-20-Z) |
 | 2026-12-03 | 0.2 | First repository release, in English. Scope moved to supercartas (D01); year 2020 (D02); GEE-only products (D03); legend option C (D04); supercarta selection rule and counts (D05); literature notes (Venter et al. 2022; Li et al. 2025) |

@@ -9,8 +9,8 @@ the **MapBiomas validation points** as a common reference.
 | **Year** | 2020 |
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
-| **Legend** | Two-level crosswalk (option C, see `docs/02`) |
-| **Status** | v0.2.1, design stage. **No comparison result exists yet.** |
+| **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
+| **Status** | v0.3.1, design stage. **No comparison result exists yet.** |
 
 ## Repository layout
 
@@ -19,10 +19,12 @@ README.md                         this file
 docs/
   00_overview.md                  scope, epistemic tags, method rules, version history
   01_products.md                  candidate products for 2020: resolution, legend, GEE asset
-  02_legend_crosswalk.md          two-level legend crosswalk (DRAFT, frozen before any result)
+  02_legend_crosswalk.md          legend levels, class relations, scoring rule (DRAFT, frozen before any result)
   03_sampling_design.md           use of the MapBiomas points; supercarta selection
   04_decision_log.md              durable method decisions, each with a critical test
   05_literature_notes.md          notes on comparison studies relevant to the design
+crosswalk/
+  relation_matrix_v0.3.csv        class relations (layer A of docs/02), machine-readable
 scripts/
   select_supercartas.py           counts points per supercarta and class; applies the selection rule
   point_density.py                points per area / supercarta (CSV version of the points)

@@ -1,6 +1,6 @@
 # Legend crosswalk: class relations and scoring rule
 
-**Version:** 0.3.2 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
+**Version:** 0.3.3 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
 Layer A (class relations, §5) is adopted as the method (D07); its cells are a draft until the
 `[check]` items are closed. Layer B (scoring rule, §6) is decided: **B4 bounds, with B2 as a secondary table** (D08).
 By rule 1, this crosswalk is frozen (status changed to FROZEN, with date, in `04`) **before** any
@@ -295,15 +295,20 @@ union of the perennial classes [check codes]. Off-diagonal: map **21 Mosaic of U
 21 × 4 and 12 = overlaps (the class may include "regeneração natural em estágio inicial") [D]/[C].
 The bias in favour of MapBiomas (rule 4) applies to every MapBiomas figure.
 
-### 5.5 Thematic products (all [check]: definitions not read in this version)
+### 5.5 Thematic products
 
-| Product class | Ref. | Relation |
-|---|---|---|
-| GPW cultivated grassland | 15 Pasture | ≡ or ⊃ [check] |
-| GPW cultivated + natural grassland | 4 Savanna | ∩ (grassland extent admits up to 70 % woody cover [D, `01`]) |
-| GPW natural/semi-natural grassland | 12 Grassland | ⊃ [check] |
-| JRC GFC2020 forest | 3 Forest; 4 Savanna | ⊃ [check]; ∩ [H] (≥ 10 % tree cover, > 5 m [check]) |
-| GLAD forest height ≥ threshold | 3 Forest; 4 Savanna | ⊃ [check]; ∩ [H] |
+Definitions read on the GEE catalog pages on 2026-12-04 (web text extraction) [D] for GPW and JRC;
+GLAD not read [check].
+
+| Product class | Ref. | Relation | Basis |
+|---|---|---|---|
+| GPW cultivated grassland (1) | 15 Pasture | ⊃ contains [D] | "forage grasses and plants are planted and actively managed, including native grassland that is heavily managed" |
+| GPW natural/semi-natural grassland (2) | 12 Grassland | ∩ overlaps [D]/[C] | GPW splits native grassland by management intensity; heavily grazed campo goes to class 1 |
+| GPW cultivated + natural grassland | 4 Savanna | ∩ overlaps | grassland extent admits up to 70 % woody cover [D, `01`] |
+| JRC GFC2020 forest | 3 Forest | ⊃ contains [D] | canopy cover > 10 %, trees > 5 m, > 0.5 ha |
+| JRC GFC2020 forest | 4 Savanna | ∩ overlaps [D] | same thresholds cut cerrado s.s. |
+| JRC GFC2020 forest | 9 Forest plantation; 36 Perennial crop | ∅ disjoint [D] / [check] | excludes land "predominantly used for agriculture", incl. plantations (cocoa, coffee, oil palm, rubber…); whether timber plantations are excluded [check] |
+| GLAD forest height ≥ threshold | 3 Forest; 4 Savanna | ⊃ [check]; ∩ [H] | |
 
 ### 5.6 What layer A already shows (before any result)
 
@@ -388,9 +393,10 @@ interpreter's linguistic scale.
 cannot be frozen):
 
 1. Pixel values read from the GEE assets in the four supercartas (Esri Rangeland 9 or 11; MapBiomas
-   col. 11 crop codes; GLC_FCS30D band for 2020) (`01` §3).
-2. Official definitions of GLC_FCS30D (user guide), GPW, JRC GFC2020 and GLAD forest height (§5.3,
-   §5.5).
+   col. 11 crop codes, and whether col. 11 is in GEE; GLC_FCS30D band for 2020) (`01` §3); script
+   `scripts/gee_inspect_assets.js`, not yet run.
+2. Official definitions of GLC_FCS30D (user guide) and GLAD forest height; JRC treatment of timber
+   plantations (§5.3, §5.5).
 3. Wording of the MapBiomas col. 11 legend quotes against the PDF (§10).
 
 Cells tagged only [C] (judgement on definitions without numbers) do not block the freeze; they are

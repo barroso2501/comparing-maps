@@ -40,6 +40,14 @@ reference unit is a 30 m Landsat pixel.
 
 ## 3. To check in GEE before freezing the crosswalk
 
+**Script:** `scripts/gee_inspect_assets.js` (v0.3.3) does all of the checks below except licence and
+published accuracy; outputs go to `results/gee_inspection/`. Found on catalog pages on 2026-12-04,
+before running it: the official MapBiomas collection `projects/mapbiomas-public/assets/brazil/lulc/v1`
+is an ImageCollection (band `classification`, properties `year`, `version`, `collection_id`) whose
+example uses **collection 10** [D]; whether collection 11 is in it is [check] (the script lists it).
+JRC GFC2020 V4 is an Image, band `Map` = 1 forest [D]. GPW is an ImageCollection, band
+`dominant_class` (0 other, 1 cultivated, 2 natural/semi-natural grassland) [D].
+
 For each included asset: exact asset path and version; band name for 2020; the **distinct pixel
 values present** in the four supercartas (a script, not the catalog page); projection and grid
 (10 m Sentinel-2 grid vs. 30 m Landsat grid); licence; published accuracy for South America or

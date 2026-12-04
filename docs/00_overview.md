@@ -1,6 +1,6 @@
 # Overview
 
-**Version:** 0.3.2 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.3.3 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
 quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); all method choices closed; freeze blocked only by
@@ -76,6 +76,7 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.3.3 | GEE inspection script `scripts/gee_inspect_assets.js` (asset existence, 2020 layer, distinct pixel values and grid per supercarta; no comparison); GPW and JRC definitions read [D] and their relations updated (`02` §5.5); MapBiomas GEE catalog collection shows collection 10 (col. 11 to be checked) |
 | 2026-12-04 | 0.3.2 | Pasture × crops (Dynamic World, Esri) = overlaps and rule "definition against definition" confirmed by M. Barroso; his observation that MapBiomas Landsat and Sentinel maps share the native vegetation classes recorded [O]; remaining freeze blockers listed in `02` §9 |
 | 2026-12-04 | 0.3.1 | Scoring rule decided: B4 bounds as main rule, B2 (level 1) as secondary table (D08) |
 | 2026-12-04 | 0.3 | Crosswalk in two layers (D07): layer A, relation between class definitions (equivalent / contains / overlaps / disjoint) with quoted definitions of WorldCover v100, Dynamic World, Esri, GLC_FCS30D (names only) and the MapBiomas col. 11 legend; machine-readable matrix in `crosswalk/`; layer B, scoring rule, four options with critique (D08, open). "Savanna" defined as MapBiomas class 4. Correction: Dynamic World *grass* does list pastures. Point-to-pixel rule now refers to the CSV coordinates (D06) |

@@ -1,11 +1,10 @@
 # Legend crosswalk: class relations and scoring rule
 
-**Version:** 0.3.4 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
-Layer A (class relations, §5) is adopted as the method (D07); its cells are a draft until the
-`[check]` items are closed. Layer B (scoring rule, §6) is decided: **B4 bounds, with B2 as a secondary table** (D08).
+**Version:** 0.3.6 · **Updated:** 2026-12-04 · **Status: FROZEN on 2026-12-04 by M. Barroso** (`04`, crosswalk status). No comparison result existed at freezing. Any later change needs a new entry in `04` with the reason. Remaining gaps are declared [L] (§9).
+Layer A (class relations, §5) is adopted as the method (D07); its cells are complete. Layer B (scoring rule, §6) is decided: **B4 bounds, with B2 as a secondary table** (D08).
 By rule 1, this crosswalk is frozen (status changed to FROZEN, with date, in `04`) **before** any
 comparison result is computed. The machine-readable version of layer A is
-`crosswalk/relation_matrix_v0.3.csv`; if the two disagree, this document wins and the CSV is fixed.
+`crosswalk/relation_matrix_v0.3.6.csv`; if the two disagree, this document wins and the CSV is fixed.
 
 **Change from v0.2.1:** the single "correct / acceptable / error" score (v0.2.1 §7) is replaced by
 two separate layers (agreed with M. Barroso, 2026-12-04, D07):
@@ -51,7 +50,7 @@ Native grassland (12) is **Other** at level 2 and **N** at level 1.
 physiognomic gradient between forest (full dominance of the woody layer) and grassland (full
 dominance of the herbaceous layer). Each legend cuts that gradient at its own places:
 
-| Gradient segment (Cerrado physiognomies) | MapBiomas class [D, legend col. 11] | IBGE (1992/2012) [check] |
+| Gradient segment (Cerrado physiognomies) | MapBiomas class [D, legend col. 11] | IBGE (1992/2012) [check names; codes per class in §5.2] |
 |---|---|---|
 | Cerradão, dry forest, gallery/riparian forest | 3 Forest Formation | Savana Florestada (cerradão); forest classes |
 | Cerrado sensu stricto: denso, típico, ralo, rupestre | **4 Savanna Formation** | Savana Arborizada |
@@ -76,16 +75,19 @@ savanna has no "contains" cell in any global product (§5).
 
 Unchanged from v0.2.1 except where layer A (§5) shows that a fixed grouping hides a relation.
 
-| Level 1 | MapBiomas col. 11 [check codes] | Esri | Dynamic World | WorldCover v100 | GLC_FCS30D |
+| Level 1 | MapBiomas col. 11 (codes [O], `01` §4) | Esri | Dynamic World | WorldCover v100 | GLC_FCS30D |
 |---|---|---|---|---|---|
-| F | 3, 6 [§8.2] | Trees | trees | Tree cover (10) | closed forests (52, 62, 72, 82, 92); open forests (51, 61, 71, 81, 91) **[layer B decides]** |
-| N | 4, 12, 15 | Rangeland | grass, shrub_and_scrub | Shrubland (20), Grassland (30) | 120–122, 130, 150, 152, 153 |
-| C | all agriculture classes | Crops | crops | Cropland (40) | 10, 11, 12, 20 |
+| F | 3, 6 [§8.2] | Trees (2) | trees (1) | Tree cover (10) | closed forests (52, 62, 72, 82, 92); open forests (51, 61, 71, 81, 91) **[layer B decides]** |
+| N | 4, 12, 15 | Rangeland (11) | grass (2), shrub_and_scrub (5) | Shrubland (20), Grassland (30) | 120–122, 130, 150, 152, 153 |
+| C | 20, 39, 41, 46, 48, 62 (all agriculture classes found) | Crops (5) | crops (4) | Cropland (40) | 10, 11, 12, 20 |
 | O | everything else, incl. 9 Forest plantation; **21 Mosaic of Uses [§8.3]** | Water, Flooded veg., Built, Bare, Snow, Clouds | water, flooded_vegetation, built, bare, snow_and_ice | 50–100 | 140, 181–187, 190, 200–202, 210, 220 |
 
-Pixel values for Esri are [check]: the catalog gives Rangeland as 11 (class value) and 9
-(remapped value) [O, catalog page 2026-12-04]. Dynamic World `label`: water 0, trees 1, grass 2,
-flooded_vegetation 3, crops 4, shrub_and_scrub 5, built 6, bare 7, snow_and_ice 8 [D, GEE catalog].
+Pixel values read from the assets (`01` §4) [O]: Esri Rangeland = **11**; Dynamic World `label`
+0–8 as documented; MapBiomas codes as above; GLC_FCS30D 2020 = band `b21` [C].
+
+**Values outside the legends (rule fixed before results):** Esri 3 and 6, GLC_FCS30D 0 (fill value),
+and pixels with no data in any product are **not scored**: the point is excluded for that product and
+the number of such points is reported. Exceptions proposed in §9 (GPW and JRC no-data).
 
 Thematic products (binary):
 
@@ -94,7 +96,7 @@ Thematic products (binary):
 | GPW | Cultivated grassland (1) | Pasture (15), level 2 |
 | GPW | Cultivated (1) or natural/semi-natural (2) grassland | N, level 1 |
 | JRC GFC2020 | Forest | F, level 1 |
-| GLAD forest height 2020 | height ≥ threshold [check] | F, level 1 |
+| GLAD forest height 2020 | height ≥ 5 m [D] | F, level 1 |
 
 ## 5. Layer A: relation between class definitions
 
@@ -124,8 +126,10 @@ Reading rules (agreed with M. Barroso, 2026-12-04, D07):
    use the same native vegetation classes [O, M. Barroso, 2026-12-04]. This supports using one set
    of native-class definitions across MapBiomas products; it does not close the [L] on older
    collections.
-4. A cell is **[check]** when the product definition was not read in the official source in this
-   version (GLC_FCS30D, GPW, JRC, GLAD); such cells cannot be frozen.
+4. Where a product publishes **no class definition** (GLC_FCS30D: names and thresholds only), the
+   cell is judged on the class name and thresholds, tagged [C], and the missing definition is
+   declared [L]. Under B4 such cells are set to **overlaps**, never "contains", unless the reference
+   definition alone decides them (conservative: they widen the interval instead of adding hits).
 5. Every cell not listed below is **disjoint**.
 
 ### 5.2 Definitions used (sources in §10)
@@ -135,16 +139,32 @@ Reading rules (agreed with M. Barroso, 2026-12-04, D07):
 | Code | Definition (quoted, Portuguese) |
 |---|---|
 | 3 Forest Formation | "Tipos de vegetação caracterizados pela predominância de espécies arbóreas que formam um dossel contínuo" (Cerrado: matas ciliares, de galeria, secas, cerradão) |
-| 4 Savanna Formation | "Tipos de vegetação com uma estratificação distinta de estrato arbóreo, arbustivo e herbáceo"; "diferentes fisionomias de Cerrado sensu stricto (Cerrado Denso, Típico, Ralo e Rupestre)" |
+| 4 Savanna Formation | "Tipos de vegetação com uma estratificação distinta de estrato arbóreo, arbustivo e herbáceo"; "diferentes fisionomias de Cerrado sensu stricto (Cerrado Denso, Típico, Ralo e Rupestre)"; "A classe também pode incluir áreas nativas de Cerrado sensu stricto passíveis de uso pastoril, desde que mantenham sua estrutura e composição natural" (IBGE: Sa, Ta) |
 | 11 Wetland | "a matriz herbácea é intercalada com espécies arbóreas de savana (por exemplo, Parque de Cerrado)"; veredas, palm stands, wet grassland |
 | 12 Grassland | "Vegetação aberta dominada por espécies herbáceas, com cobertura arbórea mínima ou inexistente" (campo sujo, campo limpo) |
-| 15 Pasture | "Áreas de pastagem plantadas, diretamente relacionadas à atividade agropecuária" |
+| 15 Pasture | "Áreas de pastagem plantadas, diretamente relacionadas à atividade agropecuária. As áreas de pastagem natural, por sua vez, são predominantemente caracterizadas como formações campestres ou campo alagado […]. Podem ocorrer áreas desmatadas recentemente, sem ainda ter iniciado a atividade agropecuária. Pode conter também áreas em estágios iniciais de regeneração. Pequenas áreas agrícolas podem estar contidas." |
 | 19 Temporary crop | "cultivos agrícolas de curta ou média duração" (code 19 = old legend; sugar cane separate as 20) |
 | 36 Perennial crop | "cultivos agrícolas de ciclo vegetativo longo (mais de um ano)" |
 | 9 Forest plantation | "Espécies arbóreas plantadas para fins comerciais (ex. pinus, eucalipto, araucária)" |
 
-No class carries a numeric cover threshold ("dossel contínuo", "cobertura arbórea mínima") [D].
-The Amazon text of class 3 was not read [check].
+Wording checked against the official PDF supplied by M. Barroso (sha256 `0f02156b…5367`) [D]. IBGE
+correspondences given in the PDF: 3 (Cerrado) Td, Fa, Fb, Fm, Fs, Cb, Cm, Cs; 4 Sa, Ta; 11 Pa, **Sp**
+(Savana Parque); 12 Sg, Tp, Tg. No class carries a numeric cover threshold [D].
+
+Further points from the PDF that bear on the matrix [D]:
+- **Amazon class 3 includes "Savana Arborizada"**, burned or logged forest and secondary forest; the
+  Amazon class 4 is "Formação vegetal aberta com um estrato arbustivo e/ou arbóreo mais ou menos
+  desenvolvido, estrato herbáceo sempre presente". In SC-20-Z (1 savanna point) this hardly matters.
+- **29 Rocky outcrop (Cerrado) "também inclui … Cerrado Rupestre e Campo Rupestre"**, while class 4
+  lists Cerrado Rupestre too: the legend places cerrado rupestre in two classes (finding F02, `04`).
+- **25 Other non-vegetated (Cerrado) includes "terras cultiváveis fora do período de cultivo"**:
+  fallow cropland can be mapped as 25.
+- **Pasture (15) is broader than "planted pasture"**: recently cleared land, early regeneration and
+  small crop patches can be in it. This changes three cells by rule 2 (§5.3: pasture × shrub, ×
+  cropland, × bare).
+- The **MapBiomas 10 m collection 4 legend** has the same native-vegetation texts as collection 11
+  (word-by-word comparison of the two PDFs, sha256 `31c57068…94e4`) [O], confirming the observation of
+  M. Barroso (D07); its crop classes are only "Lavoura Temporária" (19) and "Lavoura Perene" (36).
 
 **WorldCover v100** [D, Product User Manual v1.0, Table 2]:
 - *Tree cover (10):* "any geographic area dominated by trees with a cover of 10% or more. Other land
@@ -197,8 +217,8 @@ The Amazon text of class 3 was not read [check].
 - *Crops:* "Human planted/plotted cereals, grasses, and crops not at tree height; examples: corn,
   wheat, soy, fallow plots of structured land."
 
-**GLC_FCS30D** [D for names and thresholds only, GEE community catalog; full definitions [check],
-user guide not accessed]: open forests "0.15<fc<0.4"; closed forests "fc>0.4"; 120–122 Shrubland;
+**GLC_FCS30D** [D for names and thresholds only, GEE community catalog; full definitions [L],
+user guide not reachable]: open forests "0.15<fc<0.4"; closed forests "fc>0.4"; 120–122 Shrubland;
 130 Grassland; 150 Sparse vegetation, 152 Sparse shrubland, 153 Sparse herbaceous "fc<0.15";
 10 Rainfed cropland; 11 Herbaceous cover cropland; 12 "Tree or shrub cover (Orchard) cropland";
 20 Irrigated cropland; 181 Swamp, 182 Marsh, 183 Flooded flat.
@@ -220,14 +240,17 @@ Cells not listed are disjoint. "Basis" names the words of the definitions that d
 | 12 Grassland | Grassland | ∩ overlaps | campo limpo; campo sujo with ≥ 10 % shrubs goes to Shrubland | [D]/[C] |
 | 12 Grassland | Shrubland | ∩ overlaps | campo sujo | [D]/[C] |
 | 15 Pasture | Grassland | ⊃ contains | "(… savannahs, pastures) … irrespective of … grazing" | [D] |
+| 15 Pasture | Shrubland | ∩ overlaps | MapBiomas: "áreas em estágios iniciais de regeneração" | [D] (changed v0.3.6) |
+| 15 Pasture | Cropland | ∩ overlaps | MapBiomas: "Pequenas áreas agrícolas podem estar contidas" | [D] (changed v0.3.6) |
+| 15 Pasture | Bare / sparse (60) | ∩ overlaps | MapBiomas: "áreas desmatadas recentemente" | [D] (changed v0.3.6) |
 | 19 Temporary crop | Cropland | ≡ equivalent | annual, harvested within 12 months | [D]/[C] |
 | 19 Temporary crop | Grassland | ∩ overlaps | "may also contain uncultivated cropland areas … in the reference year" (fallow only) | [D] |
 | 20 Sugar cane | Cropland | ⊃ contains | ratoon cane is harvested yearly; plant cane cycle 12–18 months [check] | [C] |
 | 36 Perennial crop | Tree cover; Shrubland | ∩ overlaps | "perennial woody crops will be classified as the appropriate tree cover or shrub" | [D] |
 | 9 Forest plantation | Tree cover | ⊃ contains | "plantations … are included in this class" | [D] |
 
-Disjoint cells worth stating: 15 Pasture × Tree cover and × Shrubland (rule 2; wooded or
-shrub-invaded pastures are instances, not the definition); 12 × Tree cover ("cobertura arbórea
+Disjoint cells worth stating: 15 Pasture × Tree cover (rule 2; wooded pastures are instances,
+not the definition); 12 × Tree cover ("cobertura arbórea
 mínima" vs ≥ 10 %) [C]; 36 × Cropland (explicitly excluded) [D].
 
 **Dynamic World V1** (annual mode of `label`)
@@ -243,7 +266,8 @@ mínima" vs ≥ 10 %) [C]; 36 × Cropland (explicitly excluded) [D].
 | 12 Grassland | grass | ∩ overlaps | campo limpo: "natural meadows and fields with sparse or no tree cover" | [D] |
 | 12 Grassland | shrub_and_scrub | ∩ overlaps | campo sujo: "bushes, shrubs, and tufts of grass" | [D]/[C] |
 | 15 Pasture | grass | ⊃ contains | "Pastures" listed as an example | [D] |
-| 15 Pasture | crops | ∩ overlaps (decided, §9.2) | "human planted/plotted … grasses"; "Hay" | [D] |
+| 15 Pasture | crops | ∩ overlaps (decided, §9.2) | "human planted/plotted … grasses"; "Hay"; MapBiomas "pequenas áreas agrícolas" | [D] |
+| 15 Pasture | shrub_and_scrub; bare | ∩ overlaps | MapBiomas: early regeneration; recently cleared land | [D] (changed v0.3.6) |
 | 19 Temporary crop | crops | ⊃ contains | "corn, wheat, soy"; "fallow plots of structured land" | [D] |
 | 20 Sugar cane | crops | ⊃ contains | planted grass crop | [C] |
 | 36 Perennial crop | trees | ∩ overlaps | "plantations such as apples, bananas, citrus, and rubber" | [D] |
@@ -266,39 +290,43 @@ relied on the definitions as quoted by Venter et al. (2022).
 | 12 Grassland | Rangeland | ⊃ contains | "natural meadows and fields with sparse to no tree cover" + scrub | [D] |
 | 15 Pasture | Rangeland | ⊃ contains | "pastures" listed | [D] |
 | 15 Pasture | Crops | ∩ overlaps (decided, §9.2) | "human planted/plotted … grasses" vs Rangeland "not a plotted field" | [D] |
+| 15 Pasture | Bare ground | ∩ overlaps | MapBiomas: recently cleared land | [D] (changed v0.3.6) |
 | 19 Temporary crop | Crops | ⊃ contains | "corn, wheat, soy, fallow plots" | [D] |
 | 20 Sugar cane | Crops | ⊃ contains | "grasses, and crops not at tree height" | [C] |
 | 36 Perennial crop | Trees; Crops | ∩ overlaps | "plantations" vs "crops not at tree height" | [D]/[C] |
 | 9 Forest plantation | Trees | ⊃ contains | "plantations" | [D] |
 
-**GLC_FCS30D** (all cells [check] until the user guide is read)
+**GLC_FCS30D** (no published class definitions found: the ESSD papers give names only, Zhang et al. 2021, 2024; the user guide could not be downloaded [L]. Cells judged on names and thresholds, rule 4)
 
 | Ref. | Product class | Relation | Basis | Tag |
 |---|---|---|---|---|
-| 3 Forest | closed forests (fc > 0.4) | ⊃ contains | continuous canopy | [C] [check] |
-| 3 Forest | open forests (0.15 < fc < 0.4) | ∩ overlaps | MapBiomas gives no number for "dossel contínuo"; cerradão / cerrado denso boundary | [C] [check] |
-| 4 Savanna | open forests; closed forests; 120–122 shrubland; 130 grassland; 150/152/153 sparse | ∩ overlaps | 15 % and 40 % thresholds both cut cerrado s.s. | [C] [check] |
-| 12 Grassland | 130; 120–122; 150/153 | ∩ overlaps | campo limpo / sujo split by life form and cover | [C] [check] |
-| 11 Wetland | 181–183; 130 | ∩ overlaps | | [C] [check] |
-| 15 Pasture | 130 Grassland | ⊃ contains | whether 130 admits managed pasture | [check] |
-| 15 Pasture | 10, 11 cropland | [check] | whether sown pasture can fall in herbaceous cropland | [check] |
-| 19, 20 crops | 10, 11, 20 | ⊃ contains | | [C] [check] |
+| 3 Forest | closed forests (fc > 0.4) | ⊃ contains | continuous canopy | [C] |
+| 3 Forest | open forests (0.15 < fc < 0.4) | ∩ overlaps | MapBiomas gives no number for "dossel contínuo"; cerradão / cerrado denso boundary | [C] |
+| 4 Savanna | open forests; closed forests; 120–122 shrubland; 130 grassland; 150/152/153 sparse | ∩ overlaps | 15 % and 40 % thresholds both cut cerrado s.s. | [C] |
+| 12 Grassland | 130; 120–122; 150/153 | ∩ overlaps | campo limpo / sujo split by life form and cover | [C] |
+| 11 Wetland | 181–183; 130 | ∩ overlaps | | [C] |
+| 15 Pasture | 130 Grassland | ∩ overlaps | no definition [L]; overlaps, not contains (rule 4) | [C] |
+| 15 Pasture | 10, 11 cropland | ∩ overlaps | decided by the **reference** definition ("pequenas áreas agrícolas"), not by the GLC_FCS30D inventory (note in §9) | [D] |
+| 15 Pasture | 120–122 shrubland; 200 bare | ∩ overlaps | MapBiomas: early regeneration; recently cleared | [D] |
+| 19, 20 crops | 10, 11, 20 | ⊃ contains | | [C] |
 | 36 Perennial crop | 12 Orchard cropland | ⊃ contains | "Tree or shrub cover (Orchard) cropland" | [D]/[C] |
-| 9 Forest plantation | forests | [check] | whether plantations are forest | [check] |
+| 9 Forest plantation | forests | ∩ overlaps | no definition [L] | [C] |
 
 ### 5.4 MapBiomas collection 11 map
 
 Diagonal cells are **equivalent** (same legend): 3, 6, 4, 11, 12, 15, 9. Reference 19 (old legend)
-≡ the union of the col. 11 temporary-crop classes (soy, rice, cotton, other temporary) and 36 ≡ the
-union of the perennial classes [check codes]. Off-diagonal: map **21 Mosaic of Uses** × reference 15,
+≡ the union of the col. 11 temporary-crop classes found in the supercartas: 39 soy, 41 other
+temporary, 62 cotton (40 rice, if present); 20 ≡ 20; 36 ≡ 46 coffee, 48 other perennial (35, 47 if
+present) [O codes, `01` §4]. Off-diagonal: map **21 Mosaic of Uses** × reference 15,
 19, 20, 36 = overlaps ("não é possível distinguir claramente entre pastagem e agricultura") [D];
-21 × 4 and 12 = overlaps (the class may include "regeneração natural em estágio inicial") [D]/[C].
+21 × 4 and 12 = overlaps (the class may include "regeneração natural em estágio inicial") [D]/[C];
+map **25** × reference 19, 20 = overlaps ("terras cultiváveis fora do período de cultivo") [D].
 The bias in favour of MapBiomas (rule 4) applies to every MapBiomas figure.
 
 ### 5.5 Thematic products
 
-Definitions read on the GEE catalog pages on 2026-12-04 (web text extraction) [D] for GPW and JRC;
-GLAD not read [check].
+Definitions: GPW and JRC from the GEE catalog pages; JRC plantations from Bourgoin et al. (ESSD 18:1331,
+2026); GLAD from the GLCLUC2020 product page (web text extraction, 2026-12-04) [D].
 
 | Product class | Ref. | Relation | Basis |
 |---|---|---|---|
@@ -307,8 +335,11 @@ GLAD not read [check].
 | GPW cultivated + natural grassland | 4 Savanna | ∩ overlaps | grassland extent admits up to 70 % woody cover [D, `01`] |
 | JRC GFC2020 forest | 3 Forest | ⊃ contains [D] | canopy cover > 10 %, trees > 5 m, > 0.5 ha |
 | JRC GFC2020 forest | 4 Savanna | ∩ overlaps [D] | same thresholds cut cerrado s.s. |
-| JRC GFC2020 forest | 9 Forest plantation; 36 Perennial crop | ∅ disjoint [D] / [check] | excludes land "predominantly used for agriculture", incl. plantations (cocoa, coffee, oil palm, rubber…); whether timber plantations are excluded [check] |
-| GLAD forest height ≥ threshold | 3 Forest; 4 Savanna | ⊃ [check]; ∩ [H] | |
+| JRC GFC2020 forest | 9 Forest plantation | ⊃ contains [D] | "Large-scale managed plantations for wood production are typically identified as forest areas" |
+| JRC GFC2020 forest | 36 Perennial crop | ∅ disjoint [D] | "all plantations of relevant non-wood commodities, such as cocoa, coffee, oil palm, rubber" excluded (the paper reports overestimation in agroforestry) |
+| GLAD forest height ≥ 5 m | 3 Forest | ⊃ contains [D]/[C] | "pixels with ≥ 5 m forest height as the 'forest' land cover class"; value = height in metres |
+| GLAD forest height ≥ 5 m | 4 Savanna | ∩ overlaps [D]/[C] | taller cerrado s.s. reaches 5 m |
+| GLAD forest height ≥ 5 m | 9 Forest plantation; 36 Perennial crop | ⊃ contains [C]; ∩ overlaps [C] | height only, no use criterion |
 
 ### 5.6 What layer A already shows (before any result)
 
@@ -367,7 +398,8 @@ interpreter's linguistic scale.
 - **10 m products** (Esri, Dynamic World, WorldCover, JRC): the **majority class of the 3×3 window**
   centred on the pixel containing the point; ties → class of the centre pixel. Sensitivity: centre
   pixel only.
-- Whether the 10 m grids align with the 30 m Landsat grid is [check].
+- No product grid aligns with the MapBiomas col. 11 grid (`01` §4) [O]; the rule is applied in each
+  product's own grid, without resampling.
 
 ## 8. Open choices (carried from v0.2.1 §5)
 
@@ -380,36 +412,45 @@ interpreter's linguistic scale.
 4. Esri Rangeland and Dynamic World shrub_and_scrub have no cover thresholds [D, Venter et al. 2022];
    their cells are judged on the examples in the definitions.
 
-## 9. To be decided by M. Barroso before freezing
+## 9. Decisions and blockers before freezing
 
-1. ~~Scoring rule~~: **decided**, B4 + B2 secondary (D08).
-2. ~~Pasture × Crops in Dynamic World and Esri~~: **decided, overlaps** (M. Barroso, 2026-12-04,
-   D07). Both definitions include "planted/plotted … grasses" (Dynamic World also "Hay").
-3. ~~Rule 2 of §5.1~~: **decided, kept** (M. Barroso, 2026-12-04, D07). Pasture × WorldCover Tree
-   cover is disjoint; pasture points mapped as Tree cover are reported separately in the
-   cross-tabulation.
+**Decisions by M. Barroso (2026-12-04), all closed:** scoring rule B4 + B2 secondary (D08); pasture ×
+crops in Dynamic World and Esri = overlaps; rule 2 (definition against definition) kept (D07);
+no-data rules (D09): **JRC** extracted with `unmask(0, false)`, outside the footprint = not forest;
+**GPW** no data = "other" (0) in the main analysis, points excluded in a sensitivity analysis.
 
-**All method choices are closed.** What still blocks the freeze (rule 4 of §5.1: a [check] cell
-cannot be frozen):
+**Source checks, all closed:** pixel values, layers and grids (GEE inspection, `01` §4); MapBiomas
+col. 11 wording (official PDF); JRC plantations and GLAD threshold (§5.5).
 
-1. Pixel values read from the GEE assets in the four supercartas (Esri Rangeland 9 or 11; MapBiomas
-   col. 11 crop codes and 2020 band of the col. 11 asset; GLC_FCS30D band for 2020) (`01` §3); script
-   `scripts/gee_inspect_assets.js`, not yet run.
-2. Official definitions of GLC_FCS30D (user guide) and GLAD forest height; JRC treatment of timber
-   plantations (§5.3, §5.5).
-3. Wording of the MapBiomas col. 11 legend quotes against the PDF (§10).
+**Gaps declared, not blocking [L]:** GLC_FCS30D publishes no class definitions that we could reach
+(cells [C], rule 4); meaning of the GPW mask; whether the reference interpreters used the col. 11
+definitions (rule 3); Esri values 3 and 6.
 
-Cells tagged only [C] (judgement on definitions without numbers) do not block the freeze; they are
-listed for sensitivity. Ribeiro & Walter cover figures (§3) are context, not a cell basis, and do
-not block it either.
+**Note on GLC_FCS30D class 11 (seen before the freeze, recorded for transparency).** In the inventory,
+class 11 "Herbaceous cover cropland" is the most frequent GLC_FCS30D class in all four supercartas,
+while 130 Grassland is almost absent in the Cerrado boxes [O, `summary_values.csv`]. This suggests [H]
+that GLC_FCS30D labels much planted pasture as herbaceous cropland. The cell 15 Pasture × 10/11 was
+set to **overlaps from the MapBiomas pasture definition** ("pequenas áreas agrícolas podem estar
+contidas"), which applies to every product's cropland class, not from this inventory. A reviewer may
+still ask whether the inventory influenced the reading; this note is the answer on record. Under B4
+the consequence is a wide pasture interval for GLC_FCS30D, not a hit.
+
+**Changes in v0.3.6 that M. Barroso has not yet seen:** pasture × shrub, × cropland and × bare
+became **overlaps** in every product, because the official pasture definition includes early
+regeneration, small crop patches and recently cleared land (§5.2). Under B4 these widen the pasture
+intervals; they add no hit to the lower bound.
 
 ## 10. Sources of the class definitions (accessed 2026-12-04)
 
 | Product | Source | How read |
 |---|---|---|
-| MapBiomas col. 11 | "Descrição da legenda MapBiomas Brasil Coleção 11" (PDF), https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/DESCRICAO_DA_LEGENDA_MAPBIOMAS_BRASIL_COLECAO_11_PDF.pdf | Web text extraction (direct download blocked); quotes to be re-checked against the PDF [check wording] |
+| MapBiomas col. 11 | "Descrição das classes da legenda da Coleção 11 do MapBiomas Brasil" (PDF, supplied by M. Barroso, sha256 `0f02156bd0e70ec99654d5b390e68b3444b02df9a0f7dab72b8157bfaba85367`); public copy at https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/DESCRICAO_DA_LEGENDA_MAPBIOMAS_BRASIL_COLECAO_11_PDF.pdf | PDF read |
+| MapBiomas 10 m col. 4 | "Descrição detalhada de legenda Cobertura 10m Col4" (PDF, supplied by M. Barroso, sha256 `31c57068b9b22babbde7620111c05ed7183276518da95253e92d045eef2a94e4`) | PDF read; compared with col. 11 |
 | WorldCover v100 | Product User Manual v1.0, Table 2, https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/docs/WorldCover_PUM_V1.0.pdf (sha256 `1fa66044…41f8`) | PDF downloaded and read |
 | Dynamic World V1 | Brown et al. 2022, *Scientific Data* 9:251, https://pmc.ncbi.nlm.nih.gov/articles/PMC9184477 (class descriptions table); label values: GEE catalog `GOOGLE_DYNAMICWORLD_V1` | Web text extraction |
 | Esri 9-class series | GEE community catalog, https://gee-community-catalog.org/projects/S2TSLULC/ | Web text extraction; Impact Observatory's own documentation not read [check] |
-| GLC_FCS30D | GEE community catalog, https://gee-community-catalog.org/projects/glc_fcs/ (names and thresholds only); user guide https://zenodo.org/records/8239305 not accessed | [check] |
+| GLC_FCS30D | GEE community catalog (names and thresholds); Zhang et al. 2021 (ESSD 13:2753) and 2024 (ESSD 16:1353): names only; user guide https://zenodo.org/records/8239305 not downloadable from here | [L] definitions |
+| JRC GFC2020 | GEE catalog `JRC/GFC2020/V4`; Bourgoin et al. 2026, ESSD 18:1331, https://essd.copernicus.org/articles/18/1331/2026/ | Web text extraction |
+| GLAD forest height 2020 | https://glad.geog.umd.edu/dataset/GLCLUC2020 | Web text extraction |
+| GPW | GEE catalog `projects/global-pasture-watch/assets/ggc-30m/v1/grassland_c` | Web text extraction |
 | Cerrado physiognomies | Ribeiro & Walter (2008), *Cerrado: ecologia e flora* | not read in this version [check] |

@@ -1,10 +1,10 @@
 # Overview
 
-**Version:** 0.3.4 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.4.0 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
-quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); all method choices closed; freeze blocked only by
-`[check]` items (`02` §9).
+quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); no-data rules decided (D09); crosswalk **FROZEN
+2026-12-04** (`04`).
 
 ## Question
 
@@ -58,24 +58,23 @@ was designed to support estimates (D01).
   points. `reference_snapshot/mapbiomas_kb_v0.12.2/` is a dated copy of its fact sheet (v0.12.2,
   2026-12-03), in Portuguese. Do not edit it here; replace it when the base changes and log it below.
 - Findings about MapBiomas made here go back to the base through its update protocol. Pending:
-  F01 in `04`.
+  F01, F02 in `04`.
 
 ## Next steps
 
-1. Close the `[check]` items listed in `02` §9 (GEE pixel values; GLC_FCS30D, GPW, JRC, GLAD definitions;
-   MapBiomas legend wording), then freeze.
-2. Resolve the `[check]` items in `01` and `02` (assets, versions, class values; GLC_FCS30D, GPW, JRC
-   and GLAD definitions; MapBiomas legend wording against the PDF).
-3. Freeze the crosswalk (`02` and `crosswalk/relation_matrix_*.csv`), including `02` §8.
-4. Write the extraction script (GEE): product classes at each reference point, by the point-to-pixel
-   rule in `02` §4.
-5. Write the accuracy script: design-based estimates per supercarta (`03` §5).
+1. ~~Freeze the crosswalk~~: done 2026-12-04 (`04`).
+2. Write the extraction script (GEE): product classes at each reference point, by the point-to-pixel
+   rule in `02` §7 and the value and no-data rules in `02` §4 and D09.
+3. Write the accuracy script: design-based estimates per supercarta, B4 bounds and B2 (`02` §6; `03` §5).
 
 ## Version history
 
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.4.0 | **Crosswalk frozen** by M. Barroso (`02` v0.3.6 and `crosswalk/relation_matrix_v0.3.6.csv`, hashes in `04`). No other change |
+| 2026-12-04 | 0.3.6 | MapBiomas col. 11 and 10 m col. 4 legend PDFs read (supplied by M. Barroso): wording confirmed, native-class texts identical [O]; pasture definition broader than planted pasture → pasture cells revised (D07 addendum); JRC (wood plantations = forest) and GLAD (forest ≥ 5 m) definitions read; GLC_FCS30D definitions not published [L]; no-data rules decided (D09); finding F02 (cerrado rupestre in two classes); matrix file renamed `relation_matrix_v0.3.6.csv` |
+| 2026-12-04 | 0.3.5 | GEE inspection run by M. Barroso (2026-12-04T16:55Z); outputs and summary script added (`results/gee_inspection/`, `scripts/summarize_gee_inspection.py`); pixel values, 2020 layers and grids recorded (`01` §4); Esri Rangeland = 11; GLC_FCS30D 2020 = b21; rules for out-of-legend values; GPW/JRC no-data rules proposed; GLC_FCS30D class-11 observation recorded before freezing (`02` §9) |
 | 2026-12-04 | 0.3.4 | Inspection script uses the MapBiomas collection 11 asset path given by M. Barroso and also inspects MapBiomas 10 m collection 4 (inspection only, not in D03) |
 | 2026-12-04 | 0.3.3 | GEE inspection script `scripts/gee_inspect_assets.js` (asset existence, 2020 layer, distinct pixel values and grid per supercarta; no comparison); GPW and JRC definitions read [D] and their relations updated (`02` §5.5); MapBiomas GEE catalog collection shows collection 10 (col. 11 to be checked) |
 | 2026-12-04 | 0.3.2 | Pasture × crops (Dynamic World, Esri) = overlaps and rule "definition against definition" confirmed by M. Barroso; his observation that MapBiomas Landsat and Sentinel maps share the native vegetation classes recorded [O]; remaining freeze blockers listed in `02` §9 |

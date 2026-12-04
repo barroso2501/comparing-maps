@@ -1,0 +1,14 @@
+{
+  "script": "scripts/summarize_gee_inspection.py v0.3.5",
+  "run_utc": "2026-12-04T17:03:48+00:00",
+  "python": "3.13.18",
+  "inputs": {
+    "inspect_values_2020.csv": "e268dc7133a34e3595542cef2194408a48ddc67f65c31df619d7441c21709988",
+    "inspect_metadata_2020.csv": "3d014a2f75189760dbbb544fe9ee6ebd76e7ae0c94ea5e22537dbd9cc6ba21c0"
+  },
+  "outputs": [
+    "summary_values.csv",
+    "summary_nodata.csv",
+    "summary_grids.csv"
+  ]
+}

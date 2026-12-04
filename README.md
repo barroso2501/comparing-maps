@@ -10,7 +10,7 @@ the **MapBiomas validation points** as a common reference.
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
-| **Status** | v0.3.4, design stage. **No comparison result exists yet.** |
+| **Status** | v0.4.0, design; legend crosswalk **frozen** 2026-12-04 stage. **No comparison result exists yet.** |
 
 ## Repository layout
 
@@ -24,14 +24,15 @@ docs/
   04_decision_log.md              durable method decisions, each with a critical test
   05_literature_notes.md          notes on comparison studies relevant to the design
 crosswalk/
-  relation_matrix_v0.3.csv        class relations (layer A of docs/02), machine-readable
+  relation_matrix_v0.3.6.csv        class relations (layer A of docs/02), machine-readable
 scripts/
   select_supercartas.py           counts points per supercarta and class; applies the selection rule
   point_density.py                points per area / supercarta (CSV version of the points)
   gee_inspect_assets.js           Earth Engine Code Editor: checks assets, 2020 layers, pixel values, grids
+  summarize_gee_inspection.py     summary of the GEE inspection outputs (values, no-data shares, grids)
 results/
   supercarta_selection/           outputs of select_supercartas.py, with run_metadata.json
-  gee_inspection/                 outputs of gee_inspect_assets.js (to be added after the run)
+  gee_inspection/                 outputs of gee_inspect_assets.js (run 2026-12-04) and their summary
 reference_snapshot/
   mapbiomas_kb_v0.12.2/           dated copy of the MapBiomas Knowledge Base fact sheet on the
                                   validation points (Portuguese, read-only)

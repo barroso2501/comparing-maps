@@ -1,6 +1,6 @@
 # Products for the 2020 pilot
 
-**Version:** 0.2 · **Checked:** 2026-12-03 · Tags as in `00_overview.md`.
+**Version:** 0.3.6 · **Checked:** 2026-12-04 (GEE inspection) · Tags as in `00_overview.md`.
 
 Inclusion rule (D03): the product must cover Brazil in **2020**, be **already available in Google
 Earth Engine** (official or community catalog), and have a pixel no larger than 30 m, because the
@@ -23,8 +23,8 @@ reference unit is a 30 m Landsat pixel.
 | Product | Res. | 2020 layer | GEE asset | Class used | Notes |
 |---|---|---|---|---|---|
 | **Global Pasture Watch** (GPW) grassland class v1 | 30 m | yes, 2000–2022 [D] | `projects/global-pasture-watch/assets/ggc-30m/v1/grassland_c` [D] | 1 Cultivated grassland → pasture; 2 Natural/semi-natural grassland [D] | Only global product with a pasture-like class. Grassland extent admits up to 70 % woody cover and up to 50 % active cropland [D]: savanna and pasture overlap by construction |
-| **JRC Global Forest Cover 2020** | 10 m | 2020 [D] | `JRC/GFC2020/V4` (also V2, V3) [D] | forest presence | EUDR forest definition (≥10 % tree cover, >5 m, >0.5 ha) [check]: much cerrado sensu stricto qualifies as forest under it [H] |
-| **GLAD GLCLUC** forest height 2020 | 30 m | 2020 [D] | `projects/glad/GLCLU2020/Forest_height_2020` [D] | forest = height ≥ 5 m [check threshold] | The GLAD cropland layer is an **epoch 2016–2019**, not 2020 [D]: excluded from the main analysis, optional sensitivity only |
+| **JRC Global Forest Cover 2020** | 10 m | 2020 [D] | `JRC/GFC2020/V4` (also V2, V3) [D] | forest presence | Forest definition: canopy > 10 %, trees > 5 m, > 0.5 ha; wood plantations included, agricultural tree crops excluded [D, GEE catalog; Bourgoin et al. 2026]: much cerrado sensu stricto qualifies as forest under it [H] |
+| **GLAD GLCLUC** forest height 2020 | 30 m | 2020 [D] | `projects/glad/GLCLU2020/Forest_height_2020` [D] | forest = height ≥ 5 m [D, GLAD product page]; woody vegetation mapped from 3 m | The GLAD cropland layer is an **epoch 2016–2019**, not 2020 [D]: excluded from the main analysis, optional sensitivity only |
 
 ## 2. Excluded, and why
 
@@ -55,6 +55,36 @@ For each included asset: exact asset path and version; band name for 2020; the *
 values present** in the four supercartas (a script, not the catalog page); projection and grid
 (10 m Sentinel-2 grid vs. 30 m Landsat grid); licence; published accuracy for South America or
 Brazil, if any.
+
+## 4. Results of the GEE inspection (run 2026-12-04T16:55:41Z)
+
+Run by M. Barroso with `scripts/gee_inspect_assets.js` v0.3.4; files in `results/gee_inspection/`
+(`inspect_values_2020.csv` sha256 `e268dc71…9988`, `inspect_metadata_2020.csv` sha256 `3d014a2f…21c0`);
+summary by `scripts/summarize_gee_inspection.py` (`summary_*.csv`, `run_metadata.json`). Values were
+read one pixel every 300 m in each supercarta box: an inventory of codes, **not** areas. All [O].
+
+| Product | 2020 layer used | Values present in the 4 supercartas | Notes |
+|---|---|---|---|
+| MapBiomas col. 11 (`…/collection11/mapbiomas_brazil_collection11_coverage_v3`) | Image, band `classification_2020` (bands 1985–2025) | 3, 4, 6, 7, 9, 11, 12, 15, 20, 21, 24, 25, 29, 30, 31, 33, 39, 41, 46, 48, 62, 75 | Crop codes for the crosswalk: temporary = 39 soy, 41 other temporary, 62 cotton (40 rice not found); 20 sugar cane; perennial = 46 coffee, 48 other perennial (35, 47 not found). Names of 7 and 75 [check legend] |
+| MapBiomas 10 m col. 4 (`…/lulc_10m/collection4/…_v1`), inspection only | Image, `classification_2020` (bands 2017–2025) | 3, 4, 6, 7, 9, 11, 12, 15, **19, 36**, 21, 24, 25, 29, 30, 31, 33, 75 | No crop-type detail: temporary crops (incl. sugar cane) = 19, perennial = 36. Not in D03 |
+| Esri / IO | 2–4 tiles per supercarta, band `b1` | 1, 2, 4, 5, 7, 8, **11**, plus 3, 6, 9, 10 in ≤ 20 samples | **Rangeland = 11** (not 9); Trees 2, Crops 5, Water 1, Flooded veg. 4, Built 7, Bare 8, Snow 9, Clouds 10. Values 3 and 6 are not in the 9-class legend [D]; meaning [L] (legacy grass/scrub codes of the 10-class model [H]) |
+| Dynamic World | mode of `label`, 789–1,012 scenes per supercarta | 0–8 | As documented |
+| WorldCover v100 | `Map` | 10, 20, 30, 40, 50, 60, 80, 90 | No 70, 95, 100 |
+| GLC_FCS30D | band `b21` of 23 bands `b1`–`b23` | 0, 10, 11, 20, 51, 52, 61, 62, 71, 72, 81, 91, 120, 121, 130, 140, 150, 181–183, 190, 200, 210 | 23 bands = 2000–2022 annual, so `b21` = 2020 [C] (not stated in the asset). 0 = fill value (no data) |
+| GPW grassland | 1 image for 2020, `dominant_class` | 0, 1, 2 | **No data in 42 % of the SC-20-Z samples** (3 % SD-21-Z, < 1 % elsewhere): meaning of the mask [L] |
+| JRC GFC2020 V4 | `Map`, unmasked to 0 | 0, 1 | **No data in 15–34 % of samples** even after `unmask(0)`: the script kept the image footprint (`sameFootprint` default) [C]; outside it = non-forest [H] |
+| GLAD forest height 2020 | `b1` | 0–32 | Value = canopy height in metres [C]; the "forest" threshold is [check] |
+
+**Grids** (`summary_grids.csv`): no product shares the MapBiomas col. 11 grid. GLC_FCS30D has the same
+pixel size but is shifted by ~0.27 px in x and 0.5–0.75 px in y (per tile); GPW and GLAD use 0.00025°
+(~27.8 m); WorldCover and JRC 1/12,000° (~9.3 m; a 3×3 window ≈ 28 m); Esri and Dynamic World use UTM
+10 m; MapBiomas 10 m col. 4 is exactly 1/3 of the col. 11 pixel but offset by a non-multiple of 3,
+so a 30 m pixel never matches a 3×3 block. Consequence: the point-to-pixel rule (`02` §7) is applied
+at the point coordinate in each product's own grid; no product is resampled to the Landsat grid.
+
+**Provenance gap:** `asset_updated` came back empty for all assets [O]: the script did not capture the
+asset update time. Versions are identified by asset path (MapBiomas `_v3`, `_v1`) and by the run date
+for the other assets [L for their exact version].
 
 ## Sources (accessed 2026-12-03)
 

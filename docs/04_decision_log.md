@@ -14,6 +14,7 @@ one it replaces.
 | D06 | 2026-12-03 | Reference points: CSV version | adopted |
 | D07 | 2026-12-04 | Crosswalk in two layers: class relation (layer A) separate from scoring rule (layer B); replaces the correct/acceptable/error proposal | adopted (method); cells draft |
 | D08 | 2026-12-04 | Scoring rule (layer B): **B4 bounds** as main rule, B2 (level 1) as secondary table | decided |
+| D09 | 2026-12-04 | No-data rules: JRC outside footprint = not forest; GPW no data = other (main), excluded (sensitivity) | decided |
 
 ---
 
@@ -91,7 +92,7 @@ one it replaces.
   comparison result exists, so rule 1 is not breached.
 - **What:** layer A records, for each (reference class, product class) pair, the relation between
   the two **definitions**: equivalent / contains / overlaps / disjoint, each cell with the quoted
-  definitions that support it (`02` §5; `crosswalk/relation_matrix_v0.3.csv`). Layer B (D08) says
+  definitions that support it (`02` §5; `crosswalk/relation_matrix_v0.3.6.csv`). Layer B (D08) says
   how each relation is scored.
 - **Reading rules:** (1) relations are judged on the **cover** dimension; the absence of a use class
   (e.g. planted pasture) is a product limitation, not an error (pasture × grass = contains);
@@ -144,6 +145,33 @@ one it replaces.
 - **Still open before freezing:** the `[check]` items of `02` §9; per-class bound rules for user's accuracy and area, to be
   written in the analysis script before results.
 
+### D09. No-data rules for JRC GFC2020 and GPW
+
+- **Decided by:** M. Barroso, 2026-12-04, on a proposal by Claude, after the GEE inspection (`01` §4).
+  No comparison result existed.
+- **Rule:** JRC is extracted with `unmask(0, false)`: pixels outside the image footprint count as
+  not forest. GPW pixels with no data count as "other" (0) in the main analysis; in a sensitivity
+  analysis the points falling on them are excluded for GPW.
+- **Why:** JRC had no data in 15–34 % of the 300 m samples per supercarta and GPW in 42 % of SC-20-Z
+  [O, `summary_nodata.csv`]. Excluding them would change the denominator of these two products only.
+- **Critical test:** (1) if the JRC gaps hide forest (e.g. missing tiles), the rule converts it into
+  omission errors of JRC; the paper describes the footprint only as GAUL land, without a no-data
+  code [D, Bourgoin et al. 2026], so the meaning of the gaps is [H]; (2) GPW's mask in SC-20-Z
+  probably covers forest [H]; if it covers unmapped grassland, "other" biases GPW pasture accuracy
+  downward; the sensitivity analysis shows by how much.
+
+### D07 addendum (2026-12-04, v0.3.6): pasture cells after reading the official legend PDF
+
+- The col. 11 pasture definition (PDF supplied by M. Barroso) includes recently cleared land, early
+  regeneration and small crop patches [D]. By rule 2 (definition against definition, already
+  decided), pasture × shrub, × cropland and × bare become **overlaps** in every product; pasture ×
+  GLC_FCS30D 10/11 (herbaceous cropland) is decided by this text, not by the GLC_FCS30D inventory
+  seen earlier (`02` §9).
+- **Critical test:** the change was made after the inventory of map values (no reference comparison)
+  had been seen; it follows from a quoted definition and moves cells from disjoint to overlaps,
+  which under B4 widens intervals without adding hits. A reviewer could argue that the clauses
+  describe marginal cases; rule 2 takes definitions as written. Seen by M. Barroso before the freeze (2026-12-04).
+
 ---
 
 ## Crosswalk status
@@ -151,6 +179,9 @@ one it replaces.
 | Date | Status | Note |
 |---|---|---|
 | 2026-12-03 | DRAFT | `02` v0.2 |
+| 2026-12-04 | **FROZEN** | Authorised by M. Barroso (decision card, 2026-12-04 17:13 UTC), after seeing the D07 addendum. No comparison result existed. Frozen files (as in the repository release v0.4.0): `docs/02_legend_crosswalk.md` version 0.3.6, sha256 `e5290e12cafee4911192aee8f31f8605068bc6190123465ecfc88d16e117d30f`; `crosswalk/relation_matrix_v0.3.6.csv`, sha256 `938d229f5a73f00a087c43a6266835fb1c050fc14ec68cb09e8675ddb4adac76` (the status line of `02` was changed to FROZEN before hashing) |
+| 2026-12-04 | READY TO FREEZE | `02` v0.3.6: legend wording checked in the official PDF; JRC, GLAD definitions read; GLC_FCS30D definitions declared [L]; no-data rules decided (D09); pasture cells revised (D07 addendum). Freeze awaits M. Barroso |
+| 2026-12-04 | DRAFT | `02` v0.3.5: pixel values, layers and grids read from GEE (`01` §4); value rules fixed; blockers left: GLC_FCS30D, GLAD and JRC definitions, MapBiomas legend wording, GPW/JRC no-data rules (`02` §9). GLC_FCS30D inventory seen before freezing (note in `02` §9) |
 | 2026-12-04 | DRAFT | `02` v0.3.2: `02` §9 items 2–3 decided (overlaps; rule 2 kept); all method choices closed; freeze blocked only by `[check]` items (`02` §9) |
 | 2026-12-04 | DRAFT | `02` v0.3.1: scoring rule B4 + B2 decided (D08); `02` §9 items 2–3 open |
 | 2026-12-04 | DRAFT | `02` v0.3: two layers (D07); layer A cells drafted with quoted definitions; layer B open (D08); items for M. Barroso in `02` §9 |
@@ -159,4 +190,5 @@ one it replaces.
 
 | ID | Date | Finding | Sent? |
 |---|---|---|---|
+| F02 | 2026-12-04 | The collection 11 legend (PDF, sha256 `0f02156b…5367`) lists **Cerrado Rupestre** both in class 4 Savanna Formation ("Cerrado sensu stricto (Cerrado Denso, Típico, Ralo e Rupestre)") and in class 29 Rocky Outcrop (Cerrado: "também inclui … Cerrado Rupestre e Campo Rupestre") [D]. Which class the maps and the reference points use for cerrado rupestre is [L]. The same texts appear in the 10 m collection 4 legend [O]. | no |
 | F01 | 2026-12-03 | In the **vector** file (2023-08-30) the supercarta names (`CARTA_2`) differ from the CSV names for **100 %** of the points (same `TARGETID`, identical coordinates), and match the IBGE/IMW 1:1,000,000 sheet of the location for only 0.3 % of the points (CSV: 93 %). The vector names refer to the wrong boxes: e.g. the box 63–60° W / 10–12° S is `SC-20-Z` in the CSV and `SC-21-Z` in the vector file [O]. Anyone selecting or reporting supercartas with the vector file gets wrong names. Supercartas are ~3° × 2° boxes (some larger). | no |

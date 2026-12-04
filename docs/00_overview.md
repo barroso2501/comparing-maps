@@ -1,6 +1,6 @@
 # Overview
 
-**Version:** 0.4.1 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.4.2 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
 quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); no-data rules decided (D09); crosswalk **FROZEN
@@ -72,6 +72,7 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.4.2 | Extraction script fixed after the first run failed ("Image.projection: Parameter 'image' is required", product not identified): per-product check before use, one Console line per product, tiles without points skipped, collections filtered by the four supercarta boxes |
 | 2026-12-04 | 0.4.1 | Point preparation (`scripts/prepare_points_for_gee.py`, output `data/derived/points_pilot_2020.csv`, 2,896 points) and GEE extraction script (`scripts/gee_extract_points.js`): frozen point-to-pixel rule in each product's own grid, tiled products read tile by tile (Dynamic World composite per Sentinel-2 tile), raw values with −1 = no data; D09 and out-of-legend rules applied later in the accuracy script. Crosswalk unchanged |
 | 2026-12-04 | 0.4.0 | **Crosswalk frozen** by M. Barroso (`02` v0.3.6 and `crosswalk/relation_matrix_v0.3.6.csv`, hashes in `04`). No other change |
 | 2026-12-04 | 0.3.6 | MapBiomas col. 11 and 10 m col. 4 legend PDFs read (supplied by M. Barroso): wording confirmed, native-class texts identical [O]; pasture definition broader than planted pasture → pasture cells revised (D07 addendum); JRC (wood plantations = forest) and GLAD (forest ≥ 5 m) definitions read; GLC_FCS30D definitions not published [L]; no-data rules decided (D09); finding F02 (cerrado rupestre in two classes); matrix file renamed `relation_matrix_v0.3.6.csv` |

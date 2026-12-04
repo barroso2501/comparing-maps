@@ -1,5 +1,5 @@
 /**
- * gee_extract_points.js  —  comparing-maps, v0.4.1 (2026-12-04)
+ * gee_extract_points.js  —  comparing-maps, v0.4.2 (2026-12-04)
  *
  * WHAT IT DOES
  *   For each reference point of the four pilot supercartas, reads the 2020 class of every product
@@ -32,7 +32,9 @@
  * HOW TO RUN
  *   1. Paste this whole file in a new script of the Code Editor; set POINTS_ASSET (section 0).
  *   2. Click "Run". The Console prints the number of points per supercarta (must be 726 / 655 /
- *      734 / 781) and one example row.
+ *      734 / 781), then ONE CHECK PER PRODUCT: "✔ <product>: n source images" or
+ *      "⚠ <product>: … skipped", and then the number of rows of each product. If a product shows an
+ *      error, the others still run; tell Claude which product failed and the error text.
  *   3. "Tasks" tab → RUN on "extract_points_2020". The CSV goes to Google Drive, folder
  *      "comparing-maps". It can take from several minutes to about an hour (Dynamic World).
  *   4. Put the CSV in results/point_extraction/ of the repository and send it to Claude.
@@ -49,7 +51,7 @@
 // ============================================================================================
 
 var POINTS_ASSET = 'PASTE/THE/FULL/ID/OF/YOUR/POINTS/ASSET/HERE';   // see "BEFORE RUNNING" above
-var SCRIPT_ID = 'gee_extract_points.js v0.4.1';
+var SCRIPT_ID = 'gee_extract_points.js v0.4.2';
 var YEAR = 2020;
 var DRIVE_FOLDER = 'comparing-maps';
 var RUN_UTC = new Date().toISOString();
@@ -68,7 +70,14 @@ var END = START.advance(1, 'year');
 var points = ee.FeatureCollection(POINTS_ASSET).select(['TARGETID', 'CARTA_2']);
 print('Points per supercarta (expect SC-20-Z 781, SD-21-Z 655, SD-23-V 734, SE-22-V 726):',
   points.aggregate_histogram('CARTA_2'));
-var REGION = points.geometry().bounds();     // used only to filter large collections
+// Region used to filter large collections: the four supercarta boxes (not one big rectangle
+// around all of them, which would pull thousands of useless Dynamic World scenes).
+var REGION = ee.Geometry.MultiPolygon([
+  ee.Geometry.Rectangle([-54, -18, -51, -16], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-57, -16, -54, -14], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-48, -14, -45, -12], 'EPSG:4326', false).coordinates(),
+  ee.Geometry.Rectangle([-63, -12, -60, -10], 'EPSG:4326', false).coordinates()
+], 'EPSG:4326', false);
 
 // ============================================================================================
 // 2. READING RULES
@@ -117,7 +126,9 @@ function readTiled(tiles, unused, rule, classes) {
     var proj = ee.Projection(t.get('proj'));
     var pts = points.filterBounds(ee.Geometry(t.get('geom')));
     var fc = (rule === 'pixel') ? readPixel(img, proj, pts) : readMajority(img, proj, pts, classes);
-    return fc.map(function (f) { return f.set('tile', t.get('tile')); });
+    fc = fc.map(function (f) { return f.set('tile', t.get('tile')); });
+    // A tile with no points is skipped without being computed.
+    return ee.FeatureCollection(ee.Algorithms.If(pts.size().gt(0), fc, ee.FeatureCollection([])));
   })).flatten();
   return rows.distinct('TARGETID');
 }
@@ -125,6 +136,11 @@ function readTiled(tiles, unused, rule, classes) {
 // ============================================================================================
 // 3. PRODUCTS (2020 layers as checked by the inspection, docs/01 §4)
 // ============================================================================================
+
+// 1 if the image exists and has the band, else 0 (used by the per-product check).
+function bandCount(id, band) {
+  return ee.Number(ee.Algorithms.If(ee.Image(id).bandNames().contains(band), 1, 0));
+}
 
 // Class lists of the 10 m products (all legend values; the inspection found no others except
 // Esri 3 and 6, included here so that they are counted, docs/01 §4).
@@ -140,6 +156,7 @@ var CLASSES = {
 var PRODUCTS = [
 
   {name: 'MapBiomas_col11', rule: 'pixel',
+   count: function () { return bandCount(this.id, 'classification_' + YEAR); },
    id: 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3',
    read: function () {
      var img = ee.Image(this.id).select('classification_' + YEAR);
@@ -147,6 +164,7 @@ var PRODUCTS = [
    }},
 
   {name: 'MapBiomas10m_col4', rule: '3x3_majority',   // inspection only (not in D03)
+   count: function () { return bandCount(this.id, 'classification_' + YEAR); },
    id: 'projects/mapbiomas-public/assets/brazil/lulc_10m/collection4/mapbiomas_10m_collection4_coverage_v1',
    read: function () {
      var img = ee.Image(this.id).select('classification_' + YEAR);
@@ -154,18 +172,21 @@ var PRODUCTS = [
    }},
 
   {name: 'WorldCover_v100', rule: '3x3_majority', id: 'ESA/WorldCover/v100',
+   count: function () { return ee.ImageCollection(this.id).size(); },
    read: function () {
      var img = ee.Image(ee.ImageCollection(this.id).first()).select('Map');
      return readMajority(img, img.projection(), points, CLASSES.WorldCover_v100);
    }},
 
   {name: 'JRC_GFC2020_V4', rule: '3x3_majority', id: 'JRC/GFC2020/V4',
+   count: function () { return bandCount(this.id, 'Map'); },
    read: function () {
      var img = ee.Image(this.id).select('Map');     // 1 = forest; masked = no data (-1), D09 later
      return readMajority(img, img.projection(), points, CLASSES.JRC_GFC2020_V4);
    }},
 
   {name: 'GPW_grassland', rule: 'pixel', id: 'projects/global-pasture-watch/assets/ggc-30m/v1/grassland_c',
+   count: function () { return ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).size(); },
    read: function () {
      // mosaic the 2020 image(s) over the region, keeping the product's own 0.00025° grid
      var ic = ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION)
@@ -176,6 +197,7 @@ var PRODUCTS = [
    }},
 
   {name: 'GLAD_forest_height_2020', rule: 'pixel', id: 'projects/glad/GLCLU2020/Forest_height_2020',
+   count: function () { return ee.Image(this.id).bandNames().size().min(1); },
    read: function () {
      var img = ee.Image(this.id).select(0);          // height in metres; forest = >= 5 m (later)
      return readPixel(img, img.projection(), points);
@@ -183,6 +205,7 @@ var PRODUCTS = [
 
   // GLC_FCS30D: one image per 5°×5° tile, 23 bands (2000–2022); 2020 = band index 20 ('b21').
   {name: 'GLC_FCS30D', rule: 'pixel', id: 'projects/sat-io/open-datasets/GLC-FCS30D/annual',
+   count: function () { return ee.ImageCollection(this.id).filterBounds(REGION).size(); },
    read: function () {
      var ic = ee.ImageCollection(this.id).filterBounds(REGION);
      var tiles = ic.toList(100).map(function (im) {
@@ -195,6 +218,7 @@ var PRODUCTS = [
 
   // Esri: one image per UTM tile and year; band 'b1'; Rangeland = 11 (docs/01 §4).
   {name: 'Esri_IO', rule: '3x3_majority', id: 'projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS',
+   count: function () { return ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).size(); },
    read: function () {
      var ic = ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION);
      var tiles = ic.toList(100).map(function (im) {
@@ -209,6 +233,7 @@ var PRODUCTS = [
   // each Sentinel-2 tile (MGRS; the last 6 characters of the scene id, e.g. 'T22KDG'), in that
   // tile's projection, so that all scenes of a composite share one grid.
   {name: 'DynamicWorld', rule: '3x3_majority', id: 'GOOGLE/DYNAMICWORLD/V1',
+   count: function () { return ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).size(); },
    read: function () {
      var ic = ee.ImageCollection(this.id).filterDate(START, END).filterBounds(REGION).select('label')
        .map(function (im) { return im.set('mgrs', ee.String(im.get('system:index')).slice(-6)); });
@@ -216,7 +241,7 @@ var PRODUCTS = [
      var tiles = tileIds.map(function (tid) {
        var sub = ic.filter(ee.Filter.eq('mgrs', tid));
        var first = ee.Image(sub.first());
-       var proj = first.projection();
+       var proj = first.select('label').projection();
        var comp = sub.reduce(ee.Reducer.mode()).setDefaultProjection(proj);
        // footprint = union of all 2020 scenes of the tile (one scene may cover only part of it)
        return ee.Dictionary({image: comp, proj: proj, geom: sub.geometry(), tile: tid});
@@ -232,6 +257,22 @@ var PRODUCTS = [
 var tables = [];
 PRODUCTS.forEach(function (p) {
   if (ONLY_PRODUCTS.length > 0 && ONLY_PRODUCTS.indexOf(p.name) < 0) return;
+
+  // Check that the product has a 2020 layer over the supercartas before using it. This call waits
+  // for Earth Engine (a few seconds per product) so that a missing product is named in the Console.
+  var n;
+  try {
+    n = p.count().getInfo();
+  } catch (err) {
+    print('⚠ ' + p.name + ': ERROR while checking the asset, skipped — ' + String(err));
+    return;
+  }
+  if (!n) {
+    print('⚠ ' + p.name + ': no 2020 image over the supercartas, skipped');
+    return;
+  }
+  print('✔ ' + p.name + ': ' + n + ' source image(s)');
+
   var rows = p.read().map(function (f) {
     return ee.Feature(null, {
       TARGETID: f.get('TARGETID'), CARTA_2: f.get('CARTA_2'),
@@ -242,13 +283,14 @@ PRODUCTS.forEach(function (p) {
       year: YEAR, script: SCRIPT_ID, run_utc: RUN_UTC
     });
   });
+  // One line per product: if a product fails, the error appears on ITS line only.
+  print(p.name + ' — rows (expect 2,896):', rows.size());
   tables.push(rows);
 });
 
 var out = ee.FeatureCollection(tables).flatten();
-print('Example row:', out.first());
-print('Rows per product (each should be 2,896; fewer = points outside the product, check them):',
-  out.aggregate_histogram('product'));
+// Note: the export below fails if any product printed an error above. In that case, put the
+// products that worked in ONLY_PRODUCTS, export them, and send Claude the error of the other.
 
 Export.table.toDrive({
   collection: out,

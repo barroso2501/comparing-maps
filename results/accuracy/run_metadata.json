@@ -1,0 +1,35 @@
+{
+  "script": "scripts/accuracy.py v0.4.5",
+  "run_utc": "2026-12-04T19:25:23+00:00",
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "inputs_sha256": {
+    "points_pilot_2020.csv": "2d625fb496febc48980f038363d30a91410476cf02e266f264d0d302bf1918f8",
+    "relation_matrix_v0.3.6.csv": "938d229f5a73f00a087c43a6266835fb1c050fc14ec68cb09e8675ddb4adac76",
+    "02_legend_crosswalk.md": "e5290e12cafee4911192aee8f31f8605068bc6190123465ecfc88d16e117d30f",
+    "extract_points_2020.csv": "6aa74ec7aff22688e9162d525ed95dfb0e22176cf3cabbcf8f2babe4cff6c0fd",
+    "extract_points_2020_Esri_fix.csv": "0144e297978144c0497c364bf23d6e90df2229c2ba6e62ffe1099e3c3001d7fe"
+  },
+  "extraction_rows": {
+    "DynamicWorld": 2896,
+    "Esri_IO": 2896,
+    "GLAD_forest_height_2020": 2896,
+    "GLC_FCS30D": 2896,
+    "GPW_grassland": 2896,
+    "JRC_GFC2020_V4": 2896,
+    "MapBiomas10m_col4": 2896,
+    "MapBiomas_col11": 2896,
+    "WorldCover_v100": 2896
+  },
+  "extraction_runs": [
+    "2026-12-04T17:47:29.943Z",
+    "2026-12-04T19:21:38.630Z"
+  ],
+  "points": 2896,
+  "notes": [
+    "Reference bias: the points were interpreted with the MapBiomas legend and criteria (Landsat 30 m); MapBiomas figures are biased in its favour, and 30 m Landsat-based products possibly too (docs/00 rule 4).",
+    "No overall B4 accuracy: Other x Other relations are not defined in the frozen matrix.",
+    "Per supercarta only: results describe the supercarta, not the biome (docs/03 \u00a72)."
+  ]
+}

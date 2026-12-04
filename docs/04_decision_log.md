@@ -15,6 +15,7 @@ one it replaces.
 | D07 | 2026-12-04 | Crosswalk in two layers: class relation (layer A) separate from scoring rule (layer B); replaces the correct/acceptable/error proposal | adopted (method); cells draft |
 | D08 | 2026-12-04 | Scoring rule (layer B): **B4 bounds** as main rule, B2 (level 1) as secondary table | decided |
 | D09 | 2026-12-04 | No-data rules: JRC outside footprint = not forest; GPW no data = other (main), excluded (sensitivity) | decided |
+| D10 | 2026-12-04 | Overall accuracy reported only under B2 (level 1); B4 reported per class of interest (answers Q1) | decided |
 
 ---
 
@@ -163,6 +164,20 @@ one it replaces.
   probably covers forest [H]; if it covers unmapped grassland, "other" biases GPW pasture accuracy
   downward; the sensitivity analysis shows by how much.
 
+### D10. Overall accuracy only under B2 (answers Q1)
+
+- **Decided by:** M. Barroso, 2026-12-04 (decision card), choosing Claude's recommendation (option A
+  of Q1). No comparison result existed; `accuracy.py` had run only on synthetic data.
+- **Rule:** overall accuracy is reported only from the level-1 grouping (B2). Under B4, producer's
+  and user's accuracy are reported per class of interest; no overall B4 figure. The frozen
+  crosswalk files are unchanged.
+- **Why:** the frozen matrix defines relations only for the four classes of interest; "Other" ×
+  "Other" cells would fall to disjoint (rule 5) and bias an overall B4 figure downward.
+- **Critical test:** (1) B2 overall is a coarser measure (four groups), so it hides level-2
+  confusion (e.g. savanna × grassland within N); the level-2 cross-tabulation and B4 per class
+  show it; (2) a reviewer expecting one overall figure under the main rule gets it only under the
+  secondary rule, which must be said wherever overall accuracy is quoted.
+
 ### D07 addendum (2026-12-04, v0.3.6): pasture cells after reading the official legend PDF
 
 - The col. 11 pasture definition (PDF supplied by M. Barroso) includes recently cleared land, early
@@ -179,7 +194,7 @@ one it replaces.
 
 | ID | Date | Question | Status |
 |---|---|---|---|
-| Q1 | 2026-12-04 | `03` §5 asks for overall, user's and producer's accuracy. Under B4 the overall accuracy needs a relation for every reference × map cell, but the frozen matrix lists only the cells of the four classes of interest (Forest, Savanna, Pasture, Cropland); cells such as water × water or urban × built-up are not listed and would count as disjoint (rule 5), which would bias an overall B4 figure downward. Options: (A) overall accuracy only under B2 (level 1, fully defined), B4 per class only; no change to the frozen files; (B) add relations for the "Other" classes to the matrix, as a logged change made before any result. Found while writing `scripts/accuracy.py`; no comparison result existed. `accuracy.py` v0.4.5 implements (A) | open (M. Barroso) |
+| Q1 | 2026-12-04 | `03` §5 asks for overall, user's and producer's accuracy. Under B4 the overall accuracy needs a relation for every reference × map cell, but the frozen matrix lists only the cells of the four classes of interest (Forest, Savanna, Pasture, Cropland); cells such as water × water or urban × built-up are not listed and would count as disjoint (rule 5), which would bias an overall B4 figure downward. Options: (A) overall accuracy only under B2 (level 1, fully defined), B4 per class only; no change to the frozen files; (B) add relations for the "Other" classes to the matrix, as a logged change made before any result. Found while writing `scripts/accuracy.py`; no comparison result existed. `accuracy.py` v0.4.5 implements (A) | decided: (A), see D10 |
 
 ---
 

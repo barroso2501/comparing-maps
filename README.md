@@ -10,7 +10,7 @@ the **MapBiomas validation points** as a common reference.
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
-| **Status** | v0.4.5: crosswalk **frozen** 2026-12-04; point extraction done (Esri re-run pending for 18 points); accuracy script written and tested on synthetic data. **No comparison result exists yet.** |
+| **Status** | v0.4.7: crosswalk **frozen** 2026-12-04; point extraction complete; **first accuracy results** in `results/accuracy/REPORT.md` (MapBiomas reference bias declared there). |
 
 ## Repository layout
 
@@ -37,7 +37,7 @@ results/
   supercarta_selection/           outputs of select_supercartas.py, with run_metadata.json
   gee_inspection/                 outputs of gee_inspect_assets.js (run 2026-12-04) and their summary
   point_extraction/               outputs of gee_extract_points.js (run 2026-12-04), with provenance
-  accuracy/                       outputs of accuracy.py (not yet run on the real data)
+  accuracy/                       outputs of accuracy.py and REPORT.md (first run 2026-12-04)
 reference_snapshot/
   mapbiomas_kb_v0.12.2/           dated copy of the MapBiomas Knowledge Base fact sheet on the
                                   validation points (Portuguese, read-only)

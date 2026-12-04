@@ -13,6 +13,7 @@ appears in more than one file, the row with the most recent `run_utc` is kept. A
 | File | Run (`run_utc` in file) | Script | Products × points | sha256 |
 |---|---|---|---|---|
 | `extract_points_2020.csv` | 2026-12-04T17:47:29.943Z | `gee_extract_points.js` v0.4.4 | 9 × 2,896 (26,064 rows) | `6aa74ec7aff22688e9162d525ed95dfb0e22176cf3cabbcf8f2babe4cff6c0fd` |
+| `extract_points_2020_Esri_fix.csv` | 2026-12-04T19:21:38.630Z | `gee_extract_points.js` v0.4.5 | Esri only, 1 × 2,896 | `0144e297978144c0497c364bf23d6e90df2229c2ba6e62ffe1099e3c3001d7fe` |
 
 Run by M. Barroso in the Code Editor, export mode, and returned as a CSV on 2026-12-04. The ID of
 the points asset is set in the script by the user and is not written in the CSV [L]; the asset
@@ -31,10 +32,12 @@ must be the upload of `data/derived/points_pilot_2020.csv` (sha256 in
 - Values outside the legend: none (no Esri 3 or 6, no GLC_FCS30D 0).
 - 3×3 majority ties (centre pixel used): Dynamic World 5, WorldCover 7, MapBiomas 10 m 8.
 
-## Known problem: 18 Esri points (fixed in script v0.4.5; re-run pending)
+## Known problem: 18 Esri points (fixed in script v0.4.5; re-run added 2026-12-04)
 
 18 Esri points (SD-23-V 10, SD-21-Z 4, SE-22-V 4) returned −1. Cause: points near a UTM zone edge
 fall inside the footprint of two Esri tiles; v0.4.4 kept the first row, from the tile with no data
-there. v0.4.5 keeps the row with data when one exists. Until the Esri-only re-run is added here
-(file `extract_points_2020_Esri_fix.csv`), these 18 points are left out of the Esri estimates
-(`excluded_points.csv` of the accuracy run).
+there. v0.4.5 keeps the row with data when one exists. Re-run with v0.4.5 by M. Barroso
+(`extract_points_2020_Esri_fix.csv`), checked 2026-12-04 [O]: the 18 points now have values (12 ×
+Rangeland, 3 × Crops, 3 × Trees) read from the neighbouring tile (21L, 22K, 23L); the other 2,878
+points have the same value as in the first run; no −1 left. The accuracy script keeps the newer
+Esri rows.

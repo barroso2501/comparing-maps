@@ -21,7 +21,7 @@ WHAT IT DOES
 
   It does NOT compute an overall B4 accuracy: the frozen relation matrix lists only the cells of the
   four classes of interest, so "Other" × "Other" cells (e.g. water × water) are undefined (open
-  question Q1 in docs/04; option A implemented).
+  decision D10 in docs/04: overall accuracy only under B2).
 
 RULES APPLIED HERE (frozen in docs/02 §4, §7 and decision D09)
   - Value -1 = no data. JRC: no data = not forest. GPW: no data = "other" (0) in the main analysis;

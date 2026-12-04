@@ -1,0 +1,133 @@
+scenario,product,comparison,supercarta,metric,n,low_n,estimate,se
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,overall,781,0,0.9577,0.0072
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,producer,349,0,0.9256,0.014
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,user,330,0,0.9788,0.008
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,overall,655,0,0.8029,0.0156
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,producer,231,0,0.8528,0.0233
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,user,292,0,0.6748,0.0274
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,overall,734,0,0.8677,0.0124
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,producer,118,0,0.4914,0.0461
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,user,95,0,0.6104,0.05
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,overall,726,0,0.7823,0.0153
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,producer,286,0,0.7798,0.0244
+main,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,user,318,0,0.7015,0.0255
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,overall,781,0,0.9551,0.0074
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,producer,352,0,0.9206,0.0144
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,user,331,0,0.9788,0.0079
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,overall,655,0,0.7448,0.017
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,producer,369,0,0.6694,0.0243
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,user,292,0,0.8459,0.021
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,overall,734,0,0.443,0.0181
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,producer,507,0,0.223,0.0185
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,user,128,0,0.8827,0.0284
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,overall,726,0,0.6876,0.0172
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,producer,406,0,0.6139,0.0241
+main,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,user,319,0,0.7806,0.023
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,overall,781,0,0.9606,0.0069
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,producer,416,0,0.9593,0.0096
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,user,413,0,0.9664,0.0088
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,overall,655,0,0.8152,0.0152
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,producer,152,0,0.9471,0.0182
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,user,257,0,0.5595,0.031
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,overall,734,0,0.7522,0.0158
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,producer,82,0,0.9144,0.031
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,user,250,0,0.2997,0.029
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,overall,726,0,0.8418,0.0134
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,producer,131,0,0.8929,0.027
+main,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,user,218,0,0.537,0.0337
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,overall,781,0,0.9592,0.0071
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,producer,416,0,0.9734,0.0079
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,user,426,0,0.9509,0.0104
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,overall,655,0,0.8946,0.012
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,producer,152,0,0.9273,0.0211
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,user,199,0,0.7078,0.0323
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,overall,734,0,0.8912,0.0114
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,producer,82,0,0.7682,0.0468
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,user,124,0,0.508,0.0448
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,overall,726,0,0.8805,0.012
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,producer,131,0,0.8472,0.0315
+main,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,user,178,0,0.6244,0.0364
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,overall,667,0,0.9865,0.0045
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,producer,286,0,0.9721,0.0097
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,user,279,0,0.9964,0.0036
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,overall,340,0,0.9118,0.0154
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,producer,143,0,0.951,0.0179
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,user,159,0,0.8554,0.0278
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,overall,237,0,0.8734,0.0215
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,producer,57,0,0.5085,0.0663
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,user,31,0,0.9354,0.0442
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,overall,380,0,0.8712,0.0173
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,producer,170,0,0.9353,0.0189
+s_high_conf,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,user,197,0,0.8075,0.0279
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,overall,667,0,0.9865,0.0045
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,producer,286,0,0.9721,0.0097
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,user,279,0,0.9964,0.0036
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,overall,340,0,0.8647,0.0185
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,producer,173,0,0.8267,0.0283
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,user,159,0,0.8994,0.0237
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,overall,237,0,0.5783,0.0318
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,producer,131,0,0.2672,0.0376
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,user,39,0,0.8973,0.0486
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,overall,380,0,0.8447,0.0186
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,producer,194,0,0.8557,0.0252
+s_high_conf,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,user,197,0,0.8427,0.0257
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,overall,667,0,0.9912,0.0035
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,producer,376,0,0.9924,0.0042
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,user,376,0,0.992,0.0046
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,overall,340,0,0.9148,0.0152
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,producer,87,0,0.977,0.0161
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,user,112,0,0.7589,0.0406
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,overall,237,0,0.8527,0.0229
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,producer,26,0,0.9615,0.0379
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,user,59,0,0.4241,0.0648
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,overall,380,0,0.9421,0.012
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,producer,66,0,0.9392,0.0294
+s_high_conf,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,user,80,0,0.7745,0.0463
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,overall,667,0,0.9925,0.0034
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,producer,376,0,0.9947,0.0038
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SC-20-Z,user,377,0,0.992,0.0046
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,overall,340,0,0.9559,0.0111
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,producer,87,0,0.9655,0.0197
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-21-Z,user,96,0,0.875,0.0341
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,overall,237,0,0.9371,0.0153
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,producer,26,0,0.9229,0.0525
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SD-23-V,user,37,0,0.6499,0.078
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,overall,380,0,0.9552,0.0106
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,producer,66,0,0.9393,0.0297
+s_high_conf,GLAD_forest_height_2020,GLAD height >= 5 m vs level-1 F,SE-22-V,user,75,0,0.8263,0.0434
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,overall,781,0,0.9632,0.0067
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,producer,416,0,0.9641,0.0091
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SC-20-Z,user,415,0,0.9665,0.0088
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,overall,655,0,0.8198,0.015
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,producer,152,0,0.9471,0.0182
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-21-Z,user,254,0,0.5661,0.0311
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,overall,734,0,0.7509,0.0158
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,producer,82,0,0.9144,0.031
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SD-23-V,user,251,0,0.2985,0.0289
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,overall,726,0,0.8349,0.0136
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,producer,131,0,0.8699,0.0293
+s_centre,JRC_GFC2020_V4,JRC forest vs level-1 F,SE-22-V,user,217,0,0.5256,0.0338
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,overall,403,0,0.9281,0.0129
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,producer,345,0,0.9363,0.0131
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SC-20-Z,user,330,0,0.9788,0.008
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,overall,585,0,0.7793,0.0172
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,producer,231,0,0.8528,0.0233
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-21-Z,user,292,0,0.6748,0.0273
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,overall,724,0,0.8659,0.0126
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,producer,118,0,0.4914,0.0461
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SD-23-V,user,95,0,0.6104,0.05
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,overall,689,0,0.7721,0.016
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,producer,285,0,0.7825,0.0243
+s_gpw_excluded,GPW_grassland,GPW cultivated grassland vs Pasture (15),SE-22-V,user,318,0,0.7015,0.0255
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,overall,403,0,0.9256,0.013
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,producer,347,0,0.9338,0.0133
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SC-20-Z,user,331,0,0.9788,0.0079
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,overall,585,0,0.716,0.0186
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,producer,368,0,0.6713,0.0242
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-21-Z,user,292,0,0.8459,0.021
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,overall,724,0,0.4354,0.0182
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,producer,507,0,0.223,0.0185
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SD-23-V,user,128,0,0.8827,0.0284
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,overall,689,0,0.6738,0.0179
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,producer,404,0,0.617,0.0241
+s_gpw_excluded,GPW_grassland,GPW grassland (1 or 2) vs level-1 N,SE-22-V,user,319,0,0.7806,0.023

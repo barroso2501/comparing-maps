@@ -10,7 +10,7 @@ the **MapBiomas validation points** as a common reference.
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
-| **Status** | v0.4.4, design; legend crosswalk **frozen** 2026-12-04 stage. **No comparison result exists yet.** |
+| **Status** | v0.4.5: crosswalk **frozen** 2026-12-04; point extraction done (Esri re-run pending for 18 points); accuracy script written and tested on synthetic data. **No comparison result exists yet.** |
 
 ## Repository layout
 
@@ -19,7 +19,7 @@ README.md                         this file
 docs/
   00_overview.md                  scope, epistemic tags, method rules, version history
   01_products.md                  candidate products for 2020: resolution, legend, GEE asset
-  02_legend_crosswalk.md          legend levels, class relations, scoring rule (DRAFT, frozen before any result)
+  02_legend_crosswalk.md          legend levels, class relations, scoring rule (FROZEN 2026-12-04)
   03_sampling_design.md           use of the MapBiomas points; supercarta selection
   04_decision_log.md              durable method decisions, each with a critical test
   05_literature_notes.md          notes on comparison studies relevant to the design
@@ -32,10 +32,12 @@ scripts/
   summarize_gee_inspection.py     summary of the GEE inspection outputs (values, no-data shares, grids)
   prepare_points_for_gee.py       subset of the reference points for the 4 supercartas, ready for GEE upload
   gee_extract_points.js           Earth Engine Code Editor: product class at each reference point (no accuracy)
+  accuracy.py                     design-based accuracy per supercarta: B4 bounds, B2, thematic products
 results/
   supercarta_selection/           outputs of select_supercartas.py, with run_metadata.json
   gee_inspection/                 outputs of gee_inspect_assets.js (run 2026-12-04) and their summary
-  point_extraction/               outputs of gee_extract_points.js (to be added after the run)
+  point_extraction/               outputs of gee_extract_points.js (run 2026-12-04), with provenance
+  accuracy/                       outputs of accuracy.py (not yet run on the real data)
 reference_snapshot/
   mapbiomas_kb_v0.12.2/           dated copy of the MapBiomas Knowledge Base fact sheet on the
                                   validation points (Portuguese, read-only)

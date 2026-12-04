@@ -1,5 +1,5 @@
 /**
- * gee_extract_points.js  —  comparing-maps, v0.4.4 (2026-12-04)
+ * gee_extract_points.js  —  comparing-maps, v0.4.5 (2026-12-04)
  *
  * WHAT IT DOES
  *   For each reference point of the four pilot supercartas, reads the 2020 class of every product
@@ -56,7 +56,7 @@
 
 var POINTS_ASSET = 'PASTE/THE/FULL/ID/OF/YOUR/POINTS/ASSET/HERE';   // see "BEFORE RUNNING" above
 var MODE = 'test';        // 'test' = 5 points, printed in the Console; 'export' = all points, to Drive
-var SCRIPT_ID = 'gee_extract_points.js v0.4.4';
+var SCRIPT_ID = 'gee_extract_points.js v0.4.5';
 var YEAR = 2020;
 var DRIVE_FOLDER = 'comparing-maps';
 var RUN_UTC = new Date().toISOString();
@@ -162,7 +162,16 @@ function readTiled(tiles, unused, rule, classes) {
     // A tile with no points is skipped without being computed.
     return ee.FeatureCollection(ee.Algorithms.If(pts.size().gt(0), fc, ee.FeatureCollection([])));
   })).flatten();
-  return rows.distinct('TARGETID');
+  // Points in the overlap of two tiles are read twice. Keep the read WITH data: in the v0.4.4 run,
+  // 18 Esri points were taken from a neighbouring UTM tile whose footprint covers them but holds no
+  // data there (value -1). Rule: a point read with data in any tile keeps that read; a point with
+  // no data in every tile keeps one no-data row.
+  rows = rows.map(function (f) { return f.set('is_nodata', ee.Number(f.get('v')).eq(NODATA)); });
+  var good = rows.filter(ee.Filter.eq('is_nodata', 0)).distinct('TARGETID');
+  var bad = rows.filter(ee.Filter.eq('is_nodata', 1)).distinct('TARGETID');
+  var badOnly = ee.Join.inverted().apply(bad, good,
+    ee.Filter.equals({leftField: 'TARGETID', rightField: 'TARGETID'}));
+  return good.merge(badOnly);
 }
 
 // ============================================================================================

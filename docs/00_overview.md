@@ -1,6 +1,6 @@
 # Overview
 
-**Version:** 0.4.4 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.4.5 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
 quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); no-data rules decided (D09); crosswalk **FROZEN
@@ -65,13 +65,18 @@ was designed to support estimates (D01).
 1. ~~Freeze the crosswalk~~: done 2026-12-04 (`04`).
 2. ~~Write the extraction script~~: `scripts/gee_extract_points.js` (v0.4.1). M. Barroso uploads
    `data/derived/points_pilot_2020.csv` as an asset, runs it and returns the CSV (`results/point_extraction/`).
-3. Write the accuracy script: design-based estimates per supercarta, B4 bounds and B2 (`02` §6; `03` §5).
+3. ~~Run the extraction~~: run 2026-12-04, all 9 products × 2,896 points (`results/point_extraction/`);
+   18 Esri points need an Esri-only re-run with script v0.4.5.
+4. ~~Write the accuracy script~~: `scripts/accuracy.py` (v0.4.5), tested on synthetic data only.
+5. Decide how overall accuracy is reported under B4 (open question Q1 in `04`), then run
+   `scripts/accuracy.py` on the real extraction and report, with the reference-bias statement.
 
 ## Version history
 
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.4.5 | Extraction CSV of M. Barroso checked and stored with provenance (`results/point_extraction/README.md`): 9 products × 2,896 points; 18 Esri points without data because of a tile choice bug, fixed in `gee_extract_points.js` v0.4.5 (Esri-only re-run pending). Accuracy script `scripts/accuracy.py` (B4 bounds, B2, thematic binary tables, level-2 cross-tabulation, 5 scenarios, D09 rules), tested on shuffled and on perfect synthetic data only; **not run on the real data**. Open question Q1 (overall accuracy under B4) logged in `04`. Crosswalk unchanged |
 | 2026-12-04 | 0.4.4 | Test run of M. Barroso: sampling works (values for MapBiomas, WorldCover, GPW). Dynamic World composite rebuilt point by point (scenes of one Sentinel-2 tile containing the point) after out-of-memory; filter region widened by 0.01° because 2 points (TARGETID 57783, 43988) lie tens of metres outside the nominal boxes [O]; `n_scenes` column added |
 | 2026-12-04 | 0.4.3 | Extraction script, second fix: all products returned 0 rows (likely points without a location after upload) → point location rebuilt from LON/LAT; check of points inside the boxes; 'test' mode (5 points printed per product) and 'export' mode (no Console counting; Dynamic World had exceeded the interactive memory limit); `tileScale` 4 in sampling |
 | 2026-12-04 | 0.4.2 | Extraction script fixed after the first run failed ("Image.projection: Parameter 'image' is required", product not identified): per-product check before use, one Console line per product, tiles without points skipped, collections filtered by the four supercarta boxes |

@@ -175,6 +175,12 @@ one it replaces.
   which under B4 widens intervals without adding hits. A reviewer could argue that the clauses
   describe marginal cases; rule 2 takes definitions as written. Seen by M. Barroso before the freeze (2026-12-04).
 
+## Open questions before results
+
+| ID | Date | Question | Status |
+|---|---|---|---|
+| Q1 | 2026-12-04 | `03` §5 asks for overall, user's and producer's accuracy. Under B4 the overall accuracy needs a relation for every reference × map cell, but the frozen matrix lists only the cells of the four classes of interest (Forest, Savanna, Pasture, Cropland); cells such as water × water or urban × built-up are not listed and would count as disjoint (rule 5), which would bias an overall B4 figure downward. Options: (A) overall accuracy only under B2 (level 1, fully defined), B4 per class only; no change to the frozen files; (B) add relations for the "Other" classes to the matrix, as a logged change made before any result. Found while writing `scripts/accuracy.py`; no comparison result existed. `accuracy.py` v0.4.5 implements (A) | open (M. Barroso) |
+
 ---
 
 ## Crosswalk status

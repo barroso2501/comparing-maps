@@ -1,5 +1,5 @@
 /**
- * gee_extract_points.js  —  comparing-maps, v0.4.2 (2026-12-04)
+ * gee_extract_points.js  —  comparing-maps, v0.4.3 (2026-12-04)
  *
  * WHAT IT DOES
  *   For each reference point of the four pilot supercartas, reads the 2020 class of every product
@@ -31,13 +31,16 @@
  *
  * HOW TO RUN
  *   1. Paste this whole file in a new script of the Code Editor; set POINTS_ASSET (section 0).
- *   2. Click "Run". The Console prints the number of points per supercarta (must be 726 / 655 /
- *      734 / 781), then ONE CHECK PER PRODUCT: "✔ <product>: n source images" or
- *      "⚠ <product>: … skipped", and then the number of rows of each product. If a product shows an
- *      error, the others still run; tell Claude which product failed and the error text.
- *   3. "Tasks" tab → RUN on "extract_points_2020". The CSV goes to Google Drive, folder
+ *   2. FIRST RUN, with MODE = 'test' (default): the script reads only 5 points and prints, in the
+ *      Console: the points per supercarta (726 / 655 / 734 / 781); how many points have a valid
+ *      location inside the supercartas (must be 2,896); and, for each product, a check line and a
+ *      small table with the values of the 5 points. If a product shows an error, tell Claude its
+ *      name and the error text. Nothing is exported in test mode.
+ *   3. SECOND RUN, with MODE = 'export': the Console prints only the product checks (no counting,
+ *      which is what made Dynamic World run out of memory), and the export task appears.
+ *   4. "Tasks" tab → RUN on "extract_points_2020". The CSV goes to Google Drive, folder
  *      "comparing-maps". It can take from several minutes to about an hour (Dynamic World).
- *   4. Put the CSV in results/point_extraction/ of the repository and send it to Claude.
+ *   5. Put the CSV in results/point_extraction/ of the repository and send it to Claude.
  *
  * OUTPUT: extract_points_2020.csv, one row per point × product (≈ 2,896 × 9 rows), columns:
  *   TARGETID, CARTA_2, product, asset_id, rule ('pixel' or '3x3_majority'),
@@ -51,7 +54,8 @@
 // ============================================================================================
 
 var POINTS_ASSET = 'PASTE/THE/FULL/ID/OF/YOUR/POINTS/ASSET/HERE';   // see "BEFORE RUNNING" above
-var SCRIPT_ID = 'gee_extract_points.js v0.4.2';
+var MODE = 'test';        // 'test' = 5 points, printed in the Console; 'export' = all points, to Drive
+var SCRIPT_ID = 'gee_extract_points.js v0.4.3';
 var YEAR = 2020;
 var DRIVE_FOLDER = 'comparing-maps';
 var RUN_UTC = new Date().toISOString();
@@ -67,9 +71,23 @@ var END = START.advance(1, 'year');
 // 1. POINTS
 // ============================================================================================
 
-var points = ee.FeatureCollection(POINTS_ASSET).select(['TARGETID', 'CARTA_2']);
+// The point location is rebuilt from the LON / LAT columns of the table, so the script works
+// whatever X/Y options were chosen at upload. (v0.4.2 returned 0 rows for every product: the most
+// likely cause is points uploaded without a location, which sampling silently drops.)
+function asNumber(x) {
+  return ee.Number(ee.Algorithms.If(ee.Algorithms.IsEqual(ee.Algorithms.ObjectType(x), 'String'),
+    ee.Number.parse(x), x));
+}
+var raw = ee.FeatureCollection(POINTS_ASSET);
+var points = raw.map(function (f) {
+  var hasLonLat = f.propertyNames().contains('LON');
+  var geom = ee.Algorithms.If(hasLonLat,
+    ee.Geometry.Point([asNumber(f.get('LON')), asNumber(f.get('LAT'))]), f.geometry());
+  return ee.Feature(ee.Geometry(geom), {TARGETID: f.get('TARGETID'), CARTA_2: f.get('CARTA_2')});
+});
 print('Points per supercarta (expect SC-20-Z 781, SD-21-Z 655, SD-23-V 734, SE-22-V 726):',
   points.aggregate_histogram('CARTA_2'));
+print('Columns of the uploaded table (LON and LAT must be there):', raw.first().propertyNames());
 // Region used to filter large collections: the four supercarta boxes (not one big rectangle
 // around all of them, which would pull thousands of useless Dynamic World scenes).
 var REGION = ee.Geometry.MultiPolygon([
@@ -78,6 +96,15 @@ var REGION = ee.Geometry.MultiPolygon([
   ee.Geometry.Rectangle([-48, -14, -45, -12], 'EPSG:4326', false).coordinates(),
   ee.Geometry.Rectangle([-63, -12, -60, -10], 'EPSG:4326', false).coordinates()
 ], 'EPSG:4326', false);
+
+print('Points with a valid location inside the supercartas (expect 2,896):',
+  points.filterBounds(REGION).size());
+
+// In test mode, keep only 5 points (one per supercarta at least is not guaranteed; enough to see
+// whether values come out).
+if (MODE === 'test') {
+  points = points.limit(5);
+}
 
 // ============================================================================================
 // 2. READING RULES
@@ -93,7 +120,7 @@ function readPixel(img, proj, pts) {
   return v.addBands(v.rename('vc')).addBands(ee.Image.constant(0).rename('tie'))
     .addBands(v.eq(NODATA).rename('nnd'))
     .sampleRegions({collection: pts, properties: ['TARGETID', 'CARTA_2'], projection: proj,
-                    geometries: false});
+                    geometries: false, tileScale: 4});
 }
 
 // Rule for 10 m products: majority of the 3×3 window; tie -> centre pixel.
@@ -114,7 +141,7 @@ function readMajority(img, proj, pts, classes) {
   return value.addBands(v.rename('vc')).addBands(tie.rename('tie'))
     .addBands(nNoData.rename('nnd'))
     .sampleRegions({collection: pts, properties: ['TARGETID', 'CARTA_2'], projection: proj,
-                    geometries: false});
+                    geometries: false, tileScale: 4});
 }
 
 // Tiled products: read each tile in its own projection, then keep one row per point
@@ -283,15 +310,18 @@ PRODUCTS.forEach(function (p) {
       year: YEAR, script: SCRIPT_ID, run_utc: RUN_UTC
     });
   });
-  // One line per product: if a product fails, the error appears on ITS line only.
-  print(p.name + ' — rows (expect 2,896):', rows.size());
+  // Test mode: show the 5 points of this product (an error appears on this product's line only).
+  if (MODE === 'test') {
+    print(p.name + ' — test values (5 points; value -1 = no data):',
+      rows.select(['TARGETID', 'value', 'value_centre', 'tie', 'n_nodata_window', 'tile']));
+  }
   tables.push(rows);
 });
 
 var out = ee.FeatureCollection(tables).flatten();
-// Note: the export below fails if any product printed an error above. In that case, put the
-// products that worked in ONLY_PRODUCTS, export them, and send Claude the error of the other.
-
+// Export only in export mode. If a product printed an error in test mode, leave it out of
+// ONLY_PRODUCTS for now and send Claude the error.
+if (MODE === 'export') {
 Export.table.toDrive({
   collection: out,
   description: 'extract_points_' + YEAR,
@@ -300,3 +330,4 @@ Export.table.toDrive({
   selectors: ['TARGETID', 'CARTA_2', 'product', 'asset_id', 'rule', 'value', 'value_centre', 'tie',
               'n_nodata_window', 'tile', 'year', 'script', 'run_utc']
 });
+}

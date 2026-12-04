@@ -1,7 +1,8 @@
 # results/accuracy/
 
 Outputs of `scripts/accuracy.py`. First run on the real extraction: 2026-12-04 19:25 UTC (v0.4.7),
-after the Esri-only re-run and D10. Summary and reading of the results: `REPORT.md`.
+after the Esri-only re-run and D10. Summary and reading of the results: `REPORT.md`. `scripts/paired_comparison.py` (v0.4.8) adds
+`paired_b2_overall.csv`, `paired_b4_producer.csv`, `crosstab_review.csv` and `paired_run_metadata.json`.
 
 Every run writes `run_metadata.json` with the sha256 of all inputs, the script version and the
 Python/pandas/numpy versions. Every reported figure must carry the reference-bias statement

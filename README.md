@@ -10,7 +10,7 @@ the **MapBiomas validation points** as a common reference.
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
-| **Status** | v0.4.7: crosswalk **frozen** 2026-12-04; point extraction complete; **first accuracy results** in `results/accuracy/REPORT.md` (MapBiomas reference bias declared there). |
+| **Status** | v0.4.8: crosswalk **frozen** 2026-12-04; point extraction complete; accuracy results, paired comparison between products and level-2 cross-tabulation in `results/accuracy/REPORT.md` (MapBiomas reference bias declared there). Savanna treatment under review (post-result, `docs/04` Q2). |
 
 ## Repository layout
 
@@ -33,6 +33,7 @@ scripts/
   prepare_points_for_gee.py       subset of the reference points for the 4 supercartas, ready for GEE upload
   gee_extract_points.js           Earth Engine Code Editor: product class at each reference point (no accuracy)
   accuracy.py                     design-based accuracy per supercarta: B4 bounds, B2, thematic products
+  paired_comparison.py            paired differences between products; level-2 cross-tabulation with names
 results/
   supercarta_selection/           outputs of select_supercartas.py, with run_metadata.json
   gee_inspection/                 outputs of gee_inspect_assets.js (run 2026-12-04) and their summary

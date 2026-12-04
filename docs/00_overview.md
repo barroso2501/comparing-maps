@@ -1,6 +1,6 @@
 # Overview
 
-**Version:** 0.4.7 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.4.8 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
 quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); no-data rules decided (D09); crosswalk **FROZEN
@@ -70,14 +70,16 @@ was designed to support estimates (D01).
 4. ~~Write the accuracy script~~: `scripts/accuracy.py` (v0.4.5), tested on synthetic data only.
 5. ~~Decide how overall accuracy is reported~~: D10 (overall only under B2).
 6. ~~First accuracy run~~: 2026-12-04, `results/accuracy/REPORT.md`.
-7. Paired comparison between products (same points) before any ranking; review of the level-2
-   cross-tabulation (forest–savanna, pasture–shrub, GLC pasture as cropland); send F01, F02.
+7. ~~Paired comparison and level-2 cross-tabulation~~: `scripts/paired_comparison.py`, REPORT §6–7.
+8. Review of the savanna treatment by M. Barroso (Q2 in `04`), as a post-result change (REPORT §8).
+9. Send F01, F02 to the MapBiomas Knowledge Base.
 
 ## Version history
 
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.4.8 | `scripts/paired_comparison.py`: paired differences between products (B2 overall with Holm adjustment, B4 producer's bounds) and level-2 cross-tabulation with class names; REPORT §6–8; Q2 (savanna review, post-result) logged in `04`. Crosswalk unchanged |
 | 2026-12-04 | 0.4.7 | Esri-only re-run of M. Barroso added (18 points fixed, rest identical). **First accuracy results** (`results/accuracy/`, `REPORT.md`), with the reference-bias statement. Script and crosswalk unchanged |
 | 2026-12-04 | 0.4.6 | D10 (M. Barroso): overall accuracy only under B2, B4 per class (answers Q1). Docs only; script and crosswalk unchanged |
 | 2026-12-04 | 0.4.5 | Extraction CSV of M. Barroso checked and stored with provenance (`results/point_extraction/README.md`): 9 products × 2,896 points; 18 Esri points without data because of a tile choice bug, fixed in `gee_extract_points.js` v0.4.5 (Esri-only re-run pending). Accuracy script `scripts/accuracy.py` (B4 bounds, B2, thematic binary tables, level-2 cross-tabulation, 5 scenarios, D09 rules), tested on shuffled and on perfect synthetic data only; **not run on the real data**. Open question Q1 (overall accuracy under B4) logged in `04`. Crosswalk unchanged |

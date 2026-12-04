@@ -194,6 +194,7 @@ one it replaces.
 
 | ID | Date | Question | Status |
 |---|---|---|---|
+| Q2 | 2026-12-04 | Treatment of savanna (class 4) after the first results: under the frozen crosswalk, savanna has a 0–1 B4 interval in every global product (`results/accuracy/REPORT.md` §4, §7). M. Barroso will review it after the initial analyses. Any change is **post-result**: new decision entry with reason and critical test, new crosswalk version and hashes, results reported alongside those under v0.3.6 (REPORT §8) | open (M. Barroso), post-result |
 | Q1 | 2026-12-04 | `03` §5 asks for overall, user's and producer's accuracy. Under B4 the overall accuracy needs a relation for every reference × map cell, but the frozen matrix lists only the cells of the four classes of interest (Forest, Savanna, Pasture, Cropland); cells such as water × water or urban × built-up are not listed and would count as disjoint (rule 5), which would bias an overall B4 figure downward. Options: (A) overall accuracy only under B2 (level 1, fully defined), B4 per class only; no change to the frozen files; (B) add relations for the "Other" classes to the matrix, as a logged change made before any result. Found while writing `scripts/accuracy.py`; no comparison result existed. `accuracy.py` v0.4.5 implements (A) | decided: (A), see D10 |
 
 ---

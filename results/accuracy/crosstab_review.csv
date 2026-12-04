@@ -1,0 +1,521 @@
+product,supercarta,ref_class,map_value,map_class,n,n_ref,weighted_share
+MapBiomas_col11,SC-20-Z,Cropland,39,Soybean,1,1,1.0
+MapBiomas_col11,SC-20-Z,Forest,3,Forest formation,285,306,0.9309
+MapBiomas_col11,SC-20-Z,Forest,4,Savanna formation,3,306,0.0099
+MapBiomas_col11,SC-20-Z,Forest,6,Floodable forest,4,306,0.0132
+MapBiomas_col11,SC-20-Z,Forest,15,Pasture,9,306,0.0296
+MapBiomas_col11,SC-20-Z,Forest,21,Mosaic of uses,5,306,0.0164
+MapBiomas_col11,SC-20-Z,Grassland (12),12,Grassland,1,1,1.0
+MapBiomas_col11,SC-20-Z,Other,3,Forest formation,1,8,0.1274
+MapBiomas_col11,SC-20-Z,Other,6,Floodable forest,1,8,0.1274
+MapBiomas_col11,SC-20-Z,Other,15,Pasture,2,8,0.2555
+MapBiomas_col11,SC-20-Z,Other,24,Urban,2,8,0.2554
+MapBiomas_col11,SC-20-Z,Other,29,Rocky outcrop,2,8,0.2343
+MapBiomas_col11,SC-20-Z,Pasture (15),3,Forest formation,6,241,0.0249
+MapBiomas_col11,SC-20-Z,Pasture (15),4,Savanna formation,1,241,0.0041
+MapBiomas_col11,SC-20-Z,Pasture (15),12,Grassland,1,241,0.0041
+MapBiomas_col11,SC-20-Z,Pasture (15),15,Pasture,230,241,0.9544
+MapBiomas_col11,SC-20-Z,Pasture (15),21,Mosaic of uses,1,241,0.0042
+MapBiomas_col11,SC-20-Z,Pasture (15),41,Other temporary crops,2,241,0.0083
+MapBiomas_col11,SC-20-Z,Savanna (4),12,Grassland,1,1,1.0
+MapBiomas_col11,SD-21-Z,Cropland,3,Forest formation,1,118,0.0085
+MapBiomas_col11,SD-21-Z,Cropland,4,Savanna formation,4,118,0.0339
+MapBiomas_col11,SD-21-Z,Cropland,15,Pasture,3,118,0.0254
+MapBiomas_col11,SD-21-Z,Cropland,20,Sugar cane,1,118,0.0085
+MapBiomas_col11,SD-21-Z,Cropland,21,Mosaic of uses,5,118,0.0424
+MapBiomas_col11,SD-21-Z,Cropland,39,Soybean,97,118,0.8221
+MapBiomas_col11,SD-21-Z,Cropland,41,Other temporary crops,7,118,0.0593
+MapBiomas_col11,SD-21-Z,Forest,3,Forest formation,113,149,0.7576
+MapBiomas_col11,SD-21-Z,Forest,4,Savanna formation,30,149,0.202
+MapBiomas_col11,SD-21-Z,Forest,11,Wetland,2,149,0.0135
+MapBiomas_col11,SD-21-Z,Forest,12,Grassland,3,149,0.0202
+MapBiomas_col11,SD-21-Z,Forest,15,Pasture,1,149,0.0067
+MapBiomas_col11,SD-21-Z,Grassland (12),4,Savanna formation,24,38,0.632
+MapBiomas_col11,SD-21-Z,Grassland (12),11,Wetland,1,38,0.0263
+MapBiomas_col11,SD-21-Z,Grassland (12),12,Grassland,8,38,0.2107
+MapBiomas_col11,SD-21-Z,Grassland (12),15,Pasture,4,38,0.1049
+MapBiomas_col11,SD-21-Z,Grassland (12),29,Rocky outcrop,1,38,0.0261
+MapBiomas_col11,SD-21-Z,Other,4,Savanna formation,5,16,0.3117
+MapBiomas_col11,SD-21-Z,Other,9,Forest plantation,3,16,0.1877
+MapBiomas_col11,SD-21-Z,Other,11,Wetland,2,16,0.1251
+MapBiomas_col11,SD-21-Z,Other,21,Mosaic of uses,1,16,0.0626
+MapBiomas_col11,SD-21-Z,Other,24,Urban,3,16,0.1877
+MapBiomas_col11,SD-21-Z,Other,33,"River, lake, ocean",1,16,0.0625
+MapBiomas_col11,SD-21-Z,Other,41,Other temporary crops,1,16,0.0627
+MapBiomas_col11,SD-21-Z,Pasture (15),3,Forest formation,6,228,0.0263
+MapBiomas_col11,SD-21-Z,Pasture (15),4,Savanna formation,41,228,0.1798
+MapBiomas_col11,SD-21-Z,Pasture (15),9,Forest plantation,1,228,0.0044
+MapBiomas_col11,SD-21-Z,Pasture (15),12,Grassland,7,228,0.0307
+MapBiomas_col11,SD-21-Z,Pasture (15),15,Pasture,164,228,0.7193
+MapBiomas_col11,SD-21-Z,Pasture (15),21,Mosaic of uses,3,228,0.0131
+MapBiomas_col11,SD-21-Z,Pasture (15),24,Urban,1,228,0.0044
+MapBiomas_col11,SD-21-Z,Pasture (15),39,Soybean,3,228,0.0132
+MapBiomas_col11,SD-21-Z,Pasture (15),41,Other temporary crops,2,228,0.0088
+MapBiomas_col11,SD-21-Z,Savanna (4),3,Forest formation,6,100,0.0599
+MapBiomas_col11,SD-21-Z,Savanna (4),4,Savanna formation,88,100,0.88
+MapBiomas_col11,SD-21-Z,Savanna (4),11,Wetland,3,100,0.03
+MapBiomas_col11,SD-21-Z,Savanna (4),15,Pasture,2,100,0.02
+MapBiomas_col11,SD-21-Z,Savanna (4),21,Mosaic of uses,1,100,0.01
+MapBiomas_col11,SD-23-V,Cropland,15,Pasture,2,127,0.0158
+MapBiomas_col11,SD-23-V,Cropland,21,Mosaic of uses,4,127,0.0315
+MapBiomas_col11,SD-23-V,Cropland,39,Soybean,71,127,0.5591
+MapBiomas_col11,SD-23-V,Cropland,41,Other temporary crops,40,127,0.315
+MapBiomas_col11,SD-23-V,Cropland,46,Coffee,3,127,0.0236
+MapBiomas_col11,SD-23-V,Cropland,62,Cotton,7,127,0.0551
+MapBiomas_col11,SD-23-V,Forest,3,Forest formation,55,82,0.6698
+MapBiomas_col11,SD-23-V,Forest,4,Savanna formation,24,82,0.2935
+MapBiomas_col11,SD-23-V,Forest,11,Wetland,3,82,0.0367
+MapBiomas_col11,SD-23-V,Grassland (12),3,Forest formation,2,48,0.0418
+MapBiomas_col11,SD-23-V,Grassland (12),4,Savanna formation,29,48,0.6035
+MapBiomas_col11,SD-23-V,Grassland (12),12,Grassland,10,48,0.2096
+MapBiomas_col11,SD-23-V,Grassland (12),15,Pasture,3,48,0.0628
+MapBiomas_col11,SD-23-V,Grassland (12),29,Rocky outcrop,4,48,0.0823
+MapBiomas_col11,SD-23-V,Other,3,Forest formation,1,18,0.0557
+MapBiomas_col11,SD-23-V,Other,4,Savanna formation,2,18,0.1111
+MapBiomas_col11,SD-23-V,Other,9,Forest plantation,1,18,0.0556
+MapBiomas_col11,SD-23-V,Other,11,Wetland,8,18,0.4445
+MapBiomas_col11,SD-23-V,Other,24,Urban,1,18,0.0556
+MapBiomas_col11,SD-23-V,Other,29,Rocky outcrop,3,18,0.1664
+MapBiomas_col11,SD-23-V,Other,33,"River, lake, ocean",1,18,0.0556
+MapBiomas_col11,SD-23-V,Other,39,Soybean,1,18,0.0556
+MapBiomas_col11,SD-23-V,Pasture (15),3,Forest formation,2,118,0.0169
+MapBiomas_col11,SD-23-V,Pasture (15),4,Savanna formation,25,118,0.212
+MapBiomas_col11,SD-23-V,Pasture (15),11,Wetland,1,118,0.0085
+MapBiomas_col11,SD-23-V,Pasture (15),12,Grassland,3,118,0.0254
+MapBiomas_col11,SD-23-V,Pasture (15),15,Pasture,76,118,0.644
+MapBiomas_col11,SD-23-V,Pasture (15),21,Mosaic of uses,8,118,0.0678
+MapBiomas_col11,SD-23-V,Pasture (15),24,Urban,1,118,0.0085
+MapBiomas_col11,SD-23-V,Pasture (15),39,Soybean,1,118,0.0085
+MapBiomas_col11,SD-23-V,Pasture (15),41,Other temporary crops,1,118,0.0085
+MapBiomas_col11,SD-23-V,Savanna (4),3,Forest formation,24,341,0.0703
+MapBiomas_col11,SD-23-V,Savanna (4),4,Savanna formation,284,341,0.8334
+MapBiomas_col11,SD-23-V,Savanna (4),12,Grassland,4,341,0.0117
+MapBiomas_col11,SD-23-V,Savanna (4),15,Pasture,15,341,0.044
+MapBiomas_col11,SD-23-V,Savanna (4),21,Mosaic of uses,7,341,0.0204
+MapBiomas_col11,SD-23-V,Savanna (4),29,Rocky outcrop,7,341,0.0203
+MapBiomas_col11,SE-22-V,Cropland,3,Forest formation,1,172,0.0058
+MapBiomas_col11,SE-22-V,Cropland,15,Pasture,14,172,0.0815
+MapBiomas_col11,SE-22-V,Cropland,20,Sugar cane,10,172,0.0582
+MapBiomas_col11,SE-22-V,Cropland,21,Mosaic of uses,5,172,0.0291
+MapBiomas_col11,SE-22-V,Cropland,39,Soybean,133,172,0.773
+MapBiomas_col11,SE-22-V,Cropland,41,Other temporary crops,9,172,0.0524
+MapBiomas_col11,SE-22-V,Forest,3,Forest formation,87,131,0.6641
+MapBiomas_col11,SE-22-V,Forest,4,Savanna formation,24,131,0.1831
+MapBiomas_col11,SE-22-V,Forest,11,Wetland,6,131,0.0459
+MapBiomas_col11,SE-22-V,Forest,15,Pasture,9,131,0.0687
+MapBiomas_col11,SE-22-V,Forest,21,Mosaic of uses,4,131,0.0305
+MapBiomas_col11,SE-22-V,Forest,33,"River, lake, ocean",1,131,0.0077
+MapBiomas_col11,SE-22-V,Grassland (12),3,Forest formation,1,18,0.0559
+MapBiomas_col11,SE-22-V,Grassland (12),4,Savanna formation,6,18,0.3344
+MapBiomas_col11,SE-22-V,Grassland (12),11,Wetland,3,18,0.1668
+MapBiomas_col11,SE-22-V,Grassland (12),12,Grassland,4,18,0.2199
+MapBiomas_col11,SE-22-V,Grassland (12),15,Pasture,1,18,0.0559
+MapBiomas_col11,SE-22-V,Grassland (12),29,Rocky outcrop,3,18,0.1672
+MapBiomas_col11,SE-22-V,Other,4,Savanna formation,1,17,0.0586
+MapBiomas_col11,SE-22-V,Other,9,Forest plantation,4,17,0.2356
+MapBiomas_col11,SE-22-V,Other,11,Wetland,2,17,0.1176
+MapBiomas_col11,SE-22-V,Other,12,Grassland,3,17,0.1762
+MapBiomas_col11,SE-22-V,Other,21,Mosaic of uses,2,17,0.1179
+MapBiomas_col11,SE-22-V,Other,24,Urban,1,17,0.059
+MapBiomas_col11,SE-22-V,Other,29,Rocky outcrop,1,17,0.0586
+MapBiomas_col11,SE-22-V,Other,33,"River, lake, ocean",2,17,0.1176
+MapBiomas_col11,SE-22-V,Other,39,Soybean,1,17,0.059
+MapBiomas_col11,SE-22-V,Pasture (15),3,Forest formation,7,286,0.0245
+MapBiomas_col11,SE-22-V,Pasture (15),4,Savanna formation,27,286,0.0944
+MapBiomas_col11,SE-22-V,Pasture (15),11,Wetland,3,286,0.0105
+MapBiomas_col11,SE-22-V,Pasture (15),12,Grassland,11,286,0.0384
+MapBiomas_col11,SE-22-V,Pasture (15),15,Pasture,225,286,0.7868
+MapBiomas_col11,SE-22-V,Pasture (15),21,Mosaic of uses,4,286,0.0139
+MapBiomas_col11,SE-22-V,Pasture (15),24,Urban,1,286,0.0035
+MapBiomas_col11,SE-22-V,Pasture (15),29,Rocky outcrop,1,286,0.0035
+MapBiomas_col11,SE-22-V,Pasture (15),39,Soybean,5,286,0.0175
+MapBiomas_col11,SE-22-V,Pasture (15),41,Other temporary crops,2,286,0.007
+MapBiomas_col11,SE-22-V,Savanna (4),3,Forest formation,10,102,0.0984
+MapBiomas_col11,SE-22-V,Savanna (4),4,Savanna formation,78,102,0.7648
+MapBiomas_col11,SE-22-V,Savanna (4),11,Wetland,3,102,0.0296
+MapBiomas_col11,SE-22-V,Savanna (4),12,Grassland,3,102,0.0294
+MapBiomas_col11,SE-22-V,Savanna (4),15,Pasture,1,102,0.0099
+MapBiomas_col11,SE-22-V,Savanna (4),21,Mosaic of uses,2,102,0.0197
+MapBiomas_col11,SE-22-V,Savanna (4),29,Rocky outcrop,5,102,0.0482
+Esri_IO,SC-20-Z,Cropland,5,Crops,2,3,0.6667
+Esri_IO,SC-20-Z,Cropland,11,Rangeland,1,3,0.3333
+Esri_IO,SC-20-Z,Forest,2,Trees,414,416,0.9952
+Esri_IO,SC-20-Z,Forest,11,Rangeland,2,416,0.0048
+Esri_IO,SC-20-Z,Grassland (12),11,Rangeland,2,2,1.0
+Esri_IO,SC-20-Z,Other,1,Water,3,10,0.3052
+Esri_IO,SC-20-Z,Other,2,Trees,5,10,0.4913
+Esri_IO,SC-20-Z,Other,7,Built area,2,10,0.2035
+Esri_IO,SC-20-Z,Pasture (15),1,Water,3,349,0.0086
+Esri_IO,SC-20-Z,Pasture (15),2,Trees,30,349,0.0859
+Esri_IO,SC-20-Z,Pasture (15),5,Crops,5,349,0.0143
+Esri_IO,SC-20-Z,Pasture (15),7,Built area,1,349,0.0029
+Esri_IO,SC-20-Z,Pasture (15),11,Rangeland,310,349,0.8883
+Esri_IO,SC-20-Z,Savanna (4),11,Rangeland,1,1,1.0
+Esri_IO,SD-21-Z,Cropland,2,Trees,5,118,0.0424
+Esri_IO,SD-21-Z,Cropland,5,Crops,104,118,0.8814
+Esri_IO,SD-21-Z,Cropland,11,Rangeland,9,118,0.0762
+Esri_IO,SD-21-Z,Forest,2,Trees,136,152,0.8945
+Esri_IO,SD-21-Z,Forest,11,Rangeland,16,152,0.1055
+Esri_IO,SD-21-Z,Grassland (12),2,Trees,2,38,0.0527
+Esri_IO,SD-21-Z,Grassland (12),11,Rangeland,36,38,0.9473
+Esri_IO,SD-21-Z,Other,1,Water,1,16,0.0625
+Esri_IO,SD-21-Z,Other,2,Trees,4,16,0.2503
+Esri_IO,SD-21-Z,Other,7,Built area,3,16,0.1877
+Esri_IO,SD-21-Z,Other,11,Rangeland,8,16,0.4995
+Esri_IO,SD-21-Z,Pasture (15),2,Trees,18,231,0.0779
+Esri_IO,SD-21-Z,Pasture (15),5,Crops,19,231,0.0822
+Esri_IO,SD-21-Z,Pasture (15),7,Built area,2,231,0.0087
+Esri_IO,SD-21-Z,Pasture (15),11,Rangeland,192,231,0.8312
+Esri_IO,SD-21-Z,Savanna (4),2,Trees,28,100,0.28
+Esri_IO,SD-21-Z,Savanna (4),5,Crops,2,100,0.02
+Esri_IO,SD-21-Z,Savanna (4),11,Rangeland,70,100,0.7
+Esri_IO,SD-23-V,Cropland,5,Crops,117,127,0.9213
+Esri_IO,SD-23-V,Cropland,7,Built area,1,127,0.0079
+Esri_IO,SD-23-V,Cropland,11,Rangeland,9,127,0.0709
+Esri_IO,SD-23-V,Forest,2,Trees,62,82,0.7556
+Esri_IO,SD-23-V,Forest,11,Rangeland,20,82,0.2444
+Esri_IO,SD-23-V,Grassland (12),2,Trees,2,48,0.0418
+Esri_IO,SD-23-V,Grassland (12),11,Rangeland,46,48,0.9582
+Esri_IO,SD-23-V,Other,1,Water,1,18,0.0556
+Esri_IO,SD-23-V,Other,2,Trees,4,18,0.2224
+Esri_IO,SD-23-V,Other,7,Built area,2,18,0.1111
+Esri_IO,SD-23-V,Other,11,Rangeland,11,18,0.611
+Esri_IO,SD-23-V,Pasture (15),2,Trees,5,118,0.0424
+Esri_IO,SD-23-V,Pasture (15),5,Crops,14,118,0.1188
+Esri_IO,SD-23-V,Pasture (15),7,Built area,1,118,0.0085
+Esri_IO,SD-23-V,Pasture (15),11,Rangeland,98,118,0.8304
+Esri_IO,SD-23-V,Savanna (4),2,Trees,116,341,0.3405
+Esri_IO,SD-23-V,Savanna (4),5,Crops,2,341,0.0059
+Esri_IO,SD-23-V,Savanna (4),11,Rangeland,223,341,0.6536
+Esri_IO,SE-22-V,Cropland,2,Trees,4,172,0.0233
+Esri_IO,SE-22-V,Cropland,5,Crops,163,172,0.9476
+Esri_IO,SE-22-V,Cropland,11,Rangeland,5,172,0.0291
+Esri_IO,SE-22-V,Forest,2,Trees,116,131,0.8854
+Esri_IO,SE-22-V,Forest,11,Rangeland,15,131,0.1146
+Esri_IO,SE-22-V,Grassland (12),2,Trees,1,18,0.0559
+Esri_IO,SE-22-V,Grassland (12),11,Rangeland,17,18,0.9441
+Esri_IO,SE-22-V,Other,2,Trees,7,17,0.4125
+Esri_IO,SE-22-V,Other,5,Crops,2,17,0.1179
+Esri_IO,SE-22-V,Other,7,Built area,1,17,0.059
+Esri_IO,SE-22-V,Other,11,Rangeland,7,17,0.4106
+Esri_IO,SE-22-V,Pasture (15),2,Trees,24,286,0.0839
+Esri_IO,SE-22-V,Pasture (15),5,Crops,28,286,0.0978
+Esri_IO,SE-22-V,Pasture (15),7,Built area,1,286,0.0035
+Esri_IO,SE-22-V,Pasture (15),11,Rangeland,233,286,0.8148
+Esri_IO,SE-22-V,Savanna (4),2,Trees,41,102,0.4038
+Esri_IO,SE-22-V,Savanna (4),11,Rangeland,61,102,0.5962
+DynamicWorld,SC-20-Z,Cropland,4,crops,3,3,1.0
+DynamicWorld,SC-20-Z,Forest,1,trees,415,416,0.9976
+DynamicWorld,SC-20-Z,Forest,2,grass,1,416,0.0024
+DynamicWorld,SC-20-Z,Grassland (12),1,trees,2,2,1.0
+DynamicWorld,SC-20-Z,Other,0,water,2,10,0.2035
+DynamicWorld,SC-20-Z,Other,1,trees,5,10,0.4913
+DynamicWorld,SC-20-Z,Other,3,flooded vegetation,1,10,0.1018
+DynamicWorld,SC-20-Z,Other,6,built,2,10,0.2035
+DynamicWorld,SC-20-Z,Pasture (15),0,water,1,349,0.0029
+DynamicWorld,SC-20-Z,Pasture (15),1,trees,60,349,0.1718
+DynamicWorld,SC-20-Z,Pasture (15),2,grass,252,349,0.7223
+DynamicWorld,SC-20-Z,Pasture (15),4,crops,2,349,0.0057
+DynamicWorld,SC-20-Z,Pasture (15),5,shrub and scrub,34,349,0.0973
+DynamicWorld,SC-20-Z,Savanna (4),5,shrub and scrub,1,1,1.0
+DynamicWorld,SD-21-Z,Cropland,1,trees,6,118,0.0509
+DynamicWorld,SD-21-Z,Cropland,2,grass,14,118,0.1186
+DynamicWorld,SD-21-Z,Cropland,4,crops,93,118,0.7882
+DynamicWorld,SD-21-Z,Cropland,7,bare,5,118,0.0423
+DynamicWorld,SD-21-Z,Forest,1,trees,149,152,0.9802
+DynamicWorld,SD-21-Z,Forest,5,shrub and scrub,3,152,0.0198
+DynamicWorld,SD-21-Z,Grassland (12),1,trees,9,38,0.2367
+DynamicWorld,SD-21-Z,Grassland (12),2,grass,1,38,0.0261
+DynamicWorld,SD-21-Z,Grassland (12),5,shrub and scrub,28,38,0.7372
+DynamicWorld,SD-21-Z,Other,0,water,1,16,0.0625
+DynamicWorld,SD-21-Z,Other,1,trees,9,16,0.562
+DynamicWorld,SD-21-Z,Other,5,shrub and scrub,3,16,0.1878
+DynamicWorld,SD-21-Z,Other,6,built,3,16,0.1877
+DynamicWorld,SD-21-Z,Pasture (15),1,trees,50,231,0.2164
+DynamicWorld,SD-21-Z,Pasture (15),2,grass,56,231,0.2424
+DynamicWorld,SD-21-Z,Pasture (15),4,crops,8,231,0.0346
+DynamicWorld,SD-21-Z,Pasture (15),5,shrub and scrub,112,231,0.4849
+DynamicWorld,SD-21-Z,Pasture (15),6,built,2,231,0.0087
+DynamicWorld,SD-21-Z,Pasture (15),7,bare,3,231,0.013
+DynamicWorld,SD-21-Z,Savanna (4),1,trees,67,100,0.6699
+DynamicWorld,SD-21-Z,Savanna (4),5,shrub and scrub,33,100,0.3301
+DynamicWorld,SD-23-V,Cropland,1,trees,2,127,0.0157
+DynamicWorld,SD-23-V,Cropland,2,grass,19,127,0.1496
+DynamicWorld,SD-23-V,Cropland,4,crops,88,127,0.6929
+DynamicWorld,SD-23-V,Cropland,5,shrub and scrub,2,127,0.0158
+DynamicWorld,SD-23-V,Cropland,7,bare,16,127,0.126
+DynamicWorld,SD-23-V,Forest,1,trees,81,82,0.9878
+DynamicWorld,SD-23-V,Forest,5,shrub and scrub,1,82,0.0122
+DynamicWorld,SD-23-V,Grassland (12),1,trees,5,48,0.1037
+DynamicWorld,SD-23-V,Grassland (12),2,grass,1,48,0.021
+DynamicWorld,SD-23-V,Grassland (12),5,shrub and scrub,42,48,0.8753
+DynamicWorld,SD-23-V,Other,0,water,1,18,0.0556
+DynamicWorld,SD-23-V,Other,1,trees,6,18,0.3336
+DynamicWorld,SD-23-V,Other,5,shrub and scrub,9,18,0.4998
+DynamicWorld,SD-23-V,Other,6,built,2,18,0.1111
+DynamicWorld,SD-23-V,Pasture (15),1,trees,14,118,0.1186
+DynamicWorld,SD-23-V,Pasture (15),2,grass,18,118,0.1525
+DynamicWorld,SD-23-V,Pasture (15),4,crops,7,118,0.0593
+DynamicWorld,SD-23-V,Pasture (15),5,shrub and scrub,75,118,0.6356
+DynamicWorld,SD-23-V,Pasture (15),7,bare,4,118,0.0339
+DynamicWorld,SD-23-V,Savanna (4),1,trees,178,341,0.5218
+DynamicWorld,SD-23-V,Savanna (4),2,grass,6,341,0.0176
+DynamicWorld,SD-23-V,Savanna (4),5,shrub and scrub,157,341,0.4606
+DynamicWorld,SE-22-V,Cropland,1,trees,4,172,0.0233
+DynamicWorld,SE-22-V,Cropland,2,grass,21,172,0.1222
+DynamicWorld,SE-22-V,Cropland,4,crops,144,172,0.8371
+DynamicWorld,SE-22-V,Cropland,5,shrub and scrub,2,172,0.0116
+DynamicWorld,SE-22-V,Cropland,7,bare,1,172,0.0058
+DynamicWorld,SE-22-V,Forest,1,trees,129,131,0.9847
+DynamicWorld,SE-22-V,Forest,5,shrub and scrub,2,131,0.0153
+DynamicWorld,SE-22-V,Grassland (12),1,trees,1,18,0.0559
+DynamicWorld,SE-22-V,Grassland (12),2,grass,1,18,0.0555
+DynamicWorld,SE-22-V,Grassland (12),5,shrub and scrub,16,18,0.8887
+DynamicWorld,SE-22-V,Other,0,water,1,17,0.0586
+DynamicWorld,SE-22-V,Other,1,trees,7,17,0.4125
+DynamicWorld,SE-22-V,Other,4,crops,2,17,0.1179
+DynamicWorld,SE-22-V,Other,5,shrub and scrub,6,17,0.352
+DynamicWorld,SE-22-V,Other,6,built,1,17,0.059
+DynamicWorld,SE-22-V,Pasture (15),1,trees,55,286,0.1923
+DynamicWorld,SE-22-V,Pasture (15),2,grass,99,286,0.3461
+DynamicWorld,SE-22-V,Pasture (15),4,crops,19,286,0.0664
+DynamicWorld,SE-22-V,Pasture (15),5,shrub and scrub,112,286,0.3917
+DynamicWorld,SE-22-V,Pasture (15),6,built,1,286,0.0035
+DynamicWorld,SE-22-V,Savanna (4),1,trees,76,102,0.7444
+DynamicWorld,SE-22-V,Savanna (4),5,shrub and scrub,26,102,0.2556
+WorldCover_v100,SC-20-Z,Cropland,40,Cropland,3,3,1.0
+WorldCover_v100,SC-20-Z,Forest,10,Tree cover,412,416,0.9903
+WorldCover_v100,SC-20-Z,Forest,30,Grassland,4,416,0.0097
+WorldCover_v100,SC-20-Z,Grassland (12),10,Tree cover,2,2,1.0
+WorldCover_v100,SC-20-Z,Other,10,Tree cover,6,10,0.593
+WorldCover_v100,SC-20-Z,Other,30,Grassland,2,10,0.2035
+WorldCover_v100,SC-20-Z,Other,50,Built-up,1,10,0.1018
+WorldCover_v100,SC-20-Z,Other,80,Water,1,10,0.1018
+WorldCover_v100,SC-20-Z,Pasture (15),10,Tree cover,38,349,0.1088
+WorldCover_v100,SC-20-Z,Pasture (15),30,Grassland,307,349,0.8798
+WorldCover_v100,SC-20-Z,Pasture (15),40,Cropland,1,349,0.0029
+WorldCover_v100,SC-20-Z,Pasture (15),60,Bare/sparse,2,349,0.0057
+WorldCover_v100,SC-20-Z,Pasture (15),80,Water,1,349,0.0029
+WorldCover_v100,SC-20-Z,Savanna (4),10,Tree cover,1,1,1.0
+WorldCover_v100,SD-21-Z,Cropland,10,Tree cover,3,118,0.0254
+WorldCover_v100,SD-21-Z,Cropland,20,Shrubland,2,118,0.017
+WorldCover_v100,SD-21-Z,Cropland,30,Grassland,10,118,0.0847
+WorldCover_v100,SD-21-Z,Cropland,40,Cropland,103,118,0.8729
+WorldCover_v100,SD-21-Z,Forest,10,Tree cover,149,152,0.9802
+WorldCover_v100,SD-21-Z,Forest,20,Shrubland,2,152,0.0132
+WorldCover_v100,SD-21-Z,Forest,30,Grassland,1,152,0.0066
+WorldCover_v100,SD-21-Z,Grassland (12),10,Tree cover,4,38,0.1052
+WorldCover_v100,SD-21-Z,Grassland (12),20,Shrubland,13,38,0.3419
+WorldCover_v100,SD-21-Z,Grassland (12),30,Grassland,21,38,0.553
+WorldCover_v100,SD-21-Z,Other,10,Tree cover,5,16,0.3129
+WorldCover_v100,SD-21-Z,Other,20,Shrubland,4,16,0.2492
+WorldCover_v100,SD-21-Z,Other,30,Grassland,3,16,0.1877
+WorldCover_v100,SD-21-Z,Other,40,Cropland,1,16,0.0625
+WorldCover_v100,SD-21-Z,Other,50,Built-up,2,16,0.1252
+WorldCover_v100,SD-21-Z,Other,80,Water,1,16,0.0625
+WorldCover_v100,SD-21-Z,Pasture (15),10,Tree cover,29,231,0.1255
+WorldCover_v100,SD-21-Z,Pasture (15),20,Shrubland,10,231,0.0433
+WorldCover_v100,SD-21-Z,Pasture (15),30,Grassland,169,231,0.7316
+WorldCover_v100,SD-21-Z,Pasture (15),40,Cropland,18,231,0.0779
+WorldCover_v100,SD-21-Z,Pasture (15),60,Bare/sparse,5,231,0.0216
+WorldCover_v100,SD-21-Z,Savanna (4),10,Tree cover,39,100,0.3899
+WorldCover_v100,SD-21-Z,Savanna (4),20,Shrubland,49,100,0.49
+WorldCover_v100,SD-21-Z,Savanna (4),30,Grassland,11,100,0.11
+WorldCover_v100,SD-21-Z,Savanna (4),40,Cropland,1,100,0.01
+WorldCover_v100,SD-23-V,Cropland,10,Tree cover,1,127,0.0079
+WorldCover_v100,SD-23-V,Cropland,20,Shrubland,2,127,0.0157
+WorldCover_v100,SD-23-V,Cropland,30,Grassland,4,127,0.0315
+WorldCover_v100,SD-23-V,Cropland,40,Cropland,119,127,0.937
+WorldCover_v100,SD-23-V,Cropland,60,Bare/sparse,1,127,0.0079
+WorldCover_v100,SD-23-V,Forest,10,Tree cover,61,82,0.7431
+WorldCover_v100,SD-23-V,Forest,20,Shrubland,20,82,0.2446
+WorldCover_v100,SD-23-V,Forest,30,Grassland,1,82,0.0122
+WorldCover_v100,SD-23-V,Grassland (12),10,Tree cover,2,48,0.041
+WorldCover_v100,SD-23-V,Grassland (12),20,Shrubland,31,48,0.6454
+WorldCover_v100,SD-23-V,Grassland (12),30,Grassland,15,48,0.3136
+WorldCover_v100,SD-23-V,Other,10,Tree cover,4,18,0.2224
+WorldCover_v100,SD-23-V,Other,20,Shrubland,7,18,0.3887
+WorldCover_v100,SD-23-V,Other,30,Grassland,2,18,0.1111
+WorldCover_v100,SD-23-V,Other,50,Built-up,2,18,0.1111
+WorldCover_v100,SD-23-V,Other,60,Bare/sparse,2,18,0.1111
+WorldCover_v100,SD-23-V,Other,80,Water,1,18,0.0556
+WorldCover_v100,SD-23-V,Pasture (15),10,Tree cover,3,118,0.0254
+WorldCover_v100,SD-23-V,Pasture (15),20,Shrubland,24,118,0.2035
+WorldCover_v100,SD-23-V,Pasture (15),30,Grassland,75,118,0.6354
+WorldCover_v100,SD-23-V,Pasture (15),40,Cropland,14,118,0.1187
+WorldCover_v100,SD-23-V,Pasture (15),60,Bare/sparse,2,118,0.017
+WorldCover_v100,SD-23-V,Savanna (4),10,Tree cover,67,341,0.1963
+WorldCover_v100,SD-23-V,Savanna (4),20,Shrubland,247,341,0.7244
+WorldCover_v100,SD-23-V,Savanna (4),30,Grassland,26,341,0.0764
+WorldCover_v100,SD-23-V,Savanna (4),60,Bare/sparse,1,341,0.0029
+WorldCover_v100,SE-22-V,Cropland,10,Tree cover,2,172,0.0117
+WorldCover_v100,SE-22-V,Cropland,20,Shrubland,1,172,0.0058
+WorldCover_v100,SE-22-V,Cropland,30,Grassland,9,172,0.0523
+WorldCover_v100,SE-22-V,Cropland,40,Cropland,159,172,0.9244
+WorldCover_v100,SE-22-V,Cropland,50,Built-up,1,172,0.0058
+WorldCover_v100,SE-22-V,Forest,10,Tree cover,120,131,0.916
+WorldCover_v100,SE-22-V,Forest,20,Shrubland,9,131,0.0687
+WorldCover_v100,SE-22-V,Forest,30,Grassland,2,131,0.0153
+WorldCover_v100,SE-22-V,Grassland (12),10,Tree cover,1,18,0.0559
+WorldCover_v100,SE-22-V,Grassland (12),20,Shrubland,3,18,0.1672
+WorldCover_v100,SE-22-V,Grassland (12),30,Grassland,14,18,0.7769
+WorldCover_v100,SE-22-V,Other,10,Tree cover,7,17,0.4125
+WorldCover_v100,SE-22-V,Other,20,Shrubland,3,17,0.1762
+WorldCover_v100,SE-22-V,Other,30,Grassland,4,17,0.2344
+WorldCover_v100,SE-22-V,Other,40,Cropland,2,17,0.1179
+WorldCover_v100,SE-22-V,Other,50,Built-up,1,17,0.059
+WorldCover_v100,SE-22-V,Pasture (15),10,Tree cover,24,286,0.0839
+WorldCover_v100,SE-22-V,Pasture (15),20,Shrubland,17,286,0.0594
+WorldCover_v100,SE-22-V,Pasture (15),30,Grassland,200,286,0.6995
+WorldCover_v100,SE-22-V,Pasture (15),40,Cropland,44,286,0.1538
+WorldCover_v100,SE-22-V,Pasture (15),50,Built-up,1,286,0.0035
+WorldCover_v100,SE-22-V,Savanna (4),10,Tree cover,46,102,0.4497
+WorldCover_v100,SE-22-V,Savanna (4),20,Shrubland,44,102,0.4321
+WorldCover_v100,SE-22-V,Savanna (4),30,Grassland,12,102,0.1181
+GLC_FCS30D,SC-20-Z,Cropland,11,Herbaceous cover cropland,3,3,1.0
+GLC_FCS30D,SC-20-Z,Forest,10,Rainfed cropland,1,416,0.0024
+GLC_FCS30D,SC-20-Z,Forest,11,Herbaceous cover cropland,1,416,0.0024
+GLC_FCS30D,SC-20-Z,Forest,51,Open evergreen broadleaved forest,11,416,0.0265
+GLC_FCS30D,SC-20-Z,Forest,52,Closed evergreen broadleaved forest,348,416,0.8367
+GLC_FCS30D,SC-20-Z,Forest,61,Open deciduous broadleaved forest,3,416,0.0072
+GLC_FCS30D,SC-20-Z,Forest,62,Closed deciduous broadleaved forest,52,416,0.1247
+GLC_FCS30D,SC-20-Z,Grassland (12),62,Closed deciduous broadleaved forest,2,2,1.0
+GLC_FCS30D,SC-20-Z,Other,52,Closed evergreen broadleaved forest,1,10,0.1015
+GLC_FCS30D,SC-20-Z,Other,62,Closed deciduous broadleaved forest,2,10,0.1866
+GLC_FCS30D,SC-20-Z,Other,91,Open mixed-leaf forest,1,10,0.1018
+GLC_FCS30D,SC-20-Z,Other,130,Grassland,1,10,0.1018
+GLC_FCS30D,SC-20-Z,Other,181,Swamp,1,10,0.1015
+GLC_FCS30D,SC-20-Z,Other,182,Marsh,1,10,0.1017
+GLC_FCS30D,SC-20-Z,Other,190,Impervious surface,2,10,0.2035
+GLC_FCS30D,SC-20-Z,Other,210,Water body,1,10,0.1018
+GLC_FCS30D,SC-20-Z,Pasture (15),10,Rainfed cropland,25,349,0.0717
+GLC_FCS30D,SC-20-Z,Pasture (15),11,Herbaceous cover cropland,206,349,0.5903
+GLC_FCS30D,SC-20-Z,Pasture (15),20,Irrigated cropland,4,349,0.0115
+GLC_FCS30D,SC-20-Z,Pasture (15),51,Open evergreen broadleaved forest,16,349,0.0458
+GLC_FCS30D,SC-20-Z,Pasture (15),52,Closed evergreen broadleaved forest,11,349,0.0315
+GLC_FCS30D,SC-20-Z,Pasture (15),61,Open deciduous broadleaved forest,3,349,0.0086
+GLC_FCS30D,SC-20-Z,Pasture (15),62,Closed deciduous broadleaved forest,32,349,0.0916
+GLC_FCS30D,SC-20-Z,Pasture (15),71,Open evergreen needle-leaved forest,2,349,0.0057
+GLC_FCS30D,SC-20-Z,Pasture (15),72,Closed evergreen needle-leaved forest,1,349,0.0028
+GLC_FCS30D,SC-20-Z,Pasture (15),91,Open mixed-leaf forest,4,349,0.0115
+GLC_FCS30D,SC-20-Z,Pasture (15),120,Shrubland,16,349,0.0459
+GLC_FCS30D,SC-20-Z,Pasture (15),130,Grassland,27,349,0.0774
+GLC_FCS30D,SC-20-Z,Pasture (15),182,Marsh,1,349,0.0029
+GLC_FCS30D,SC-20-Z,Pasture (15),190,Impervious surface,1,349,0.0029
+GLC_FCS30D,SC-20-Z,Savanna (4),120,Shrubland,1,1,1.0
+GLC_FCS30D,SD-21-Z,Cropland,10,Rainfed cropland,10,118,0.0848
+GLC_FCS30D,SD-21-Z,Cropland,11,Herbaceous cover cropland,100,118,0.8474
+GLC_FCS30D,SD-21-Z,Cropland,52,Closed evergreen broadleaved forest,2,118,0.0169
+GLC_FCS30D,SD-21-Z,Cropland,62,Closed deciduous broadleaved forest,1,118,0.0085
+GLC_FCS30D,SD-21-Z,Cropland,120,Shrubland,5,118,0.0424
+GLC_FCS30D,SD-21-Z,Forest,11,Herbaceous cover cropland,2,152,0.0131
+GLC_FCS30D,SD-21-Z,Forest,51,Open evergreen broadleaved forest,3,152,0.0197
+GLC_FCS30D,SD-21-Z,Forest,52,Closed evergreen broadleaved forest,55,152,0.3629
+GLC_FCS30D,SD-21-Z,Forest,62,Closed deciduous broadleaved forest,75,152,0.4919
+GLC_FCS30D,SD-21-Z,Forest,91,Open mixed-leaf forest,3,152,0.0198
+GLC_FCS30D,SD-21-Z,Forest,120,Shrubland,12,152,0.0792
+GLC_FCS30D,SD-21-Z,Forest,121,Evergreen shrubland,1,152,0.0066
+GLC_FCS30D,SD-21-Z,Forest,181,Swamp,1,152,0.0066
+GLC_FCS30D,SD-21-Z,Grassland (12),11,Herbaceous cover cropland,3,38,0.0785
+GLC_FCS30D,SD-21-Z,Grassland (12),51,Open evergreen broadleaved forest,1,38,0.0261
+GLC_FCS30D,SD-21-Z,Grassland (12),52,Closed evergreen broadleaved forest,1,38,0.0264
+GLC_FCS30D,SD-21-Z,Grassland (12),62,Closed deciduous broadleaved forest,2,38,0.0527
+GLC_FCS30D,SD-21-Z,Grassland (12),120,Shrubland,31,38,0.8164
+GLC_FCS30D,SD-21-Z,Other,11,Herbaceous cover cropland,1,16,0.0626
+GLC_FCS30D,SD-21-Z,Other,20,Irrigated cropland,1,16,0.0627
+GLC_FCS30D,SD-21-Z,Other,51,Open evergreen broadleaved forest,1,16,0.0625
+GLC_FCS30D,SD-21-Z,Other,52,Closed evergreen broadleaved forest,1,16,0.0626
+GLC_FCS30D,SD-21-Z,Other,91,Open mixed-leaf forest,2,16,0.1251
+GLC_FCS30D,SD-21-Z,Other,120,Shrubland,6,16,0.3743
+GLC_FCS30D,SD-21-Z,Other,190,Impervious surface,3,16,0.1877
+GLC_FCS30D,SD-21-Z,Other,210,Water body,1,16,0.0625
+GLC_FCS30D,SD-21-Z,Pasture (15),10,Rainfed cropland,17,231,0.0736
+GLC_FCS30D,SD-21-Z,Pasture (15),11,Herbaceous cover cropland,114,231,0.4935
+GLC_FCS30D,SD-21-Z,Pasture (15),20,Irrigated cropland,1,231,0.0043
+GLC_FCS30D,SD-21-Z,Pasture (15),51,Open evergreen broadleaved forest,2,231,0.0087
+GLC_FCS30D,SD-21-Z,Pasture (15),52,Closed evergreen broadleaved forest,3,231,0.013
+GLC_FCS30D,SD-21-Z,Pasture (15),61,Open deciduous broadleaved forest,1,231,0.0043
+GLC_FCS30D,SD-21-Z,Pasture (15),62,Closed deciduous broadleaved forest,7,231,0.0303
+GLC_FCS30D,SD-21-Z,Pasture (15),71,Open evergreen needle-leaved forest,1,231,0.0043
+GLC_FCS30D,SD-21-Z,Pasture (15),91,Open mixed-leaf forest,5,231,0.0217
+GLC_FCS30D,SD-21-Z,Pasture (15),120,Shrubland,79,231,0.342
+GLC_FCS30D,SD-21-Z,Pasture (15),130,Grassland,1,231,0.0043
+GLC_FCS30D,SD-21-Z,Savanna (4),11,Herbaceous cover cropland,4,100,0.0398
+GLC_FCS30D,SD-21-Z,Savanna (4),51,Open evergreen broadleaved forest,3,100,0.03
+GLC_FCS30D,SD-21-Z,Savanna (4),52,Closed evergreen broadleaved forest,2,100,0.02
+GLC_FCS30D,SD-21-Z,Savanna (4),62,Closed deciduous broadleaved forest,23,100,0.2299
+GLC_FCS30D,SD-21-Z,Savanna (4),91,Open mixed-leaf forest,3,100,0.0299
+GLC_FCS30D,SD-21-Z,Savanna (4),120,Shrubland,65,100,0.6503
+GLC_FCS30D,SD-23-V,Cropland,10,Rainfed cropland,24,127,0.189
+GLC_FCS30D,SD-23-V,Cropland,11,Herbaceous cover cropland,97,127,0.7638
+GLC_FCS30D,SD-23-V,Cropland,52,Closed evergreen broadleaved forest,1,127,0.0079
+GLC_FCS30D,SD-23-V,Cropland,62,Closed deciduous broadleaved forest,2,127,0.0157
+GLC_FCS30D,SD-23-V,Cropland,91,Open mixed-leaf forest,1,127,0.0079
+GLC_FCS30D,SD-23-V,Cropland,120,Shrubland,1,127,0.0079
+GLC_FCS30D,SD-23-V,Cropland,130,Grassland,1,127,0.0079
+GLC_FCS30D,SD-23-V,Forest,51,Open evergreen broadleaved forest,2,82,0.0244
+GLC_FCS30D,SD-23-V,Forest,52,Closed evergreen broadleaved forest,9,82,0.1099
+GLC_FCS30D,SD-23-V,Forest,61,Open deciduous broadleaved forest,1,82,0.0122
+GLC_FCS30D,SD-23-V,Forest,62,Closed deciduous broadleaved forest,62,82,0.7557
+GLC_FCS30D,SD-23-V,Forest,91,Open mixed-leaf forest,3,82,0.0366
+GLC_FCS30D,SD-23-V,Forest,120,Shrubland,5,82,0.0611
+GLC_FCS30D,SD-23-V,Grassland (12),11,Herbaceous cover cropland,5,48,0.1022
+GLC_FCS30D,SD-23-V,Grassland (12),51,Open evergreen broadleaved forest,1,48,0.021
+GLC_FCS30D,SD-23-V,Grassland (12),62,Closed deciduous broadleaved forest,5,48,0.1035
+GLC_FCS30D,SD-23-V,Grassland (12),120,Shrubland,36,48,0.7533
+GLC_FCS30D,SD-23-V,Grassland (12),130,Grassland,1,48,0.02
+GLC_FCS30D,SD-23-V,Other,51,Open evergreen broadleaved forest,1,18,0.0556
+GLC_FCS30D,SD-23-V,Other,62,Closed deciduous broadleaved forest,7,18,0.3891
+GLC_FCS30D,SD-23-V,Other,120,Shrubland,7,18,0.3886
+GLC_FCS30D,SD-23-V,Other,190,Impervious surface,2,18,0.1111
+GLC_FCS30D,SD-23-V,Other,210,Water body,1,18,0.0556
+GLC_FCS30D,SD-23-V,Pasture (15),10,Rainfed cropland,6,118,0.0509
+GLC_FCS30D,SD-23-V,Pasture (15),11,Herbaceous cover cropland,70,118,0.5932
+GLC_FCS30D,SD-23-V,Pasture (15),61,Open deciduous broadleaved forest,1,118,0.0085
+GLC_FCS30D,SD-23-V,Pasture (15),62,Closed deciduous broadleaved forest,9,118,0.0761
+GLC_FCS30D,SD-23-V,Pasture (15),91,Open mixed-leaf forest,2,118,0.017
+GLC_FCS30D,SD-23-V,Pasture (15),120,Shrubland,30,118,0.2543
+GLC_FCS30D,SD-23-V,Savanna (4),10,Rainfed cropland,1,341,0.0029
+GLC_FCS30D,SD-23-V,Savanna (4),11,Herbaceous cover cropland,9,341,0.0264
+GLC_FCS30D,SD-23-V,Savanna (4),51,Open evergreen broadleaved forest,7,341,0.0205
+GLC_FCS30D,SD-23-V,Savanna (4),62,Closed deciduous broadleaved forest,103,341,0.3018
+GLC_FCS30D,SD-23-V,Savanna (4),91,Open mixed-leaf forest,12,341,0.0352
+GLC_FCS30D,SD-23-V,Savanna (4),120,Shrubland,208,341,0.6102
+GLC_FCS30D,SD-23-V,Savanna (4),130,Grassland,1,341,0.0029
+GLC_FCS30D,SE-22-V,Cropland,10,Rainfed cropland,11,172,0.0639
+GLC_FCS30D,SE-22-V,Cropland,11,Herbaceous cover cropland,158,172,0.9186
+GLC_FCS30D,SE-22-V,Cropland,52,Closed evergreen broadleaved forest,2,172,0.0116
+GLC_FCS30D,SE-22-V,Cropland,62,Closed deciduous broadleaved forest,1,172,0.0058
+GLC_FCS30D,SE-22-V,Forest,10,Rainfed cropland,1,131,0.0076
+GLC_FCS30D,SE-22-V,Forest,11,Herbaceous cover cropland,8,131,0.0612
+GLC_FCS30D,SE-22-V,Forest,51,Open evergreen broadleaved forest,4,131,0.0306
+GLC_FCS30D,SE-22-V,Forest,52,Closed evergreen broadleaved forest,52,131,0.397
+GLC_FCS30D,SE-22-V,Forest,62,Closed deciduous broadleaved forest,48,131,0.3661
+GLC_FCS30D,SE-22-V,Forest,71,Open evergreen needle-leaved forest,1,131,0.0076
+GLC_FCS30D,SE-22-V,Forest,91,Open mixed-leaf forest,5,131,0.0382
+GLC_FCS30D,SE-22-V,Forest,120,Shrubland,12,131,0.0917
+GLC_FCS30D,SE-22-V,Grassland (12),10,Rainfed cropland,2,18,0.1117
+GLC_FCS30D,SE-22-V,Grassland (12),11,Herbaceous cover cropland,2,18,0.109
+GLC_FCS30D,SE-22-V,Grassland (12),52,Closed evergreen broadleaved forest,1,18,0.0559
+GLC_FCS30D,SE-22-V,Grassland (12),120,Shrubland,13,18,0.7234
+GLC_FCS30D,SE-22-V,Other,11,Herbaceous cover cropland,4,17,0.2355
+GLC_FCS30D,SE-22-V,Other,51,Open evergreen broadleaved forest,1,17,0.059
+GLC_FCS30D,SE-22-V,Other,52,Closed evergreen broadleaved forest,1,17,0.0586
+GLC_FCS30D,SE-22-V,Other,62,Closed deciduous broadleaved forest,4,17,0.2359
+GLC_FCS30D,SE-22-V,Other,120,Shrubland,6,17,0.352
+GLC_FCS30D,SE-22-V,Other,190,Impervious surface,1,17,0.059
+GLC_FCS30D,SE-22-V,Pasture (15),10,Rainfed cropland,11,286,0.0384
+GLC_FCS30D,SE-22-V,Pasture (15),11,Herbaceous cover cropland,195,286,0.6819
+GLC_FCS30D,SE-22-V,Pasture (15),51,Open evergreen broadleaved forest,2,286,0.007
+GLC_FCS30D,SE-22-V,Pasture (15),52,Closed evergreen broadleaved forest,5,286,0.0175
+GLC_FCS30D,SE-22-V,Pasture (15),61,Open deciduous broadleaved forest,1,286,0.0035
+GLC_FCS30D,SE-22-V,Pasture (15),62,Closed deciduous broadleaved forest,7,286,0.0245
+GLC_FCS30D,SE-22-V,Pasture (15),91,Open mixed-leaf forest,11,286,0.0385
+GLC_FCS30D,SE-22-V,Pasture (15),120,Shrubland,53,286,0.1853
+GLC_FCS30D,SE-22-V,Pasture (15),190,Impervious surface,1,286,0.0035
+GLC_FCS30D,SE-22-V,Savanna (4),11,Herbaceous cover cropland,3,102,0.0295
+GLC_FCS30D,SE-22-V,Savanna (4),51,Open evergreen broadleaved forest,2,102,0.0196
+GLC_FCS30D,SE-22-V,Savanna (4),52,Closed evergreen broadleaved forest,4,102,0.0394
+GLC_FCS30D,SE-22-V,Savanna (4),62,Closed deciduous broadleaved forest,31,102,0.3013
+GLC_FCS30D,SE-22-V,Savanna (4),91,Open mixed-leaf forest,7,102,0.0685
+GLC_FCS30D,SE-22-V,Savanna (4),120,Shrubland,55,102,0.5417

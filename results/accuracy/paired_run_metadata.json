@@ -1,0 +1,20 @@
+{
+  "script": "scripts/paired_comparison.py v0.4.8",
+  "uses": "scripts/accuracy.py v0.4.5",
+  "run_utc": "2026-12-04T19:34:02+00:00",
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "inputs_sha256": {
+    "points_pilot_2020.csv": "2d625fb496febc48980f038363d30a91410476cf02e266f264d0d302bf1918f8",
+    "relation_matrix_v0.3.6.csv": "938d229f5a73f00a087c43a6266835fb1c050fc14ec68cb09e8675ddb4adac76",
+    "02_legend_crosswalk.md": "e5290e12cafee4911192aee8f31f8605068bc6190123465ecfc88d16e117d30f",
+    "extract_points_2020.csv": "6aa74ec7aff22688e9162d525ed95dfb0e22176cf3cabbcf8f2babe4cff6c0fd",
+    "extract_points_2020_Esri_fix.csv": "0144e297978144c0497c364bf23d6e90df2229c2ba6e62ffe1099e3c3001d7fe"
+  },
+  "scenario": "main",
+  "notes": [
+    "Reference bias: points interpreted with the MapBiomas legend and criteria; differences involving MapBiomas favour it (README rule 4).",
+    "Holm adjustment within supercarta over the 10 pairs, B2 overall only."
+  ]
+}

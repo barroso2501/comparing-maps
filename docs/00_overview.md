@@ -1,6 +1,6 @@
 # Overview
 
-**Version:** 0.3.3 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
+**Version:** 0.3.4 · **Updated:** 2026-12-04 · **Owner:** Mario Barroso Ramos Neto ·
 **Status:** design stage. Year, products, legend approach, supercartas and version of the
 reference points decided; crosswalk restructured in two layers (D07): class relations drafted with
 quoted definitions; scoring rule decided: B4 bounds + B2 secondary (D08); all method choices closed; freeze blocked only by
@@ -76,6 +76,7 @@ was designed to support estimates (D01).
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-03 | 0.1 | Created (Portuguese, project files only): scope for a ~500 km² area, candidate products, crosswalk proposal, assessment of the MapBiomas points for small areas, copy of fact sheet 11 (KB v0.12.2), scripts |
+| 2026-12-04 | 0.3.4 | Inspection script uses the MapBiomas collection 11 asset path given by M. Barroso and also inspects MapBiomas 10 m collection 4 (inspection only, not in D03) |
 | 2026-12-04 | 0.3.3 | GEE inspection script `scripts/gee_inspect_assets.js` (asset existence, 2020 layer, distinct pixel values and grid per supercarta; no comparison); GPW and JRC definitions read [D] and their relations updated (`02` §5.5); MapBiomas GEE catalog collection shows collection 10 (col. 11 to be checked) |
 | 2026-12-04 | 0.3.2 | Pasture × crops (Dynamic World, Esri) = overlaps and rule "definition against definition" confirmed by M. Barroso; his observation that MapBiomas Landsat and Sentinel maps share the native vegetation classes recorded [O]; remaining freeze blockers listed in `02` §9 |
 | 2026-12-04 | 0.3.1 | Scoring rule decided: B4 bounds as main rule, B2 (level 1) as secondary table (D08) |

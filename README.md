@@ -10,7 +10,7 @@ the **MapBiomas validation points** as a common reference.
 | **Areas** | Four supercartas (the sampling strata of the MapBiomas validation points): SC-20-Z in the Amazon; SE-22-V, SD-21-Z and SD-23-V in the Cerrado (see `docs/03`) |
 | **Products** | Products already available in Google Earth Engine (see `docs/01`) |
 | **Legend** | Two-level legend; crosswalk in two layers: class relations from quoted definitions, and a scoring rule (see `docs/02`) |
-| **Status** | v0.3.3, design stage. **No comparison result exists yet.** |
+| **Status** | v0.3.4, design stage. **No comparison result exists yet.** |
 
 ## Repository layout
 

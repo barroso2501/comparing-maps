@@ -1,5 +1,5 @@
 /**
- * gee_inspect_assets.js  —  comparing-maps, v0.3.3 (2026-12-04)
+ * gee_inspect_assets.js  —  comparing-maps, v0.3.4 (2026-12-04)
  *
  * WHAT IT DOES
  *   Inspects, in Google Earth Engine, every product of the 2020 pilot (docs/01) inside the four
@@ -39,7 +39,7 @@
 // 0. SETTINGS  (the only part you might want to change)
 // ============================================================================================
 
-var SCRIPT_ID = 'gee_inspect_assets.js v0.3.3';   // written in every output row (provenance)
+var SCRIPT_ID = 'gee_inspect_assets.js v0.3.4';   // written in every output row (provenance)
 var YEAR = 2020;                                   // reference year of the pilot (decision D02)
 var SCALE_M = 300;      // read one pixel every 300 m: enough to list the values, cheap to run
 var DRIVE_FOLDER = 'comparing-maps';               // Google Drive folder for the CSV files
@@ -83,6 +83,35 @@ var ALL_BOXES = ee.Geometry.MultiPolygon(SUPERCARTAS.map(function (s) {
   return boxGeom(s.box).coordinates();
 }));
 
+// MapBiomas assets: pick the 2020 layer whatever the asset layout.
+//   Image            -> band 'classification_2020' (nImages = 1 if that band exists, else 0);
+//   ImageCollection  -> image(s) whose property 'year' is 2020.
+// The metadata file lists all band names, so you can see which years the asset contains.
+function buildMapBiomas(p) {
+  var bandName = 'classification_' + YEAR;
+  if (p.type === 'IMAGE_COLLECTION') {
+    var ic = ee.ImageCollection(p.id).filter(ee.Filter.eq('year', YEAR));
+    var first = ee.Image(ic.first());
+    return {
+      image: ic.mosaic().select(0).rename('value'),
+      nImages: ic.size(),
+      layer: ee.String('ImageCollection filtered by year = ').cat(ee.Number(YEAR).format('%d')),
+      sampleImage: first
+    };
+  }
+  var img = ee.Image(p.id);
+  var hasBand = img.bandNames().contains(bandName);
+  return {
+    // If the band is missing, a dummy band is used but never computed (nImages = 0).
+    image: ee.Image(ee.Algorithms.If(hasBand, img.select([bandName]), ee.Image(0)))
+      .rename('value'),
+    nImages: ee.Number(ee.Algorithms.If(hasBand, 1, 0)),
+    layer: ee.String(ee.Algorithms.If(hasBand, bandName,
+      ee.String('NO BAND ').cat(bandName))),
+    sampleImage: img
+  };
+}
+
 // ============================================================================================
 // 2. PRODUCTS
 //    Each entry says where the asset is and how the 2020 layer is built. `build(region)` returns
@@ -95,25 +124,22 @@ var ALL_BOXES = ee.Geometry.MultiPolygon(SUPERCARTAS.map(function (s) {
 
 var PRODUCTS = [
 
-  // --- MapBiomas Brazil (official GEE catalog). The catalog page (2026-12-04) shows collection 10
-  // in this ImageCollection; the pilot needs collection 11 (docs/01). The script takes the
-  // HIGHEST collection_id available for 2020 and prints all that exist, so you can see which one
-  // was used. If it is not 11, see the folder listing printed in step 3.
+  // --- MapBiomas Brazil, collection 11 (Landsat, 30 m). Path given by M. Barroso (2026-12-04).
+  // Expected: one Image with one band per year ('classification_2020'). If the asset turns out to
+  // be an ImageCollection, the script filters it by the property 'year' instead.
   {
-    name: 'MapBiomas',
-    id: 'projects/mapbiomas-public/assets/brazil/lulc/v1',
-    build: function (region) {
-      var ic = ee.ImageCollection(this.id).filter(ee.Filter.eq('year', YEAR));
-      var best = ee.Image(ic.sort('collection_id', false).first());
-      return {
-        image: best.select('classification').rename('value'),
-        nImages: ic.size(),
-        layer: ee.String('classification, year ').cat(ee.Number(YEAR).format('%d'))
-          .cat(', collection_id ').cat(ee.Number(best.get('collection_id')).format('%.0f'))
-          .cat(', version ').cat(ee.String(best.get('version'))),
-        sampleImage: best
-      };
-    }
+    name: 'MapBiomas_col11',
+    id: 'projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3',
+    build: function (region) { return buildMapBiomas(this); }
+  },
+
+  // --- MapBiomas Brazil 10 m, collection 4 (Sentinel-2). Path given by M. Barroso (2026-12-04).
+  // INSPECTION ONLY: this product is not in the list of decision D03; adding it to the comparison
+  // is a decision to be logged in docs/04. The script also shows whether a 2020 layer exists.
+  {
+    name: 'MapBiomas10m_col4',
+    id: 'projects/mapbiomas-public/assets/brazil/lulc_10m/collection4/mapbiomas_10m_collection4_coverage_v1',
+    build: function (region) { return buildMapBiomas(this); }
   },
 
   // --- Esri / Impact Observatory 10 m (community catalog). Tiles per year: keep 2020 tiles that
@@ -256,22 +282,12 @@ PRODUCTS.forEach(function (p) {
   available.push(p);
 });
 
-// List what MapBiomas publishes under its LULC folder, to find a collection-11 asset if the
-// catalog collection does not contain it yet.
-try {
-  var listing = ee.data.listAssets('projects/mapbiomas-public/assets/brazil/lulc');
-  print('MapBiomas LULC folder contents:', (listing.assets || []).map(function (a) {
-    return a.type + '  ' + a.name;
-  }));
-} catch (err) {
-  print('⚠ Could not list the MapBiomas folder', String(err));
-}
-
-// Collections and versions of MapBiomas available for 2020 (which one the script will use).
-var mbIc = ee.ImageCollection('projects/mapbiomas-public/assets/brazil/lulc/v1')
-  .filter(ee.Filter.eq('year', YEAR));
-print('MapBiomas images for ' + YEAR + ' (collection_id / version):',
-  mbIc.aggregate_array('collection_id'), mbIc.aggregate_array('version'));
+// For each MapBiomas asset, print which years it contains (band names), in the Console.
+available.forEach(function (p) {
+  if (p.name.indexOf('MapBiomas') === 0 && p.type === 'IMAGE') {
+    print(p.name + ' bands (years available):', ee.Image(p.id).bandNames());
+  }
+});
 
 // ============================================================================================
 // 4. VALUES AND METADATA, PER PRODUCT AND SUPERCARTA

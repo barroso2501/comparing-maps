@@ -1,7 +1,7 @@
 # results/gee_inspection/
 
 Outputs of `scripts/gee_inspect_assets.js` (run in the Earth Engine Code Editor; see the header of
-the script). Not yet run as of v0.3.3.
+the script). Not yet run as of v0.3.4.
 
 Expected files, as exported to Google Drive:
 - `inspect_values_2020.csv`: product × supercarta × pixel value → pixel count, one pixel read every

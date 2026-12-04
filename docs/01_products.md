@@ -12,7 +12,7 @@ reference unit is a 30 m Landsat pixel.
 
 | Product | Res. | 2020 layer | GEE asset | Legend (relevant classes) | Notes |
 |---|---|---|---|---|---|
-| **MapBiomas Brazil**, collection 11 | 30 m | yes, 1985–2025 [D, KB] | collection 11 asset path [check] (the official catalog lists `projects/mapbiomas-public/assets/brazil/lulc/v1` [D]; its collection number [check]) | Own legend: Forest Formation 3, Savanna Formation 4, Grassland 12, Pasture 15, agriculture classes, Mosaic of Uses 21 … [check codes against the col. 11 legend] | Reference bias in its favour (rule 4). The reference codes 19/20 follow the OLD legend (`03` §2) |
+| **MapBiomas Brazil**, collection 11 | 30 m | yes, 1985–2025 [D, KB] | `projects/mapbiomas-public/assets/brazil/lulc/collection11/mapbiomas_brazil_collection11_coverage_v3` [O, path given by M. Barroso 2026-12-04; content to be confirmed by `scripts/gee_inspect_assets.js`]. The catalog collection `…/lulc/v1` shows collection 10 [D] and is not used | Own legend: Forest Formation 3, Savanna Formation 4, Grassland 12, Pasture 15, agriculture classes, Mosaic of Uses 21 … [check codes against the col. 11 legend] | Reference bias in its favour (rule 4). The reference codes 19/20 follow the OLD legend (`03` §2) |
 | **Esri / Impact Observatory** 10 m Annual LULC | 10 m | yes, 2017–2025 [D] | `projects/sat-io/open-datasets/landcover/ESRI_Global-LULC_10m_TS` (community) [D] | Water, Trees, Flooded vegetation, Crops, Built area, Bare ground, Snow/ice, Clouds, **Rangeland** (grass + scrub merged) [D] | The catalog page gives Rangeland as 9 in one place and 11 in another [O]; read the actual pixel values before mapping [check]. Model version in the asset [check] |
 | **Google Dynamic World** V1 | 10 m | scene-level, 2015– [D] | `GOOGLE/DYNAMICWORLD/V1` | water 0, trees 1, grass 2, flooded_vegetation 3, crops 4, shrub_and_scrub 5, built 6, bare 7, snow_and_ice 8 [check values] | Annual composite = **mode of `label`** over 2020 scenes (Venter et al. 2022 found no accuracy difference vs. probability-based composites [D]; `05`) |
 | **ESA WorldCover** v100 | 10 m | **2020 only** in v100 [D] | `ESA/WorldCover/v100` [D] | Tree cover 10, Shrubland 20, Grassland 30, Cropland 40, Built-up 50, Bare 60, Snow 70, Water 80, Herbaceous wetland 90, Mangroves 95, Moss 100 [check] | 2020 (v100) and 2021 (v200) come from different algorithms [D]; we use v100 only |
@@ -40,11 +40,14 @@ reference unit is a 30 m Landsat pixel.
 
 ## 3. To check in GEE before freezing the crosswalk
 
-**Script:** `scripts/gee_inspect_assets.js` (v0.3.3) does all of the checks below except licence and
+**Script:** `scripts/gee_inspect_assets.js` (v0.3.4) does all of the checks below except licence and
 published accuracy; outputs go to `results/gee_inspection/`. Found on catalog pages on 2026-12-04,
 before running it: the official MapBiomas collection `projects/mapbiomas-public/assets/brazil/lulc/v1`
 is an ImageCollection (band `classification`, properties `year`, `version`, `collection_id`) whose
-example uses **collection 10** [D]; whether collection 11 is in it is [check] (the script lists it).
+example uses **collection 10** [D]. The collection-11 asset path was given by M. Barroso (above); the
+script also inspects MapBiomas 10 m collection 4
+(`projects/mapbiomas-public/assets/brazil/lulc_10m/collection4/mapbiomas_10m_collection4_coverage_v1`),
+**for inspection only**: it is not in D03, and adding it to the comparison would be a new decision.
 JRC GFC2020 V4 is an Image, band `Map` = 1 forest [D]. GPW is an ImageCollection, band
 `dominant_class` (0 other, 1 cultivated, 2 natural/semi-natural grassland) [D].
 

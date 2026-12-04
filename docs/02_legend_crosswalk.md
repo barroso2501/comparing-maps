@@ -1,6 +1,6 @@
 # Legend crosswalk: class relations and scoring rule
 
-**Version:** 0.3.3 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
+**Version:** 0.3.4 · **Updated:** 2026-12-04 · **Status: DRAFT, NOT FROZEN. All method choices closed; freeze blocked only by the [check] items in §9.**
 Layer A (class relations, §5) is adopted as the method (D07); its cells are a draft until the
 `[check]` items are closed. Layer B (scoring rule, §6) is decided: **B4 bounds, with B2 as a secondary table** (D08).
 By rule 1, this crosswalk is frozen (status changed to FROZEN, with date, in `04`) **before** any
@@ -393,7 +393,7 @@ interpreter's linguistic scale.
 cannot be frozen):
 
 1. Pixel values read from the GEE assets in the four supercartas (Esri Rangeland 9 or 11; MapBiomas
-   col. 11 crop codes, and whether col. 11 is in GEE; GLC_FCS30D band for 2020) (`01` §3); script
+   col. 11 crop codes and 2020 band of the col. 11 asset; GLC_FCS30D band for 2020) (`01` §3); script
    `scripts/gee_inspect_assets.js`, not yet run.
 2. Official definitions of GLC_FCS30D (user guide) and GLAD forest height; JRC treatment of timber
    plantations (§5.3, §5.5).

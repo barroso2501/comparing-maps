@@ -154,6 +154,9 @@ one it replaces.
   analysis the points falling on them are excluded for GPW.
 - **Why:** JRC had no data in 15–34 % of the 300 m samples per supercarta and GPW in 42 % of SC-20-Z
   [O, `summary_nodata.csv`]. Excluding them would change the denominator of these two products only.
+- **Implementation (v0.4.1):** the extraction exports raw values (−1 = no data) and the accuracy
+  script applies this rule; the result is the same as extracting with `unmask(0, false)`, and the
+  number of no-data points stays visible.
 - **Critical test:** (1) if the JRC gaps hide forest (e.g. missing tiles), the rule converts it into
   omission errors of JRC; the paper describes the footprint only as GAUL land, without a no-data
   code [D, Bourgoin et al. 2026], so the meaning of the gaps is [H]; (2) GPW's mask in SC-20-Z

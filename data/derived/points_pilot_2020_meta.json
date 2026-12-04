@@ -1,0 +1,36 @@
+{
+  "script": "scripts/prepare_points_for_gee.py v0.4.1",
+  "run_utc": "2026-12-04T17:17:57+00:00",
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "input": {
+    "file": "mapbiomas_85k_col2_1_points_w_edge_and_edited_v1.csv.csv",
+    "sha256": "e0ad3451ff3724ba05843946cbe84823b22016c5a4380ab1ff9452b2748f3d35"
+  },
+  "output": {
+    "file": "points_pilot_2020.csv",
+    "sha256": "2d625fb496febc48980f038363d30a91410476cf02e266f264d0d302bf1918f8",
+    "rows": 2896
+  },
+  "points_per_supercarta": {
+    "SC-20-Z": 781,
+    "SD-21-Z": 655,
+    "SD-23-V": 734,
+    "SE-22-V": 726
+  },
+  "points_per_ref_code": {
+    "3": 781,
+    "4": 544,
+    "9": 13,
+    "11": 13,
+    "12": 106,
+    "15": 984,
+    "19": 402,
+    "20": 15,
+    "24": 7,
+    "25": 2,
+    "29": 15,
+    "33": 11,
+    "36": 3
+  }
+}

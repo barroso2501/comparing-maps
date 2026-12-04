@@ -1,7 +1,9 @@
 # Input data
 
 Data files are **not versioned** in this repository (size, and to avoid copies drifting from the
-source). Place them in `data/` (ignored by git) and check the hashes.
+source). Place them in `data/` (ignored by git) and check the hashes. **Exception:** `data/derived/`
+holds the small subset of points uploaded to Earth Engine (below), versioned so that the extraction
+can be reproduced without the 98 MB source.
 
 ## MapBiomas validation points
 
@@ -22,6 +24,15 @@ The CSV inside the zip received here was named `…_v1.csv.csv` (double extensio
 Known issues (KB fact sheet and `docs/04`, F01): in the vector file the `LON`/`LAT` attributes are
 swapped and the supercarta names are wrong; the two versions also differ in classes, weights and
 the `BIOMA_250K` field. The CSV uses a comma as decimal separator.
+
+## Derived: points of the pilot, for Earth Engine
+
+`data/derived/points_pilot_2020.csv`: the 2,896 points of SE-22-V, SD-21-Z, SD-23-V and SC-20-Z,
+with coordinates, stratum (`DECLIVIDAD`), weights, the 2020 label and its MapBiomas code (`REF_CODE`),
+`HIGH_CONF` and `TRAINING` flags. Made by `scripts/prepare_points_for_gee.py` from the CSV above;
+input and output hashes in `points_pilot_2020_meta.json` (output sha256 `2d625fb4…18f8`).
+Redistributed under CC BY 4.0, with the citation above. Upload it to Earth Engine as a table asset
+as explained at the top of `scripts/gee_extract_points.js`.
 
 ## Land cover products
 
